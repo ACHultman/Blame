@@ -84,6 +84,38 @@ describe("parse_email_headers", () => {
     expect(() => analyzeHeaders(`Subject: x\n${"X-Pad: y\n".repeat(40_000)}`)).toThrow(/256 KB/);
   });
 
+  it("finds addresses in the forms mail servers write them", () => {
+    const origin = (received: string) => analyzeHeaders(`Received: ${received}\n`).hops[0]?.from_ip;
+    expect(origin("from a.example ([8.8.8.8]) by b.example; Tue, 1 Dec 2026 14:14:01 +0000")).toBe("8.8.8.8");
+    expect(origin("from a.example (a.example [IPv6:2606:4700:4700::1111]) by b.example")).toBe("2606:4700:4700::1111");
+    expect(origin("from a.example (8.8.8.8:52311) by b.example")).toBe("8.8.8.8");
+    expect(origin("from a.example (helo=x) (8.8.8.8.) by b.example")).toBe("8.8.8.8");
+    expect(origin("from a.example (2603:10a6:10:1a::20) by b.example")).toBe("2603:10a6:10:1a::20");
+    expect(origin("from a.example (no address here) by b.example")).toBeUndefined();
+  });
+
+  it("reads a date with a trailing comment", () => {
+    const hop = analyzeHeaders("Received: from a ([8.8.8.8]) by b; Tue, 01 Dec 2026 06:14:08 -0800 (PST)\n").hops[0];
+    expect(hop?.timestamp).toBe("2026-12-01T14:14:08.000Z");
+  });
+
+  // A sender controls every byte below the hand-off. Before 0.1.0 each of these
+  // took minutes at this size (quadratic regex backtracking) and blocked the
+  // whole server. They now take milliseconds; the limit is generous for slow CI.
+  it.each([
+    ["a run of hex digits after from", (n: number) => `from ${"a".repeat(n)} by x; Tue, 1 Dec 2026 14:14:01 +0000`],
+    ["a run of hex digits in a comment", (n: number) => `from h (${"a".repeat(n)}) by x`],
+    ["a run of digits in a comment", (n: number) => `from h (${"1".repeat(n)}) by x`],
+    ["unclosed parentheses after from", (n: number) => `from h ${"(".repeat(n)} by x`],
+    ["unclosed parentheses in the date", (n: number) => `from h by x; ${"(".repeat(n)}`],
+  ])("stays linear on %s", (_label, build) => {
+    const started = performance.now();
+    const a = analyzeHeaders(`Received: ${build(200_000)}\n`);
+    expect(performance.now() - started).toBeLessThan(2_000);
+    expect(a.hops).toHaveLength(1);
+    expect(a.origin).toBeNull();
+  });
+
   it("renders a summary a person can read", () => {
     const text = renderHeaderAnalysis(analyzeHeaders(PHISH_VIA_GMAIL));
     expect(text).toContain("Likely origin: 8.8.8.8 (confidence: high)");

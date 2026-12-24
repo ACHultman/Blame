@@ -108,7 +108,18 @@ export class HttpClient {
 
     // Two tools asking the same question at once share one request.
     const pending = this.inFlight.get(url);
-    if (pending) return pending;
+    if (pending) {
+      try {
+        return await pending;
+      } catch (err) {
+        // The shared request belongs to whoever started it, and so does its
+        // abort signal. If they cancelled and this caller did not, that is
+        // not this caller's answer. Ask again.
+        const theirs = err instanceof LookupError && err.kind === "cancelled" && !options.signal?.aborted;
+        if (!theirs) throw err;
+        return this.getJson(rawUrl, options);
+      }
+    }
 
     const request = this.fetchWithRetries(url, options).finally(() => this.inFlight.delete(url));
     this.inFlight.set(url, request);

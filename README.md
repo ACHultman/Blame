@@ -1,8 +1,16 @@
 # Blame
 
+[![CI](https://github.com/ACHultman/Blame/actions/workflows/ci.yml/badge.svg)](https://github.com/ACHultman/Blame/actions/workflows/ci.yml)
+
 Figure out who to yell at.
 
 Blame is a small [MCP](https://modelcontextprotocol.io) server. You give it a domain, an IP address, an email address, or a URL. It tells you who is responsible for it (registrar, hosting network, mail operator) and where their abuse desk is. Then it helps you write a report that the abuse desk might actually read.
+
+```sh
+claude mcp add blame -- npx -y github:ACHultman/Blame#v0.1.0
+```
+
+That needs Node 22 or later. It has no configuration and no credentials. Other clients, npm 12, and what the `#v0.1.0` is for are under [Install](#install).
 
 I wrote the first version in 2022 as a shell script that grepped `whois` output. This is the version I would rather have had: structured lookups over RDAP, honest about what it could not find, and usable by an AI assistant when you paste in a phishing link and ask "who do I report this to?"
 
@@ -97,12 +105,14 @@ All three are annotated `readOnlyHint: true`.
 
 ## Install
 
-You need Node 20 or newer. The package is not on npm, so it runs from this repository.
+Node 22 or later. CI runs 22, 24 and 26 on Linux, 24 on macOS and Windows.
+
+The package is not on npm, so it runs from this repository. The commands below pin the `v0.1.0` tag, so what you run tomorrow is what you read today. Releases are listed in the [changelog](CHANGELOG.md).
 
 ### Claude Code
 
 ```sh
-claude mcp add blame -- npx -y github:ACHultman/Blame
+claude mcp add blame -- npx -y github:ACHultman/Blame#v0.1.0
 ```
 
 ### Claude Desktop
@@ -114,7 +124,7 @@ Add this to `claude_desktop_config.json` (Settings, Developer, Edit Config) and 
   "mcpServers": {
     "blame": {
       "command": "npx",
-      "args": ["-y", "github:ACHultman/Blame"]
+      "args": ["-y", "github:ACHultman/Blame#v0.1.0"]
     }
   }
 }
@@ -122,23 +132,27 @@ Add this to `claude_desktop_config.json` (Settings, Developer, Edit Config) and 
 
 ### Anything else
 
-It is a stdio server with no configuration and no credentials. Any MCP client that can launch a command will do. The command is `npx -y github:ACHultman/Blame`. To poke at it by hand:
+It is a stdio server with no configuration and no credentials. Any MCP client that can launch a command will do. The command is `npx -y github:ACHultman/Blame#v0.1.0`. To poke at it by hand:
 
 ```sh
-npx @modelcontextprotocol/inspector --cli npx -y github:ACHultman/Blame \
+npx @modelcontextprotocol/inspector --cli npx -y github:ACHultman/Blame#v0.1.0 \
   --method tools/call --tool-name who_to_blame --tool-arg target=example.com
 ```
 
-### Two things to know about running from GitHub
+### Three things to know about running from GitHub
 
-The first launch is slow. npm has to clone the repository, install the build tools, and compile. That took about thirty seconds on my machine with a cold cache, which is long enough for some clients to give up on the server. Run `npx -y github:ACHultman/Blame --version` once in a terminal first. After that it starts in a second or two.
+The first launch is slow. npm has to clone the repository, install the build tools, and compile. With an empty npm cache that took between 6 and 13 seconds on my machine when I measured it for 0.1.0, which is long enough for some clients to give up on the server. Run `npx -y github:ACHultman/Blame#v0.1.0 --version` once in a terminal first. After that it starts in a second or two.
 
-npm 12 refuses git dependencies unless told otherwise (`EALLOWGIT`). If you are on npm 12 or newer, add the flag: `npx -y --allow-git=all github:ACHultman/Blame`. I have tested this path on npm 11.17 and npm 12.2.
+npm 12 refuses git dependencies unless told otherwise (`EALLOWGIT`). On npm 12, add `--allow-git=root` after `-y`: `npx -y --allow-git=root github:ACHultman/Blame#v0.1.0`. npm 10 and 11 accept the flag and ignore it, so it is safe to leave in.
+
+Pin a tag or a short commit SHA, not a full one. `#v0.1.0` and a 7 or 12 character SHA work everywhere. A full 40 character SHA fails on npm 10 with "GitFetcher requires an Arborist constructor to pack a tarball". npm 11 and 12 do not have the problem, but Node 22 ships npm 10. Leaving the `#` part off entirely runs whatever is on `main`.
+
+I tested these on npm 10.9.11, 11.17.0 and 12.2.3. CI installs from git with all three on every change.
 
 If either of those annoys you, clone it:
 
 ```sh
-git clone https://github.com/ACHultman/Blame.git
+git clone --branch v0.1.0 https://github.com/ACHultman/Blame.git
 cd Blame
 npm install          # also builds
 claude mcp add blame -- node "$PWD/dist/index.js"
@@ -158,7 +172,7 @@ claude mcp add blame -- node "$PWD/dist/index.js"
 
 **Manners.** RDAP servers are a public service run by registries. Requests to the same host are spaced at least 250 ms apart. Each attempt has a 6 second timeout, with at most two retries on timeouts, 429 and 5xx, honoring `Retry-After`. Responses are cached in memory for an hour. A whole `who_to_blame` call is capped at 20 seconds. The client identifies itself in its User-Agent.
 
-**Not trusting the registry either.** RDAP responses contain URLs that the server then fetches. It only follows HTTPS URLs to public hostnames, follows redirects by hand so each hop gets the same check, and caps response size at 2 MB.
+**Not trusting the registry either.** RDAP responses contain URLs that the server then fetches. It only follows HTTPS URLs to public hostnames, follows redirects by hand so each hop gets the same check, and caps response size at 2 MB. A public-looking hostname can still resolve to `127.0.0.1`, so the check that counts is made on the address the socket is about to connect to: the name is resolved once, anything that is not a public address is thrown away, and the connection only gets what is left. [SECURITY.md](SECURITY.md) says what that does and does not cover.
 
 ## Limits and non-goals
 
@@ -180,13 +194,19 @@ Things it will not do, on purpose: port scan, fetch the target's web pages, chec
 
 ```sh
 npm install
-npm run check    # lint, typecheck, unit tests
-npm run e2e      # builds, then calls the live server over stdio with a real MCP client
+npm run check      # lint, typecheck, unit tests, build
+npm run e2e        # the built server over stdio, offline
+npm run e2e:live   # the built server over stdio, looking up real targets
+npm run pedant     # audit the built server with mcp-pedant
 ```
 
-The unit tests never touch the network. They run against real RDAP responses recorded into `test/fixtures`, and the test setup replaces `fetch` and the DNS resolver with stubs that throw, so a test that tries to cheat fails. `npm run e2e` is the opposite: it starts the built server and looks up live targets, which is how the output above was captured. Pass your own targets with `npm run e2e -- example.org 9.9.9.9`.
+The unit tests never touch the network. They run against real RDAP responses recorded into `test/fixtures`, and the test setup replaces `fetch` and the DNS resolver with stubs that throw, so a test that tries to cheat fails. One of them calls every tool with valid arguments through a real MCP client and checks each result against the output schema the server published, with a strict validator.
 
-The server is built on the official TypeScript SDK (`@modelcontextprotocol/server` v2), with [tldts](https://github.com/remusao/tldts) for the Public Suffix List and [zod](https://zod.dev) for schemas.
+`npm run e2e` starts the built server as a child process and exercises the parts that need no network: the header parser, the refusals, and the protocol surface. `npm run e2e:live` is the opposite. It looks up live targets at all five regional registries and validates every result against the published schemas, which is how the output above was captured. Pass your own targets with `npm run e2e:live -- example.org 9.9.9.9`.
+
+CI also audits the built server with [mcp-pedant](https://github.com/ACHultman/mcp-pedant), my MCP server reviewer, and fails on any finding of severity low or above. It currently has none.
+
+The server is built on the official TypeScript SDK (`@modelcontextprotocol/server` v2), with [tldts](https://github.com/remusao/tldts) for the Public Suffix List and [zod](https://zod.dev) for schemas. [CONTRIBUTING.md](CONTRIBUTING.md) says what kinds of changes I will take.
 
 ## Where this came from
 

@@ -206,3 +206,52 @@ describe("assertPublicHttpsUrl", () => {
     expect(assertPublicHttpsUrl("https://rdap.verisign.com/com/v1/domain/a.com").hostname).toBe("rdap.verisign.com");
   });
 });
+
+describe("HttpClient: shared requests and cancellation", () => {
+  it("does not hand one caller's cancellation to another caller waiting on the same URL", async () => {
+    const first = new AbortController();
+    let n = 0;
+    let begun = () => {};
+    const started = new Promise<void>((resolve) => (begun = resolve));
+    const { http, calls } = client((_url, init) => {
+      if (++n > 1) return Promise.resolve(jsonResponse({ ok: true }));
+      begun();
+      // The first request hangs until its own caller gives up.
+      return new Promise((_resolve, reject) => {
+        init.signal?.addEventListener("abort", () => {
+          reject(init.signal?.reason as Error);
+        });
+      });
+    });
+
+    const a = failure(http.getJson(URL_A, { signal: first.signal }));
+    const b = http.getJson(URL_A);
+    await started;
+    first.abort();
+
+    expect((await a).kind).toBe("cancelled");
+    expect((await b).body).toEqual({ ok: true });
+    expect(calls).toHaveLength(2);
+  });
+
+  it("still cancels a waiting caller that cancelled too", async () => {
+    const both = new AbortController();
+    let begun = () => {};
+    const started = new Promise<void>((resolve) => (begun = resolve));
+    const { http, calls } = client((_url, init) => {
+      begun();
+      return new Promise((_resolve, reject) => {
+        init.signal?.addEventListener("abort", () => {
+          reject(init.signal?.reason as Error);
+        });
+      });
+    });
+    const a = failure(http.getJson(URL_A, { signal: both.signal }));
+    const b = failure(http.getJson(URL_A, { signal: both.signal }));
+    await started;
+    both.abort();
+    expect((await a).kind).toBe("cancelled");
+    expect((await b).kind).toBe("cancelled");
+    expect(calls).toHaveLength(1);
+  });
+});

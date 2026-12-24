@@ -1,54 +1,39 @@
 #!/usr/bin/env node
-// End-to-end check against the real internet. Starts the built server as a
-// child process, connects a real MCP client over stdio, and calls the tools
-// with live targets. Not part of `npm test`: unit tests stay offline.
+// Offline end-to-end check of the built server over real stdio. It uses only
+// the paths that need no network: the header parser, the refusals, and the
+// protocol surface. CI runs it on every platform. `npm run e2e:live` is the
+// one that looks things up.
 //
-//   npm run e2e                     default targets
-//   npm run e2e -- example.org      your own
-//   npm run e2e -- --json 1.1.1.1   print structuredContent instead of text
+//   npm run build && npm run e2e
 
-import { fileURLToPath } from "node:url";
-import { Client } from "@modelcontextprotocol/client";
-import { StdioClientTransport } from "@modelcontextprotocol/client/stdio";
+import { spawnSync } from "node:child_process";
+import { readFileSync } from "node:fs";
+import { auditor, connect, ENTRY } from "./lib/audit.mjs";
 
-const args = process.argv.slice(2);
-const json = args.includes("--json");
-const command = process.env.BLAME_COMMAND;
-const targets = args.filter((a) => !a.startsWith("--"));
-if (targets.length === 0) targets.push("example.com", "1.1.1.1", "namecheap.com", "2606:4700:4700::1111", "10.0.0.1");
+const pkg = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8"));
+const failures = [];
+function check(label, ok, detail = "") {
+  console.log(`${ok ? "ok  " : "FAIL"} ${label}${ok || detail === "" ? "" : `\n     ${detail}`}`);
+  if (!ok) failures.push(label);
+}
 
-const transport = command
-  ? new StdioClientTransport({ command: command.split(" ")[0], args: command.split(" ").slice(1), stderr: "inherit" })
-  : new StdioClientTransport({
-      command: process.execPath,
-      args: [fileURLToPath(new URL("../dist/index.js", import.meta.url))],
-      stderr: "inherit",
-    });
+// --version and --help print and exit without starting a server.
+const version = spawnSync(process.execPath, [ENTRY, "--version"], { encoding: "utf8" });
+check("--version prints the package version", version.status === 0 && version.stdout.trim() === pkg.version, version.stdout);
+const help = spawnSync(process.execPath, [ENTRY, "--help"], { encoding: "utf8" });
+check("--help exits 0 and names the install command", help.status === 0 && help.stdout.includes("claude mcp add blame"));
 
-const client = new Client({ name: "blame-e2e", version: "0.0.0" });
-await client.connect(transport);
-
+const { client, transport } = await connect("blame-e2e");
 const server = client.getServerVersion();
-console.log(`connected: ${server?.name} ${server?.version}, protocol ${client.getNegotiatedProtocolVersion?.() ?? "?"}`);
+check("server reports the package version", server?.name === "blame" && server.version === pkg.version, JSON.stringify(server));
 
 const { tools } = await client.listTools();
-for (const tool of tools) {
-  console.log(`tool: ${tool.name} ${JSON.stringify(tool.annotations)} outputSchema=${tool.outputSchema ? "yes" : "no"}`);
-}
+check(
+  "lists three tools, each read-only with input and output schemas",
+  tools.length === 3 && tools.every((t) => t.annotations?.readOnlyHint === true && t.inputSchema && t.outputSchema),
+);
+const call = auditor(client, tools);
 
-let failed = false;
-for (const target of targets) {
-  const started = Date.now();
-  const result = await client.callTool({ name: "who_to_blame", arguments: { target } });
-  const ms = Date.now() - started;
-  console.log(`\n===== who_to_blame ${target}  (${ms} ms${result.isError ? ", isError" : ""}) =====`);
-  if (json && result.structuredContent) console.log(JSON.stringify(result.structuredContent, null, 2));
-  else for (const block of result.content) if (block.type === "text") console.log(block.text);
-  if (!result.isError && !result.structuredContent) failed = true;
-}
-
-// The other two tools, once each. The headers are synthetic (.example names)
-// apart from the public address, which has to be real to be looked up.
 const headers = [
   "Received: from mail.bulk-sender.example (unknown [8.8.8.8])",
   "        by mx.receiver.example with ESMTPS id abc123; Tue, 01 Dec 2026 06:14:08 -0800 (PST)",
@@ -56,25 +41,55 @@ const headers = [
   "Received: from billing.bank.example (billing.bank.example [1.1.1.1]) by mail.bulk-sender.example; Tue, 1 Dec 2026 14:14:01 +0000",
   'From: "Your Bank" <billing@bank.example>',
   "Subject: Your account is limited",
-].join("\n");
+].join("\r\n");
 
-const parsed = await client.callTool({ name: "parse_email_headers", arguments: { headers } });
-console.log(`\n===== parse_email_headers (synthetic headers${parsed.isError ? ", isError" : ""}) =====`);
-for (const block of parsed.content) if (block.type === "text") console.log(block.text);
-if (parsed.structuredContent?.origin?.ip !== "8.8.8.8") failed = true;
+const parsed = await call("parse_email_headers", { headers });
+check("parse_email_headers: result matches its output schema", parsed.problems.length === 0, parsed.problems.join("; "));
+check("parse_email_headers: finds the delivering address", parsed.result.structuredContent?.origin?.ip === "8.8.8.8");
 
-const draft = await client.callTool({
-  name: "draft_abuse_report",
-  arguments: {
-    target: "bank.example",
-    incident_type: "spam",
-    summary: "End-to-end test of the report drafter. Not a real incident. Do not send.",
-    evidence: { email_headers: headers, observed_at: ["2026-12-01T14:14:08Z"] },
-  },
+const refused = await call("who_to_blame", { target: "192.168.1.1" });
+check(
+  "who_to_blame: a private address is a readable tool error",
+  refused.result.isError === true && /private address \(RFC 1918\)/.test(refused.text) && refused.problems.length === 0,
+  refused.problems.join("; ") || refused.text,
+);
+
+const metadata = await call("who_to_blame", { target: "http://169.254.169.254/latest/meta-data/" });
+check("who_to_blame: a link-local URL is refused", metadata.result.isError === true && /link-local/.test(metadata.text), metadata.text);
+
+const noEvidence = await call("draft_abuse_report", {
+  target: "8.8.8.8",
+  incident_type: "spam",
+  summary: "End-to-end test. Not a real incident.",
+  evidence: {},
 });
-console.log(`\n===== draft_abuse_report (test data${draft.isError ? ", isError" : ""}) =====`);
-for (const block of draft.content) if (block.type === "text") console.log(block.text);
-if (draft.isError || !draft.structuredContent?.to?.length) failed = true;
+check(
+  "draft_abuse_report: refuses to draft without evidence",
+  noEvidence.result.isError === true && /no evidence/.test(noEvidence.text),
+  noEvidence.text,
+);
 
+// Arguments the schema rejects must come back as a tool error the model can
+// read, not as a protocol error it never sees.
+const invalid = await client
+  .callTool({ name: "who_to_blame", arguments: { target: 42 } })
+  .then((result) => ({ isError: result.isError === true, text: result.content.map((b) => b.text ?? "").join("") }))
+  .catch((err) => ({ isError: false, text: `protocol error: ${String(err)}` }));
+check("who_to_blame: schema-invalid arguments are a tool error naming the field", invalid.isError && /target/.test(invalid.text), invalid.text);
+
+// Closing stdin is how a client says goodbye. The server has to leave.
+const pid = transport.pid;
 await client.close();
-process.exit(failed ? 1 : 0);
+let gone = false;
+for (let i = 0; i < 50 && !gone; i++) {
+  await new Promise((resolve) => setTimeout(resolve, 100));
+  try {
+    process.kill(pid, 0);
+  } catch {
+    gone = true;
+  }
+}
+check("server exits when the client disconnects", gone);
+
+console.log(failures.length === 0 ? "\nAll offline end-to-end checks passed." : `\n${failures.length} check(s) failed.`);
+process.exit(failures.length === 0 ? 0 : 1);

@@ -15,7 +15,7 @@ if (arg === "--help" || arg === "-h") {
       "An MCP server that works out who to yell at.",
       "It speaks MCP over stdio, so it is meant to be started by an MCP client, not by hand.",
       "",
-      "  claude mcp add blame -- npx -y github:ACHultman/Blame",
+      `  claude mcp add blame -- npx -y github:ACHultman/Blame#v${VERSION}`,
       "",
       "See https://github.com/ACHultman/Blame for other clients.",
     ].join("\n"),

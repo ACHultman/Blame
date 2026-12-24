@@ -51,14 +51,41 @@ function decodeWords(value: string): string {
     });
 }
 
-const IP_TOKEN = /(?:IPv6:)?([0-9a-fA-F:]*:[0-9a-fA-F:.]+|\d{1,3}(?:\.\d{1,3}){3})/g;
+const IP_CHARS = /[^0-9a-fA-F:.]+/;
+// Longest text form of an address: an IPv4-mapped IPv6 address written out in full.
+const MAX_IP_TEXT = 45;
 
+/**
+ * The first IP address in a stretch of header text. Splits on anything that
+ * cannot be part of an address and tests each piece, which is linear in the
+ * input. The regex this replaced backtracked quadratically on long runs of hex
+ * digits, and a sender controls every byte of a Received header.
+ */
 function firstIp(text: string): ParsedIp | null {
-  for (const match of text.matchAll(IP_TOKEN)) {
-    const ip = parseIp(match[1] ?? "");
+  for (const piece of text.replace(/IPv6:/gi, " ").split(IP_CHARS)) {
+    const token = piece.replace(/^\.+|\.+$/g, "");
+    if (token.length < 2 || token.length > MAX_IP_TEXT) continue;
+    // "192.0.2.1:25": an IPv4 address with a port stuck on.
+    const ip = parseIp(token) ?? parseIp(/^(\d{1,3}(?:\.\d{1,3}){3}):\d+$/.exec(token)?.[1] ?? "");
     if (ip) return ip;
   }
   return null;
+}
+
+/** The contents of each (comment), without a regex that rescans on unbalanced input. */
+function comments(text: string): string {
+  const parts: string[] = [];
+  let open = -1;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (ch === "(") {
+      if (open < 0) open = i;
+    } else if (ch === ")" && open >= 0) {
+      parts.push(text.slice(open + 1, i));
+      open = -1;
+    }
+  }
+  return parts.join(" ");
 }
 
 function scopeOf(ip: ParsedIp | null): Hop["ip_scope"] {
@@ -80,10 +107,12 @@ function parseReceived(value: string, index: number): Hop {
   // The parenthesised comment is what the receiving server observed. The
   // word straight after "from" is only what the sender said in HELO, and a
   // sender can say "[10.0.0.5]" or "paypal.com" as easily as anything else.
-  const observed = [...fromPart.matchAll(/\(([^)]*)\)/g)].map((m) => m[1] ?? "").join(" ");
+  const observed = comments(fromPart);
   const ip = firstIp(observed) ?? firstIp(fromPart);
 
-  const time = Date.parse(dateText.replace(/\s*\([^)]*\)\s*$/, ""));
+  // Drop a trailing "(PST)" comment. Dates have no other use for parentheses.
+  const comment = dateText.endsWith(")") ? dateText.indexOf("(") : -1;
+  const time = Date.parse(comment >= 0 ? dateText.slice(0, comment) : dateText);
   const hop: Hop = { index, ip_scope: scopeOf(ip) };
   if (fromHost) hop.from_host = fromHost.replace(/^\[|\]$/g, "");
   if (ip) hop.from_ip = ip.address;
