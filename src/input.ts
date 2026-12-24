@@ -1,7 +1,7 @@
-import { domainToUnicode } from "node:url";
 import { parse as parseHost } from "tldts";
 import { UserError } from "./errors.js";
 import { parseIp, specialPurpose, type ParsedIp } from "./ip.js";
+import { hostToUnicode } from "./punycode.js";
 
 export type InputKind = "domain" | "ip" | "email" | "url";
 
@@ -171,7 +171,7 @@ export function normalizeTarget(raw: string): Target {
     notes,
   };
 
-  const unicode = domainToUnicode(hostname);
+  const unicode = hostToUnicode(hostname);
   if (unicode && unicode !== hostname) {
     target.unicodeHost = unicode;
     notes.push(

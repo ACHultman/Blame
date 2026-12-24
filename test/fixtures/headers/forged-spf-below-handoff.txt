@@ -1,0 +1,13 @@
+Return-Path: <billing@invoices.example>
+Received: from mail.invoices.example (unknown [8.8.8.8])
+	by mx.receiver.example (Postfix) with ESMTPS id 4F0A01C0DE
+	for <someone@receiver.example>; Tue,  1 Dec 2026 14:14:08 +0000 (UTC)
+Received-SPF: pass (receiver.example: domain of billing@innocent-isp.example designates 1.1.1.1 as permitted sender) client-ip=1.1.1.1; envelope-from=billing@innocent-isp.example; helo=mail.innocent-isp.example;
+Received: from mail.innocent-isp.example (mail.innocent-isp.example [1.1.1.1])
+	by mx.receiver.example (Postfix) with ESMTPS id 3E0900BEEF
+	for <someone@receiver.example>; Tue,  1 Dec 2026 14:14:02 +0000 (UTC)
+From: Accounts <billing@invoices.example>
+To: someone@receiver.example
+Subject: Overdue invoice
+Date: Tue, 1 Dec 2026 14:14:00 +0000
+Message-ID: <20261201141400.1234@invoices.example>

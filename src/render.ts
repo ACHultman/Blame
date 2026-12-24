@@ -59,7 +59,8 @@ export function renderFindings(f: Findings): string {
       const who = [d.registrant.name, d.registrant.organization]
         .filter((part) => part && !/redacted/i.test(part))
         .join(", ");
-      lines.push(`  Registrant: ${d.registrant.redacted ? `redacted${who ? `, listed as "${who}"` : ""}` : who}`);
+      const shown = d.registrant.individual ? "a private individual (name not repeated here)" : who || "not stated";
+      lines.push(`  Registrant: ${d.registrant.redacted ? `redacted${who ? `, listed as "${who}"` : ""}` : shown}`);
     } else {
       lines.push("  Registrant: not returned");
     }
@@ -122,12 +123,22 @@ export function renderHeaderAnalysis(a: HeaderAnalysis): string {
   const lines: string[] = [];
   if (a.origin) {
     lines.push(`Likely origin: ${a.origin.ip} (confidence: ${a.origin.confidence})`, `  ${a.origin.explanation}`);
+    if (a.origin.reasoning.length > 0) {
+      lines.push("  How I got there:");
+      a.origin.reasoning.forEach((step, i) => lines.push(`  ${i + 1}. ${step}`));
+    }
+    for (const other of a.origin.alternatives) lines.push(`  Or ${other.ip}, ${other.condition}.`);
   } else {
     lines.push("Likely origin: could not determine a public sending address from these headers.");
   }
   lines.push("", "Received chain, newest first:");
   if (a.hops.length === 0) lines.push("  (no Received headers found)");
+  let divided = false;
   for (const hop of a.hops) {
+    if (hop.trust === "claimed" && !divided && hop.index > 0) {
+      lines.push("  -- hand-off. Lines below were written before it and can be fabricated. --");
+      divided = true;
+    }
     const from = [hop.from_host, hop.from_ip ? `[${hop.from_ip}]` : null].filter(Boolean).join(" ") || "unknown";
     const scope = hop.ip_scope === "private" ? " (private address)" : "";
     lines.push(`  ${hop.index}. from ${from}${scope} by ${hop.by_host ?? "unknown"}${hop.timestamp ? ` at ${hop.timestamp}` : ""}`);
@@ -137,10 +148,20 @@ export function renderHeaderAnalysis(a: HeaderAnalysis): string {
     lines.push("", "What the message claims (sender-controlled, unverified):");
     for (const [key, value] of claimed) lines.push(`  ${key}: ${Array.isArray(value) ? value.join(", ") : value}`);
   }
-  const auth = Object.entries(a.authentication).filter(([, v]) => Boolean(v));
+  const auth = (["spf", "dkim", "dmarc"] as const).filter((key) => Boolean(a.authentication[key]));
   if (auth.length > 0) {
-    lines.push("", "Authentication results recorded by the receiver:");
-    for (const [key, value] of auth) lines.push(`  ${key}: ${value}`);
+    lines.push(
+      "",
+      a.authentication.written_by_receiver === false
+        ? "Authentication results found in the headers (not provably written by the receiver):"
+        : "Authentication results recorded by the receiver:",
+    );
+    for (const key of auth) lines.push(`  ${key}: ${a.authentication[key] ?? ""}`);
+    if (a.authentication.note) lines.push(`  ${a.authentication.note}`);
+  }
+  if (a.warnings.length > 0) {
+    lines.push("", "Worth a second look:");
+    for (const w of a.warnings) lines.push(`- ${w}`);
   }
   if (a.caveats.length > 0) {
     lines.push("", "Caveats:");
