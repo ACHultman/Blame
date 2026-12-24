@@ -4,6 +4,29 @@ All notable changes to this project are recorded here. The format follows [Keep 
 
 ## [Unreleased]
 
+A web app, and a header parser that is harder to lie to. Two results change for existing callers, listed first.
+
+### Behaviour changes
+
+- **`parse_email_headers` no longer moves the origin past an observed address on a sender's say-so.** 0.1.x walked down the `Received` chain while each hop's HELO name matched the receiver's domain, and believed any `Received-SPF` header it found. Both are things a sender controls. A message from one network, with a forged SPF header and forged `Received` lines, came back naming a different network with high confidence. Now the origin is the first public address a receiving server recorded. A receiver's SPF record raises confidence only when it sits above that hand-off and agrees with it. Reverse DNS that the receiver verified can extend the walk, at medium confidence. A HELO name cannot: the address it would have led to is reported under `origin.alternatives` with the condition under which it would be true. Mail that passed through a forwarder, or through a relay of your own that the parser cannot recognise, now names that relay, at medium confidence, where 0.1.x would have walked past it.
+- **Personal details in registry records are withheld.** A registrant the registry marks as an individual is reported as `individual: true` with no name. A contact filed under a person keeps only mailboxes named for a role and loses its phone number. If that leaves no contact, the result says so and points at the public record.
+- **Email addresses in registry records must be plainly addresses.** Anything outside letters, digits and `._+-` before the `@` is dropped. 0.1.x would pass `abuse@example.net?bcc=someone@example.org` through to the `to` line of a report.
+- **Text from registry records is made visible.** Control, bidirectional and zero-width characters are replaced by `[U+XXXX]`, and a value over 1,000 characters is cut with a note.
+
+### Added
+
+- **A web app**, at <https://achultman.github.io/Blame/>, built from the same source and deployed by CI. It runs in the browser with no backend, lists the hosts a lookup will contact before contacting them, parses headers without any request, and drafts a report with a `mailto:` link. See the README for what a browser cannot do that the server can.
+- `parse_email_headers` output: per-hop `trust` (`receiver`, `assumed` or `claimed`), `delay_seconds`, `protocol` and `from_rdns`; `origin.reasoning` and `origin.alternatives`; `warnings` for forged records below the hand-off, backdated hops, a From domain that disagrees with the envelope or the DKIM signature, lookalike domains and hidden characters; and, on `authentication`, which header the verdicts came from, who it says wrote it, and whether the receiver provably did.
+- Recognition of Exchange Online's layout, where the edge server's own `Received` line and authentication stamp sit above any the sender supplied.
+- A caveat when a name in a registry record mixes Latin letters with lookalikes from another alphabet, and one for domains saying that DNS records are set by whoever controls the name.
+- `draft_abuse_report` takes `defang_addresses` in the library API, which the web app sets: addresses and registry URLs outside the quoted evidence are defanged. The tool's output over MCP is unchanged.
+- DNS over HTTPS (`src/doh.ts`) for Cloudflare and Google, used by the web app. The server still uses the system resolver.
+- Forgery, hostile-record and hidden-character fixtures, all synthetic, with tests for each. Parity tests that run the web bundle and the compiled server against the same recorded answers. Playwright tests in Chromium, Firefox and WebKit at desktop and phone sizes, with axe.
+
+### Changed
+
+- The lookup, header and report code no longer imports anything from Node, so it runs in a browser as it is. `node:net`, `node:url` and `Buffer` are replaced by small local equivalents, and the system resolver moved to `src/dns-system.ts`. A test walks the import graph and fails if a Node import comes back.
+
 ## [0.1.1] - 2026-12-24
 
 A hardening release. No tool was added or removed and no output field changed, but three things a caller could get away with in 0.1.0 are now refused or reported differently. They are listed first.

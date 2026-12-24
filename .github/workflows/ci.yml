@@ -97,3 +97,70 @@ jobs:
           actual=$(npx -y --allow-git=root "github:${REPO}#${SHA:0:12}" --version)
           echo "expected ${expected}, got ${actual}"
           test "${actual}" = "${expected}"
+
+  web:
+    name: Web app, three browsers
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            web/package-lock.json
+      # The page is built from the server's own src/, so both installs are needed.
+      - run: npm ci
+      - run: npm ci
+        working-directory: web
+      - run: npm run lint
+        working-directory: web
+      - run: npm run typecheck
+        working-directory: web
+      - name: Build the site and report its size
+        working-directory: web
+        run: |
+          npm run build
+          { echo '```'; cat .build/sizes.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      # Parity with the compiled server, against recorded answers. Offline.
+      - run: npm run test:unit
+        working-directory: web
+      - run: npx playwright install --with-deps chromium firefox webkit
+        working-directory: web
+      # Chromium, Firefox and WebKit, desktop and phone. Every request to
+      # anywhere but the local server is answered from recordings or refused.
+      - run: npm run test:e2e
+        working-directory: web
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: web-screenshots
+          path: |
+            web/screenshots/
+            web/playwright-report/
+          retention-days: 14
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: web/dist
+
+  deploy:
+    name: Deploy the web app to GitHub Pages
+    # Only what passed every job above, and only from main.
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [check, pedant, web]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

@@ -19,11 +19,27 @@ It makes two kinds of outbound request:
 
 It never connects to the thing you are asking about. But the parties above, and your DNS resolver, do see what you looked up. If the lookup itself is sensitive, that matters.
 
+## What the web app is
+
+A static page on GitHub Pages, built from this repository. It has no backend. The same lookup and header code runs in your browser.
+
+- It contacts only the hosts in its Content-Security-Policy: the RDAP servers IANA lists for TLDs and address blocks that allow cross-origin requests, `cloudflare-dns.com` and `dns.google`. It shows which of them a lookup will contact before it does, and holds the lookup to that list. Requests carry no cookies and no Referer.
+- Email headers are parsed in the page. No request is made. A Playwright test records every request the browser makes while headers are parsed with the network turned off, and expects none.
+- It stores nothing: no cookies, no local storage, no service worker.
+- Everything pasted or fetched is rendered as text. The policy sets `require-trusted-types-for 'script'` with `trusted-types 'none'`, so in browsers that implement Trusted Types an HTML sink throws. The bundle is also checked in CI for the absence of those sinks.
+- `mailto:` links are built only from addresses that match a narrow pattern, each percent-encoded. The page cannot send anything.
+
+Limits: a `<meta>` policy cannot set `frame-ancestors`, and GitHub Pages does not let me send response headers, so the page can be framed by another site. GitHub sees your IP address when the page loads. The registries and the resolver you chose see what you looked up.
+
 ## What I treat as hostile
 
 **Tool arguments.** They come from a model, which may be relaying text from a phishing email. Inputs are length-bounded in the schema, parsed without evaluating anything, and never passed to a shell. Private, loopback, link-local, reserved and special-use targets are refused before any request is made, including spellings like `http://2130706433/`.
 
-**Email headers.** A sender controls every header below the hand-off to your mail system. The parser is linear in its input and capped at 256 kB. It makes no network requests.
+**Email headers.** A sender controls every header below the hand-off to your mail system, and can write lines there that point at someone else. The parser names the first public address a receiving server recorded and does not move past it on the strength of a HELO name, a `Received-SPF` header or a `Received` line the sender could have supplied. `test/fixtures/headers` holds forgeries built to shift blame onto a third party, and the tests require that the third party is never named as the origin. The parser is linear in its input, capped at 256 kB and 50 hops. It makes no network requests.
+
+**Registry text.** Names, remarks and addresses in a record were typed by whoever registered the thing. Every string is bounded in length, and control characters, bidirectional overrides and zero-width characters are replaced by their code point in brackets before anything else reads them. A name that mixes Latin letters with lookalikes from another alphabet gets a caveat. An email address has to match a narrow pattern or it is dropped, so a record cannot carry `?bcc=` into a report.
+
+**People in registry records.** Where a record names a private individual, the name, personal mailbox and phone number are not returned. A mailbox named for a role (`abuse@`, `noc@`) still is.
 
 **RDAP responses.** A registry record can contain a link to any URL, and the server follows the `related` link to the registrar. Before any request, and again on every redirect, the URL must be HTTPS, have no credentials, and name a public hostname. That is not sufficient on its own, because a hostname can resolve to anything, so the connection is also pinned: the name is resolved once, every address that is not publicly routable is discarded, and the socket connects only to what is left. There is no second resolution for DNS rebinding to win. Redirects are capped at four hops, responses at 2 MB, and each attempt at 6 seconds.
 

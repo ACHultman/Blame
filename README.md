@@ -4,6 +4,8 @@
 
 Figure out who to yell at.
 
+**Try it in a browser: <https://achultman.github.io/Blame/>.** The page has no backend, so nothing you paste reaches me: a lookup goes from your browser to public registries and a DNS resolver you choose, and the page lists each host before it contacts any. Email headers are parsed in the page and are never sent anywhere.
+
 <picture>
   <source media="(prefers-color-scheme: dark) and (max-width: 640px)" srcset=".github/readme/hero-dark-narrow.svg">
   <source media="(prefers-color-scheme: dark)" srcset=".github/readme/hero-dark.svg">
@@ -104,7 +106,7 @@ There are three. I tried to think of a fourth and could not justify it.
 
 **`who_to_blame`** takes one target. It accepts domains, IPv4 and IPv6 addresses, email addresses, and URLs, including defanged ones like `hxxps://evil[.]example/login`, because that is how they arrive in real tickets. It converts internationalized names to punycode and warns about lookalikes. It refuses private, reserved and special-use targets with an explanation instead of a stack trace, and it is not fooled by `http://2130706433/`.
 
-**`parse_email_headers`** takes raw email headers and works out which address actually delivered the message. The From line is whatever the sender typed. The `Received` chain is more useful, but only the top of it, the part your own mail system wrote. This tool reads from that end, prefers the receiver's `Received-SPF` record when there is one, and labels everything below the hand-off as forgeable. It makes no network requests at all.
+**`parse_email_headers`** takes raw email headers and works out which address actually delivered the message. The From line is whatever the sender typed. The `Received` chain is more useful, but only the top of it, the part your own mail system wrote. This tool reads from that end and stops at the first public address a receiving server recorded. It does not move past that address because of anything the sender could have typed: a HELO name, a `Received-SPF` header below the hand-off, or a `Received` line further down. When it cannot rule the alternative out it says so, names the alternative and the condition under which it would be true, and lowers its confidence. Each hop is marked as observed, assumed or claimed, with the delay since the hop before. It makes no network requests at all.
 
 **`draft_abuse_report`** takes a target, an incident type, your description, and your evidence (URLs, timestamps, headers, log lines). It looks up the right recipient and lays the evidence out in a plain, calm report, with a section showing how the recipient was identified. It defangs URLs. It flags timestamps with no timezone. It will not draft anything if you give it no evidence, and it does not send email. What it adds is structure and an address. It adds nothing about the incident that you did not tell it.
 
@@ -167,6 +169,31 @@ npm install          # also builds
 claude mcp add blame -- node "$PWD/dist/index.js"
 ```
 
+## The web app
+
+<https://achultman.github.io/Blame/> is the same analysis in a browser. It is built from the same `src/` as the server (the lookup, header and report code has no Node dependencies, and a test keeps it that way), and a parity test runs the page's bundle and the compiled server against the same recorded answers and compares the results whole.
+
+What a browser changes:
+
+- **Who sees your query.** There is no server of mine. For an IP address the page contacts the regional registry that holds it and the DNS resolver you picked. For a domain it contacts the TLD's registry, the resolver, and then whichever regional registries hold the addresses that came back. The page prints that list before you press the button, and the lookup is held to it. Headers contact no one.
+- **DNS.** A page cannot do DNS. It asks Cloudflare or Google over HTTPS, your choice, or you can turn DNS off and get the registry answer alone.
+- **Which registries answer.** A page can only read answers from servers that allow it (CORS). On 2026-12-24 all five regional registries did. Of the 379 domain registry servers IANA lists, 270 answered my test with a usable CORS header, 98 more are aliases of the same GoDaddy Registry server as 106 that did, which rate-limited me before I reached them, and 11 did not allow it or could not be reached. The 11 cover `.tz`, `.ng`, `.na`, `.cr`, `.uz`, `.rw`, `.fj` and five brand TLDs. For those the page says so before the lookup and prints the `npx` command that asks the server instead.
+- **The registrar hop.** The server follows the registry's link to the registrar's own RDAP server for registrant details. The page does not: the set of registrars is open-ended, and its Content-Security-Policy is not. The registrar's name and abuse contact come from the registry and are unaffected.
+- **No fresh registry map.** The page carries a copy of IANA's bootstrap files from the day it was built. `npm run registries` in `web/` refreshes it, slowly.
+
+The page's Content-Security-Policy allows scripts and styles from itself only, and connections to 375 named hosts: 368 domain registries, the five regional registries, `cloudflare-dns.com` and `dns.google`. No wildcards. It turns on Trusted Types with no policy, so nothing in the page can parse HTML. Everything pasted and everything fetched is written into text nodes. There are no analytics, cookies, storage, third-party scripts or fonts. GitHub Pages serves the files, so GitHub sees the page load, as with any site hosted there. It cannot send headers such as `frame-ancestors`, which a `<meta>` policy is not allowed to set, so the page can be framed.
+
+The drafted report defangs addresses and URLs outside the quoted evidence, and the `mailto:` link opens your own mail client. The page cannot send mail.
+
+The whole site is 309 kB, 102 kB gzipped. Almost half of the script is the Public Suffix List, which is how it tells `example.co.uk` from `co.uk`.
+
+```sh
+npm ci && cd web && npm ci
+npm run build      # web/dist, and a size report
+npm test           # build, parity and unit tests, then Playwright in Chromium, Firefox and WebKit
+npm run live       # the deployed site against real registries. Run it rarely.
+```
+
 ## How it works
 
 **RDAP, not WHOIS.** WHOIS is free-form text over port 43, with a different layout for every registry. The 2022 script handled this with `grep 'Abuse'`, which works until it does not. RDAP is the replacement: the same data as JSON over HTTPS, with defined fields and roles. ICANN retired the WHOIS requirement for gTLD registries and registrars in January 2025, so this is also where the data now lives.
@@ -191,7 +218,9 @@ It cannot see behind a reverse proxy. If a site sits behind Cloudflare, the answ
 
 The lists of known reverse proxies and mail providers are short and hand-maintained. They only add labels and caveats. Contact details always come from the registries.
 
-Header analysis is a heuristic. With a `Received-SPF` header it is reliable. Without one, it has to guess which hop was your mail server, and it says when it is guessing.
+Header analysis is a heuristic. It is confident when the receiver's own SPF record agrees with the first public address in the chain, and for Exchange Online's layout, which I have not been able to check against a live mailbox. Otherwise it answers with medium confidence and shows its reasoning. A forwarder or a relay you run yourself will be named as the origin, with a note saying that is what it might be: I would sooner under-reach than name a network on a sender's say-so.
+
+It finds desks, not people. Where a registry record names a private individual, their name, mailbox and phone number are left out, and the result says that something was withheld.
 
 It looks up at most three addresses for a domain and one for its primary MX, and tells you when there were more.
 

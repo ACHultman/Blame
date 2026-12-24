@@ -16,6 +16,8 @@ npm run pedant     # mcp-pedant audit of the built server
 
 `npm run check` and `npm run e2e` are what CI runs, on Linux, macOS and Windows. `e2e:live` is not in CI because it depends on other people's servers.
 
+The web app lives in `web/` and has its own `package.json` for its build and test tools. It uses the root install for TypeScript, ESLint and Vitest, so run `npm ci` in both places. `npm run check` in `web/` lints, typechecks, builds, runs the parity tests and then Playwright in three browsers. The browser tests answer every outside request from the same recordings as the unit tests.
+
 Unit tests must not touch the network. `test/setup.ts` makes `fetch` and the DNS resolver throw. If a test needs a registry's answer, record it into `test/fixtures` and say in `test/fixtures/README.md` what you removed. Do not commit records that name individual people.
 
 ## A useful bug report
@@ -28,7 +30,7 @@ npm run e2e:live -- --json <target>
 
 Say who you expected to see and why. If the registry's own data is wrong, I cannot fix that, but a caveat in the output might be warranted.
 
-For a parsing problem in `parse_email_headers`, include the headers with the addresses left intact. Change the names if you need to.
+For a parsing problem in `parse_email_headers`, write headers that reproduce it using documentation names (`example.org`) and well-known public addresses. Do not post a real message's headers: they name the people who sent and received it.
 
 Security problems go through [SECURITY.md](SECURITY.md), not the issue tracker.
 

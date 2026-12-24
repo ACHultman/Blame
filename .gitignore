@@ -5,3 +5,10 @@ coverage/
 *.log
 logfile.txt
 .DS_Store
+web/dist/
+web/.build/
+web/test-results/
+web/test-results-live/
+web/playwright-report/
+web/screenshots/
+web/screenshots-live/
