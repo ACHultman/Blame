@@ -12,6 +12,7 @@ import {
   looksLikeNetwork,
   parseDomain,
   parseNetwork,
+  roleContactOnly,
   type Contact,
   type DomainRecord,
   type NetworkRecord,
@@ -193,9 +194,18 @@ function networkContact(
   if (!lookup) return null;
   const { record, source } = lookup;
   const organization = record.organization ?? record.name;
+  if (record.registrantIsIndividual) {
+    caveats.push(
+      `The registry lists a private individual as the registrant of the block containing ${out.address}. I do not ` +
+        `repeat their name. The network is identified by its registry name and its abuse contact.`,
+    );
+  }
   const base = { role, ...(organization ? { organization } : {}), report_here_for: reportHereFor, source };
 
-  const abuse: Contact | undefined = record.abuseContacts[0];
+  // Published abuse contacts are role contacts by definition, so their
+  // mailboxes stand. A phone number filed under a person's name does not.
+  const abuseContacts = record.abuseContacts.map((c) => (c.kind === "individual" ? { ...c, phones: [] } : c));
+  const abuse: Contact | undefined = abuseContacts[0];
   // Only when the proxy also owns the address block. GitHub Pages, for one,
   // is announced by Fastly from GitHub's own addresses, and GitHub is the one to tell.
   const proxyName = reverseProxy(out.asn?.number);
@@ -204,9 +214,9 @@ function networkContact(
   if (abuse) {
     const contact: ContactOut = {
       ...base,
-      emails: [...new Set(record.abuseContacts.flatMap((c) => c.emails))].slice(0, 3),
+      emails: [...new Set(abuseContacts.flatMap((c) => c.emails))].slice(0, 3),
       phones: abuse.phones.slice(0, 1),
-      urls: [...new Set(record.abuseContacts.flatMap((c) => c.urls))].slice(0, 2),
+      urls: [...new Set(abuseContacts.flatMap((c) => c.urls))].slice(0, 2),
       confidence: "high",
     };
     if (proxy && out.role === "web") {
@@ -227,7 +237,18 @@ function networkContact(
     return contact;
   }
 
-  const fallback = record.otherContacts[0];
+  // No abuse contact. A technical or admin contact is the next best thing,
+  // but only a role desk: a named person's own details are not passed on.
+  const others = record.otherContacts.map(roleContactOnly);
+  const fallback = others.find((o) => o.contact.emails.length > 0)?.contact;
+  if (!fallback && others.some((o) => o.withheld)) {
+    caveats.push(
+      `The registry record for ${out.address} (${record.handle ?? "no handle"}) has no abuse contact. The only ` +
+        `contacts it lists are named individuals, and I do not pass on personal contact details. The record itself ` +
+        `is public, at ${source}.`,
+    );
+    return null;
+  }
   if (fallback) {
     return {
       ...base,
@@ -248,6 +269,23 @@ function networkContact(
   return null;
 }
 
+/**
+ * An organisation's name is repeated. A person's is not: the name field is
+ * passed on only when the server says the registrant is an organisation.
+ * Registrars fill it with placeholders, company names and people's names
+ * alike, and nothing else in the record says which.
+ */
+function registrantOut(registrant: NonNullable<DomainRecord["registrant"]>): NonNullable<DomainOut["registrant"]> {
+  const named = registrant.kind === "org" || registrant.kind === "group";
+  const individual = !registrant.redacted && !registrant.organization && Boolean(registrant.name) && !named;
+  return {
+    ...(registrant.name && named ? { name: registrant.name } : {}),
+    ...(registrant.organization ? { organization: registrant.organization } : {}),
+    redacted: registrant.redacted,
+    ...(individual ? { individual: true } : {}),
+  };
+}
+
 function domainOut(lookup: DomainLookup): DomainOut {
   const { record, sources } = lookup;
   return {
@@ -258,13 +296,7 @@ function domainOut(lookup: DomainLookup): DomainOut {
     ...(record.expires ? { expires: record.expires } : {}),
     status: record.status,
     nameservers: record.nameservers,
-    registrant: record.registrant
-      ? {
-          ...(record.registrant.name ? { name: record.registrant.name } : {}),
-          ...(record.registrant.organization ? { organization: record.registrant.organization } : {}),
-          redacted: record.registrant.redacted,
-        }
-      : null,
+    registrant: record.registrant ? registrantOut(record.registrant) : null,
     redacted_fields: record.redactedFields,
     sources,
   };
@@ -392,6 +424,11 @@ async function blameDomain(target: Target, deps: Deps, signal: AbortSignal, find
           "intent. You do not need it: the registrar knows who its customer is, and its abuse contact is the " +
           "channel for reaching them.",
       );
+    } else if (findings.domain.registrant?.individual) {
+      caveats.push(
+        "The registrant is listed by name with no organisation, which usually means a private person. The name is " +
+          "in the public record and I do not repeat it. The registrar's abuse contact is the channel for reaching them.",
+      );
     } else if (!domain.record.registrant) {
       caveats.push(
         "No registrant details were returned. Registries often leave those to the registrar, and registrars " +
@@ -402,6 +439,12 @@ async function blameDomain(target: Target, deps: Deps, signal: AbortSignal, find
   findings.mail = mail.mail;
   findings.addresses = [...web.map((w) => w.out), ...(mail.address ? [mail.address.out] : [])];
 
+  if (web.length > 0) {
+    caveats.push(
+      `DNS records are set by whoever controls ${registrable}. They can point a name at an address whose operator ` +
+        `has never heard of it. Before reporting a hosting network, check that the address really served what you saw.`,
+    );
+  }
   if (web.length === 0 && !failures.some((f) => f.step.startsWith("DNS A/AAAA"))) {
     caveats.push(`${host} does not currently resolve to any public address, so there is no hosting network to report.`);
   }
