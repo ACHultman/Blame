@@ -1,3 +1,4 @@
+import { visible } from "../text.js";
 /**
  * RDAP responses (RFC 9083) are JSON, which is the good news. The contact
  * details inside them are jCard (RFC 7095), which is vCard rewritten as nested
@@ -8,6 +9,8 @@
 export interface Contact {
   roles: string[];
   handle?: string;
+  /** jCard KIND as the registry gave it: "individual", "group", "org". Often absent, sometimes wrong. */
+  kind?: string;
   name?: string;
   organization?: string;
   emails: string[];
@@ -33,6 +36,8 @@ export interface DomainRecord {
   registrant?: {
     name?: string;
     organization?: string;
+    /** jCard KIND, when the server states one. */
+    kind?: string;
     emails: string[];
     /** True when the registrant fields are blank, withheld, or a privacy service. */
     redacted: boolean;
@@ -49,8 +54,10 @@ export interface NetworkRecord {
   cidrs: string[];
   type?: string;
   country?: string;
-  /** The organisation the range is registered to. */
+  /** The organisation the range is registered to. Absent when the registrant is a private person. */
   organization?: string;
+  /** True when the registry says the registrant is an individual. Their name is not carried any further. */
+  registrantIsIndividual?: boolean;
   abuseContacts: Contact[];
   /** Technical, NOC or admin contacts. Only useful when no abuse contact exists. */
   otherContacts: Contact[];
@@ -63,7 +70,10 @@ export interface NetworkRecord {
 
 type Json = Record<string, unknown>;
 
-const EMAIL = /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/;
+// Deliberately narrower than RFC 5322. These addresses end up in mailto: links
+// and in the To line of a report, and a record that says
+// "abuse@example.net?bcc=someone" is not offering an address.
+const EMAIL = /^[a-z0-9._+-]{1,64}@[a-z0-9-]{1,63}(\.[a-z0-9-]{1,63})+$/i;
 const PRIVACY_WORDS =
   /redacted|privacy|private|withheld|whoisguard|proxy|protect|not disclosed|data protected|statutory masking|gdpr masked|contact privacy|domains by proxy|anonymi[sz]/i;
 
@@ -71,10 +81,18 @@ function isObject(value: unknown): value is Json {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
+/** Longest single value taken from a record. Real ones are a line or two. */
+const MAX_VALUE = 1_000;
+
+/**
+ * Every string that leaves this file comes through here. A registry record is
+ * text typed by whoever registered the thing, so hidden characters are made
+ * visible and length is bounded before anyone reads it.
+ */
 function str(value: unknown): string | undefined {
   if (typeof value !== "string") return undefined;
   const trimmed = value.trim();
-  return trimmed === "" ? undefined : trimmed;
+  return trimmed === "" ? undefined : visible(trimmed, { maxLength: MAX_VALUE });
 }
 
 function strings(value: unknown): string[] {
@@ -100,6 +118,11 @@ function parseJCard(vcardArray: unknown): Omit<Contact, "roles" | "handle"> {
     const types = isObject(params) ? ([] as unknown[]).concat(params["type"] ?? []) : [];
 
     switch (name) {
+      case "kind": {
+        const kind = str(value)?.toLowerCase();
+        if (kind) contact.kind = kind;
+        break;
+      }
       case "fn": {
         const fn = str(value);
         if (fn) contact.name = fn;
@@ -243,7 +266,7 @@ export function parseDomain(data: Json): DomainRecord {
 
   const registrant = entities.find((e) => e.contact.roles.includes("registrant"));
   if (registrant) {
-    const { name, organization, emails } = registrant.contact;
+    const { name, organization, emails, kind } = registrant.contact;
     const remarkTitles = objects(registrant.raw["remarks"]).map((r) => str(r["title"]) ?? "");
     const redacted =
       (!name && !organization) ||
@@ -253,6 +276,7 @@ export function parseDomain(data: Json): DomainRecord {
     record.registrant = {
       ...(name ? { name } : {}),
       ...(organization ? { organization } : {}),
+      ...(kind ? { kind } : {}),
       emails,
       redacted,
     };
@@ -317,6 +341,7 @@ export function parseNetwork(data: Json): NetworkRecord {
   const registrant = byDepth.find(
     (e) => e.contact.roles.includes("registrant") && (e.contact.name ?? e.contact.organization),
   );
+  const personal = registrant?.contact.kind === "individual";
   const optional = {
     handle: str(data["handle"]),
     name: str(data["name"]),
@@ -325,9 +350,48 @@ export function parseNetwork(data: Json): NetworkRecord {
     type: str(data["type"]),
     country: str(data["country"]),
     port43: str(data["port43"]),
-    organization: registrant?.contact.name ?? registrant?.contact.organization,
+    // A person's name is not an operator. Their organisation, if they gave one, is.
+    organization: personal ? registrant.contact.organization : (registrant?.contact.name ?? registrant?.contact.organization),
+    registrantIsIndividual: personal && !registrant.contact.organization ? true : undefined,
   };
   const present = Object.fromEntries(Object.entries(optional).filter(([, v]) => v !== undefined));
 
   return { ...present, cidrs, abuseContacts, otherContacts, abuseRemarks, originAsns };
+}
+
+// RFC 2142 mailbox names and the ones network operators actually use.
+const ROLE_MAILBOXES = new Set([
+  "abuse", "noc", "hostmaster", "postmaster", "webmaster", "security", "cert", "csirt", "soc", "admin", "administrator",
+  "sysadmin", "ops", "operations", "netops", "network", "support", "helpdesk", "info", "contact", "ipadmin", "dns",
+  "dnsadmin", "registry", "peering", "tech", "technical", "legal", "compliance", "trust", "takedown", "report", "spam",
+  "phishing", "ripe", "arin", "apnic", "lacnic", "afrinic", "lir", "it",
+]);
+
+/** True when a mailbox is named for a job, not for a person: noc@, ip-admin@, abuse.reports@. */
+export function isRoleMailbox(email: string): boolean {
+  const local = email.slice(0, email.lastIndexOf("@")).toLowerCase();
+  const tokens = local.split(/[._+-]/).filter((t) => t !== "");
+  return ROLE_MAILBOXES.has(local) || tokens.some((t) => ROLE_MAILBOXES.has(t)) || ROLE_MAILBOXES.has(tokens.join(""));
+}
+
+/**
+ * The part of a contact that is safe to repeat. A registry record can list a
+ * named person, with their own email address and phone number, next to a role
+ * desk. This tool finds operators and their abuse desks. It does not hand out
+ * people.
+ *
+ * A contact the registry calls a group or an organisation passes through. One
+ * it calls an individual, or does not classify and gives no organisation for,
+ * keeps only mailboxes named for a role, and loses its phone numbers. Registries
+ * do mislabel shared desks as individuals, which is why the mailbox name is
+ * checked instead of dropping the contact outright.
+ */
+export function roleContactOnly(contact: Contact): { contact: Contact; withheld: boolean } {
+  const organisational = contact.kind === "group" || contact.kind === "org" || (contact.kind === undefined && Boolean(contact.organization));
+  if (organisational) return { contact, withheld: false };
+  const emails = contact.emails.filter(isRoleMailbox);
+  return {
+    contact: { ...contact, emails, phones: [] },
+    withheld: emails.length < contact.emails.length || contact.phones.length > 0,
+  };
 }

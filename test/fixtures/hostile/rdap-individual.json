@@ -1,0 +1,99 @@
+{
+ "objectClassName": "ip network",
+ "handle": "NET-8-8-8-0-2",
+ "startAddress": "8.8.8.0",
+ "endAddress": "8.8.8.255",
+ "ipVersion": "v4",
+ "name": "DSL-CUSTOMER-4411",
+ "type": "DIRECT ALLOCATION",
+ "country": "US",
+ "cidr0_cidrs": [
+  {
+   "v4prefix": "8.8.8.0",
+   "length": 24
+  }
+ ],
+ "links": [
+  {
+   "value": "https://rdap.arin.net/registry/ip/8.8.8.8",
+   "rel": "self",
+   "type": "application/rdap+json",
+   "href": "https://rdap.arin.net/registry/ip/8.8.8.0"
+  }
+ ],
+ "rdapConformance": [
+  "rdap_level_0",
+  "cidr0"
+ ],
+ "port43": "whois.arin.net",
+ "status": [
+  "active"
+ ],
+ "entities": [
+  {
+   "objectClassName": "entity",
+   "handle": "PERSON1",
+   "roles": [
+    "registrant",
+    "abuse",
+    "technical"
+   ],
+   "vcardArray": [
+    "vcard",
+    [
+     [
+      "version",
+      {},
+      "text",
+      "4.0"
+     ],
+     [
+      "fn",
+      {},
+      "text",
+      "Jordan Example-Person"
+     ],
+     [
+      "kind",
+      {},
+      "text",
+      "individual"
+     ],
+     [
+      "email",
+      {},
+      "text",
+      "jordan.personal@example.org"
+     ],
+     [
+      "tel",
+      {
+       "type": [
+        "work",
+        "voice"
+       ]
+      },
+      "text",
+      "+1-555-0142"
+     ],
+     [
+      "adr",
+      {
+       "label": "12 Example Lane\nExampleville"
+      },
+      "text",
+      [
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ]
+     ]
+    ]
+   ]
+  }
+ ]
+}

@@ -1,6 +1,7 @@
 import { whoToBlame, type Deps } from "./blame.js";
 import { UserError } from "./errors.js";
 import { analyzeHeaders } from "./headers.js";
+import { parseIp } from "./ip.js";
 import type { ContactOut, Findings, Report } from "./schema.js";
 
 export type IncidentType = "phishing" | "malware" | "spam" | "scanning" | "brute_force" | "other";
@@ -24,6 +25,13 @@ export interface ReportInput {
       }
     | undefined;
   send_to?: "auto" | "hosting" | "registrar" | "mail" | undefined;
+  /**
+   * Also defang IP addresses and the registry URLs cited as sources, not only
+   * the evidence URLs. The web app sets this: its draft is pasted straight
+   * into a mail client, where anything that looks like an address becomes a
+   * link. Evidence quoted verbatim (headers, log lines) is never altered.
+   */
+  defang_addresses?: boolean | undefined;
 }
 
 const INCIDENT: Record<IncidentType, { label: string; ask: string }> = {
@@ -74,6 +82,29 @@ export function defang(text: string): string {
     .replace(/^http/i, "hxxp")
     .replace(/:\/\//g, "[://]")
     .replace(/\./g, "[.]");
+}
+
+/** 8[.]8[.]8[.]8 and 2606[:]4700[:][:]1111. Anything that is not an address goes through defang(). */
+export function defangAddress(text: string): string {
+  const ip = parseIp(text.trim());
+  if (!ip) return defang(text);
+  return ip.version === 4 ? ip.address.replace(/\./g, "[.]") : ip.address.replace(/:/g, "[:]");
+}
+
+/** Every address and URL in a sentence this module wrote itself, defanged in place. */
+function defangWithin(line: string): string {
+  return line
+    .split(/(\s+)/)
+    .map((word) => {
+      const core = /^([("]*)(.*?)([)",.]*)$/.exec(word);
+      const [, lead = "", body = "", trail = ""] = core ?? [];
+      if (/^https?:\/\//i.test(body)) return `${lead}${defang(body)}${trail}`;
+      const slash = body.indexOf("/");
+      const host = slash >= 0 ? body.slice(0, slash) : body;
+      if (parseIp(host)) return `${lead}${defangAddress(host)}${slash >= 0 ? body.slice(slash) : ""}${trail}`;
+      return word;
+    })
+    .join("");
 }
 
 function clean(items: string[] | undefined): string[] {
@@ -170,7 +201,7 @@ export async function draftAbuseReport(input: ReportInput, deps: Deps, signal?: 
         if (analysis.origin.confidence !== "high") {
           warnings.push(
             `The sending address ${analysis.origin.ip} was inferred from the Received chain with ` +
-              `${analysis.origin.confidence} confidence. Check it with parse_email_headers before sending.`,
+              `${analysis.origin.confidence} confidence. Read the header analysis (parse_email_headers) before sending: it shows the reasoning.`,
           );
         }
       }
@@ -237,7 +268,10 @@ export async function draftAbuseReport(input: ReportInput, deps: Deps, signal?: 
   warnings.push("Read it before you send it. This tool drafts. It does not send, and it has not verified your evidence.");
 
   const incident = INCIDENT[input.incident_type];
-  const shownTarget = findings.addresses[0]?.role === "queried" ? findings.query.looked_up : defang(findings.query.looked_up);
+  const all = input.defang_addresses === true;
+  const address = (text: string): string => (all ? defangAddress(text) : text);
+  const sentence = (text: string): string => (all ? defangWithin(text) : text);
+  const shownTarget = findings.addresses[0]?.role === "queried" ? address(findings.query.looked_up) : defang(findings.query.looked_up);
   const originalTarget = lookupTarget === input.target ? null : defang(input.target.trim());
 
   const body: string[] = ["Hello,", ""];
@@ -246,6 +280,7 @@ export async function draftAbuseReport(input: ReportInput, deps: Deps, signal?: 
     : "";
   body.push(
     `I am reporting ${incident.label} involving ${shownTarget}${originalTarget ? ` (in connection with ${originalTarget})` : ""}.${addressedTo}`,
+    ...(all ? ["", "Addresses and URLs in this message are defanged: read hxxp as http and remove the square brackets."] : []),
     "",
     "What happened",
     summary,
@@ -253,27 +288,36 @@ export async function draftAbuseReport(input: ReportInput, deps: Deps, signal?: 
     "Evidence",
   );
   if (urls.length > 0) {
-    body.push("URLs (defanged: read hxxp as http and remove the square brackets):");
+    body.push(
+      all
+        ? "URLs:"
+        : "URLs (defanged: read hxxp as http and remove the square brackets):",
+    );
     // The same URL pasted once live and once defanged is still one URL.
     for (const url of new Set(urls.map(defang))) body.push(`  ${url}`);
   }
   if (sourceIps.length > 0) {
     body.push("Source addresses:");
-    for (const ip of sourceIps) body.push(`  ${ip}`);
+    for (const ip of sourceIps) body.push(`  ${address(ip)}`);
   }
   if (observedAt.length > 0) {
     body.push("Observed at:");
     for (const stamp of observedAt) body.push(`  ${stamp}`);
   }
   if (emailHeaders !== "") {
-    body.push("Full email headers:", "----- BEGIN HEADERS -----", emailHeaders, "----- END HEADERS -----");
+    body.push(
+      all ? "Full email headers (verbatim, not defanged):" : "Full email headers:",
+      "----- BEGIN HEADERS -----",
+      emailHeaders,
+      "----- END HEADERS -----",
+    );
   }
   if (logExcerpt !== "") {
-    body.push("Log excerpt:", "----- BEGIN LOG -----", logExcerpt, "----- END LOG -----");
+    body.push(all ? "Log excerpt (verbatim, not defanged):" : "Log excerpt:", "----- BEGIN LOG -----", logExcerpt, "----- END LOG -----");
   }
   body.push("", "How this recipient was identified");
-  if (headerOriginNote) body.push(headerOriginNote);
-  body.push(...provenance(findings, recipient));
+  if (headerOriginNote) body.push(sentence(headerOriginNote));
+  body.push(...provenance(findings, recipient).map(sentence));
   body.push("", "Requested action", `${incident.ask} I can provide more detail on request.`, "", "Regards,", ...signature);
 
   const others = findings.contacts

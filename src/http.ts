@@ -1,6 +1,6 @@
-import { isIP } from "node:net";
 import { TtlCache } from "./cache.js";
 import { LookupError } from "./errors.js";
+import { parseIp } from "./ip.js";
 
 export type FetchLike = (url: string, init: RequestInit) => Promise<Response>;
 
@@ -58,7 +58,7 @@ export function assertPublicHttpsUrl(raw: string): URL {
     url.protocol !== "https:" ||
     url.username !== "" ||
     url.password !== "" ||
-    isIP(host) !== 0 ||
+    parseIp(host) !== null ||
     !host.includes(".") ||
     /(^|\.)(localhost|local|internal|lan|home\.arpa)$/i.test(host);
   if (blocked) {
@@ -181,7 +181,8 @@ export class HttpClient {
       currentUrl = assertPublicHttpsUrl(new URL(location, currentUrl).toString()).toString();
     }
 
-    const finalUrl = currentUrl;
+    // A fetch that follows redirects itself (a browser's) says where it ended up.
+    const finalUrl = response.url || currentUrl;
     if (response.status === 404) {
       await response.body?.cancel();
       throw new LookupError("not_found", `${hostOf(finalUrl)} has no record for this query (HTTP 404).`, {

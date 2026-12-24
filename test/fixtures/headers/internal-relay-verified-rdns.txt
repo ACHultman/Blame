@@ -1,0 +1,11 @@
+Received: from mx1.uni.example (mx1.uni.example [9.9.9.9])
+	by mailbox.uni.example (Postfix) with ESMTPS id 4F0A01C0DE
+	for <someone@uni.example>; Tue,  1 Dec 2026 14:14:09 +0000 (UTC)
+Received: from mail.bulk-sender.example (mail.bulk-sender.example [8.8.8.8])
+	by mx1.uni.example (Postfix) with ESMTPS id 3E0900BEEF
+	for <someone@uni.example>; Tue,  1 Dec 2026 14:14:08 +0000 (UTC)
+Received: from secure.bank.example (secure.bank.example [1.1.1.1])
+	by mail.bulk-sender.example with ESMTP; Tue, 1 Dec 2026 14:14:01 +0000
+From: Your Bank <alerts@bank.example>
+Subject: Confirm your details
+Date: Tue, 1 Dec 2026 14:14:00 +0000

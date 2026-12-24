@@ -1,0 +1,9 @@
+Received: from relay.receiver.example (relay.receiver.example [8.8.8.8] (may be forged))
+	by mx.receiver.example (8.17.1/8.17.1) with ESMTP id 4B1EECx012345
+	for <someone@receiver.example>; Tue, 1 Dec 2026 14:14:08 GMT
+Received: from mail.innocent-isp.example (mail.innocent-isp.example [1.1.1.1])
+	by relay.receiver.example (8.17.1/8.17.1) with ESMTP id 4B1EE1x054321
+	for <someone@receiver.example>; Tue, 1 Dec 2026 14:14:02 GMT
+From: Support <support@innocent-isp.example>
+Subject: Your mailbox is full
+Date: Tue, 1 Dec 2026 14:14:00 +0000

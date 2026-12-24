@@ -2,7 +2,7 @@ import { createRequire } from "node:module";
 import { McpServer, type CallToolResult } from "@modelcontextprotocol/server";
 import * as z from "zod/v4";
 import { whoToBlame, type Deps } from "./blame.js";
-import { systemDns } from "./dns.js";
+import { systemDns } from "./dns-system.js";
 import { isExpected } from "./errors.js";
 import { analyzeHeaders } from "./headers.js";
 import { HttpClient } from "./http.js";

@@ -1,0 +1,31 @@
+Received: from MW4PR01MB1111.namprd01.prod.outlook.com (2603:10b6:303:1::10)
+ by BY5PR01MB2222.namprd01.prod.outlook.com with HTTPS; Wed, 2 Dec 2026
+ 09:30:14 +0000
+Received: from DS7NAM11FT033.eop-nam11.prod.protection.outlook.com
+ (2603:10b6:5:3b9:cafe::3f) by MW4PR01MB1111.namprd01.prod.outlook.com
+ (2603:10b6:303:1::10) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.9999.1; Wed, 2 Dec
+ 2026 09:30:13 +0000
+Authentication-Results: spf=none (sender IP is 8.8.8.8)
+ smtp.mailfrom=invoices.example; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=innocent-isp.example;
+Received-SPF: None (protection.outlook.com: invoices.example does not
+ designate permitted sender hosts)
+Received: from DM6PR01MB0000.namprd01.prod.outlook.com (8.8.8.8) by
+ DS7NAM11FT033.mail.protection.outlook.com (10.13.1.1) with Microsoft SMTP
+ Server id 15.20.9999.1 via Frontend Transport; Wed, 2 Dec 2026 09:30:12 +0000
+Authentication-Results: spf=pass (sender IP is 1.1.1.1)
+ smtp.mailfrom=innocent-isp.example; dkim=pass (signature was verified)
+ header.d=innocent-isp.example;dmarc=pass action=none
+ header.from=innocent-isp.example;
+Received-SPF: Pass (protection.outlook.com: domain of innocent-isp.example
+ designates 1.1.1.1 as permitted sender) receiver=protection.outlook.com;
+ client-ip=1.1.1.1; helo=mail.innocent-isp.example;
+Received: from mail.innocent-isp.example (1.1.1.1) by
+ BN8NAM11FT999.mail.protection.outlook.com (10.13.9.9) with Microsoft SMTP
+ Server id 15.20.9999.1 via Frontend Transport; Wed, 2 Dec 2026 09:30:05 +0000
+From: Support <support@innocent-isp.example>
+To: someone@tenant.example
+Subject: Action required
+Date: Wed, 2 Dec 2026 09:30:00 +0000
+Message-ID: <20261202093000.9999@innocent-isp.example>

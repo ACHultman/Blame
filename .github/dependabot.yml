@@ -13,3 +13,11 @@ updates:
     groups:
       dev:
         dependency-type: development
+  # The web app's build and test tools. It has no runtime dependencies of its own.
+  - package-ecosystem: npm
+    directory: /web
+    schedule:
+      interval: monthly
+    groups:
+      dev:
+        dependency-type: development

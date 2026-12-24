@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { UserError } from "../src/errors.js";
 import { renderReport } from "../src/render.js";
-import { defang, draftAbuseReport, type ReportInput } from "../src/report.js";
+import { defang, defangAddress, draftAbuseReport, type ReportInput } from "../src/report.js";
 import { ReportSchema } from "../src/schema.js";
 import { PHISH_VIA_GMAIL } from "./samples.js";
 import { world, type FakeDnsData } from "./helpers.js";
@@ -49,6 +49,44 @@ describe("draft_abuse_report", () => {
     expect(body).toContain("  hxxps[://]login[.]namecheap[.]com/verify?id=7");
     expect(body.match(/hxxps/g)).toHaveLength(1);
     expect(body).not.toContain("https://login.namecheap.com");
+  });
+
+  it("leaves addresses alone unless asked, and then defangs every one it wrote itself", async () => {
+    const input: ReportInput = {
+      target: "8.8.8.8",
+      incident_type: "brute_force",
+      summary: "Repeated failed SSH logins against our bastion host from this address.",
+      evidence: {
+        source_ips: ["8.8.8.8", "2606:4700:4700::1111"],
+        observed_at: ["2026-12-01T14:05:00Z"],
+        log_excerpt: "Dec  1 14:05:00 bastion sshd[1]: Failed password for root from 8.8.8.8 port 51234 ssh2",
+      },
+    };
+    const plain = await draftAbuseReport(input, world().deps);
+    expect(plain.subject).toBe("Abuse report: repeated unauthorized login attempts involving 8.8.8.8");
+    expect(plain.body).toContain("- 8.8.8.8 is in 8.8.8.0/24 (GOGL), registered to Google LLC (source: https://rdap.arin.net/registry/ip/8.8.8.8)");
+
+    const safe = await draftAbuseReport({ ...input, defang_addresses: true }, world().deps);
+    expect(safe.subject).toBe("Abuse report: repeated unauthorized login attempts involving 8[.]8[.]8[.]8");
+    expect(safe.body).toContain("Addresses and URLs in this message are defanged");
+    expect(safe.body).toContain("  8[.]8[.]8[.]8\n  2606[:]4700[:]4700[:][:]1111");
+    expect(safe.body).toContain(
+      "- 8[.]8[.]8[.]8 is in 8[.]8[.]8[.]0/24 (GOGL), registered to Google LLC (source: hxxps[://]rdap[.]arin[.]net/registry/ip/8[.]8[.]8[.]8)",
+    );
+    // What the user supplied as evidence is quoted exactly, and labelled as such.
+    expect(safe.body).toContain("Log excerpt (verbatim, not defanged):");
+    expect(safe.body).toContain("Failed password for root from 8.8.8.8 port 51234");
+    // Outside the quoted evidence, nothing is left that a mail client would turn into a link.
+    const outside = safe.body.replace(/----- BEGIN LOG -----[\s\S]*----- END LOG -----/, "");
+    expect(outside).not.toMatch(/https?:\/\/|\d+\.\d+\.\d+\.\d+/);
+    // The recipient is still a working address.
+    expect(safe.to).toEqual(["network-abuse@google.com"]);
+  });
+
+  it("defangs addresses of both families and passes anything else to defang()", () => {
+    expect(defangAddress("8.8.8.8")).toBe("8[.]8[.]8[.]8");
+    expect(defangAddress("2606:4700:4700::1111")).toBe("2606[:]4700[:]4700[:][:]1111");
+    expect(defangAddress("example.com")).toBe("example[.]com");
   });
 
   it("does not defang evidence a second time when it arrives defanged", async () => {

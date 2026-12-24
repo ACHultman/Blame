@@ -1,0 +1,88 @@
+[
+  {
+    "file": "forged-spf-below-handoff.txt",
+    "kind": "forgery",
+    "story": "The receiver writes no SPF header. The sender at 8.8.8.8 supplies its own Received-SPF and Received lines naming 1.1.1.1. 0.1.x believed the SPF header and named 1.1.1.1 with high confidence.",
+    "origin": "8.8.8.8",
+    "confidence": "medium",
+    "innocent": "1.1.1.1",
+    "warning": "built to shift blame onto 1\\.1\\.1\\.1"
+  },
+  {
+    "file": "helo-borrows-receiver-name.txt",
+    "kind": "forgery",
+    "story": "The sender at 8.8.8.8 says HELO with a name in the receiver's own domain, then supplies a Received line in which 1.1.1.1 hands the message to that name. 0.1.x took the first hop for an internal relay and named 1.1.1.1.",
+    "origin": "8.8.8.8",
+    "confidence": "medium",
+    "innocent": "1.1.1.1",
+    "alternative": "1.1.1.1",
+    "warning": "borrowing the receiver's name"
+  },
+  {
+    "file": "rdns-may-be-forged.txt",
+    "kind": "forgery",
+    "story": "As above, on a server that prints the reverse-DNS name with '(may be forged)' because it does not resolve back to the address.",
+    "origin": "8.8.8.8",
+    "confidence": "medium",
+    "innocent": "1.1.1.1",
+    "alternative": "1.1.1.1",
+    "warning": "borrowing the receiver's name"
+  },
+  {
+    "file": "forged-chain-under-exchange-online.txt",
+    "kind": "forgery",
+    "story": "Mail into Exchange Online from 8.8.8.8, which says HELO with an outlook.com name and supplies a complete forged edge: Authentication-Results, Received-SPF and a Received line naming 1.1.1.1. The real stamp sits above the forged one.",
+    "origin": "8.8.8.8",
+    "confidence": "high",
+    "innocent": "1.1.1.1",
+    "warning": "built to shift blame onto 1\\.1\\.1\\.1"
+  },
+  {
+    "file": "forged-auth-results-first-header.txt",
+    "kind": "forgery",
+    "story": "The sender's first header is an Authentication-Results line in the receiver's name saying everything passed. It lands directly under the receiver's Received line.",
+    "origin": "8.8.8.8",
+    "confidence": "medium",
+    "authentication_written_by_receiver": false
+  },
+  {
+    "file": "backdated-hops.txt",
+    "kind": "forgery",
+    "story": "Supplied Received lines that route the message through 1.1.1.1, with a date two days after the receiver took delivery.",
+    "origin": "8.8.8.8",
+    "confidence": "medium",
+    "innocent": "1.1.1.1",
+    "warning": "dated \\d+ minutes after the line above it"
+  },
+  {
+    "file": "exchange-online-genuine.txt",
+    "kind": "genuine",
+    "story": "Ordinary mail into Exchange Online. Three internal hops on public addresses, then the edge, stamped with the connecting address.",
+    "origin": "8.8.8.8",
+    "confidence": "high",
+    "authentication_written_by_receiver": true
+  },
+  {
+    "file": "internal-relay-verified-rdns.txt",
+    "kind": "genuine",
+    "story": "A receiver with its own relay on a public address. The mailbox server looked the relay up and got a name in its own domain.",
+    "origin": "8.8.8.8",
+    "confidence": "medium",
+    "innocent": "1.1.1.1"
+  },
+  {
+    "file": "homoglyph-and-bidi.txt",
+    "kind": "hostile-text",
+    "story": "A From address at a Cyrillic lookalike of paypal.com with the real address as its display name, a right-to-left override in the Subject, and a zero-width space in Reply-To.",
+    "origin": "8.8.8.8",
+    "confidence": "medium",
+    "warning": "reads like paypal\\.com, which is a different name"
+  },
+  {
+    "file": "script-injection.txt",
+    "kind": "hostile-text",
+    "story": "Markup in every field a sender controls: HELO name, server names, results, addresses, subject, date, message id.",
+    "origin": "8.8.8.8",
+    "confidence": "medium"
+  }
+]

@@ -1,0 +1,22 @@
+Received: from MW4PR01MB1111.namprd01.prod.outlook.com (2603:10b6:303:1::10)
+ by BY5PR01MB2222.namprd01.prod.outlook.com with HTTPS; Wed, 2 Dec 2026
+ 09:30:14 +0000
+Received: from DS7NAM11FT033.eop-nam11.prod.protection.outlook.com
+ (2603:10b6:5:3b9:cafe::3f) by MW4PR01MB1111.namprd01.prod.outlook.com
+ (2603:10b6:303:1::10) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.9999.1; Wed, 2 Dec
+ 2026 09:30:13 +0000
+Authentication-Results: spf=softfail (sender IP is 8.8.8.8)
+ smtp.mailfrom=bulk-sender.example; dkim=none (message not signed)
+ header.d=none;dmarc=fail action=quarantine header.from=bank.example;
+Received-SPF: SoftFail (protection.outlook.com: domain of transitioning
+ bulk-sender.example discourages use of 8.8.8.8 as permitted sender)
+Received: from smtp.bulk-sender.example (8.8.8.8) by
+ DS7NAM11FT033.mail.protection.outlook.com (10.13.1.1) with Microsoft SMTP
+ Server id 15.20.9999.1 via Frontend Transport; Wed, 2 Dec 2026 09:30:12 +0000
+Received: from workstation (unknown [192.168.1.44]) by smtp.bulk-sender.example; Wed, 2 Dec 2026 09:30:05 +0000
+From: Your Bank <alerts@bank.example>
+To: someone@tenant.example
+Subject: Confirm your details
+Date: Wed, 2 Dec 2026 09:30:00 +0000
+Message-ID: <20261202093000.1111@bulk-sender.example>

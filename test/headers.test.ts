@@ -42,7 +42,7 @@ describe("parse_email_headers", () => {
       message_id: "<20261201141400.4ABCD1234@mail.bulk-sender.example>",
       dkim_domains: ["paypa1-secure.com"],
     });
-    expect(a.authentication).toEqual({ spf: "softfail", dkim: "fail", dmarc: "fail" });
+    expect(a.authentication).toMatchObject({ spf: "softfail", dkim: "fail", dmarc: "fail" });
   });
 
   it("ignores anything after the blank line that ends the headers", () => {
@@ -50,11 +50,17 @@ describe("parse_email_headers", () => {
     expect(a.hops.some((h) => h.from_ip === "9.9.9.9")).toBe(false);
   });
 
-  it("without SPF, walks the chain and skips hand-offs inside one organisation", () => {
+  // 0.1.x walked past this hop because its HELO name was in the receiver's
+  // domain, and named 8.8.8.8 with medium confidence. A HELO name is whatever
+  // the connecting server types. Real Exchange Online mail carries a stamp
+  // that settles it (see the forgery tests); without one, the observed address stays.
+  it("does not move past an observed public address because of a HELO name", () => {
     const a = analyzeHeaders(VIA_OUTLOOK_NO_SPF);
     expect(a.hops.map((h) => h.ip_scope)).toEqual(["public", "public", "public", "private"]);
-    expect(a.origin).toMatchObject({ ip: "8.8.8.8", basis: "received_chain", confidence: "medium" });
-    expect(a.origin?.explanation).toMatch(/Received header 2/);
+    expect(a.origin).toMatchObject({ ip: "2603:10a6:10:1a::20", basis: "received_chain", confidence: "medium" });
+    expect(a.origin?.alternatives.map((o) => o.ip)).toEqual(["8.8.8.8"]);
+    expect(a.origin?.alternatives[0]?.condition).toMatch(/only if 2603:10a6:10:1a::20 is one of your own/);
+    expect(a.hops.map((h) => h.trust)).toEqual(["receiver", "claimed", "claimed", "claimed"]);
   });
 
   it("handles CRLF line endings and IPv6 literals", () => {

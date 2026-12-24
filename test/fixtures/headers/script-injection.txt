@@ -1,0 +1,15 @@
+Received: from <svg/onload=window.__pwned=1> (<img src=x onerror="window.__pwned=1"> [8.8.8.8])
+	by mx.receiver.example<script>window.__pwned=1;alert(1)</script> (Postfix) with ESMTPS id 4F0A01C0DE
+	for <someone@receiver.example>; Tue,  1 Dec 2026 14:14:08 +0000 (UTC)
+Authentication-Results: mx.receiver.example; spf=pass smtp.mailfrom=<img src=x onerror="window.__pwned=1">;
+	dkim=pass header.d=<script>window.__pwned=1;alert(1)</script>; dmarc=pass header.from=<svg/onload=window.__pwned=1>
+Received: from "><iframe src=javascript:alert(1)> (unknown [1.1.1.1])
+	by javascript:alert(1) with ESMTP; Tue,  1 Dec 2026 14:14:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; d=<script>window.__pwned=1;alert(1)</script>; s=default; bh=abc=; b=def=
+Return-Path: <<img src=x onerror="window.__pwned=1">@invoices.example>
+From: "<script>window.__pwned=1;alert(1)</script>" <a@invoices.example>
+Reply-To: <img src=x onerror="window.__pwned=1">
+To: someone@receiver.example
+Subject: <script>window.__pwned=1;alert(1)</script><img src=x onerror="window.__pwned=1"><svg/onload=window.__pwned=1> =?utf-8?B?PHNjcmlwdD53aW5kb3cuX19wd25lZD0xPC9zY3JpcHQ+?=
+Date: <script>window.__pwned=1;alert(1)</script>
+Message-ID: <<img src=x onerror="window.__pwned=1">>

@@ -251,6 +251,75 @@ describe("who_to_blame: addresses", () => {
     expect(f.contacts[0]?.confidence_note).toMatch(/no abuse contact\. This is the technical contact/);
   });
 
+  // Registry records list people as well as desks. The tool is for finding
+  // desks. Derived from the recorded AFRINIC response, with invented names.
+  it("does not pass on a named individual's contact details", async () => {
+    const recordedAfrinic = fixture("ip-196.216.2.1.afrinic");
+    const person = (roles: string[], email: string) => ({
+      objectClassName: "entity",
+      handle: "PERSON-TEST",
+      roles,
+      vcardArray: [
+        "vcard",
+        [
+          ["version", {}, "text", "4.0"],
+          ["kind", {}, "text", "individual"],
+          ["fn", {}, "text", "Alex Example"],
+          ["email", {}, "text", email],
+          ["tel", { type: ["voice"] }, "text", "+230 555 0100"],
+        ],
+      ],
+    });
+    const onlyPeople = { ...recordedAfrinic, entities: [person(["technical"], "alex.example@afrinic.net"), person(["administrative"], "a.example@afrinic.net")] };
+    const { deps } = world({ routes: { ...RECORDED, "https://rdap.afrinic.net/rdap/ip/196.216.2.1": onlyPeople } });
+    const f = await whoToBlame("196.216.2.1", deps);
+    expect(f.contacts).toEqual([]);
+    expect(f.caveats.join(" ")).toMatch(/only contacts it lists are named individuals, and I do not pass on personal contact details/);
+    const everything = JSON.stringify(f) + renderFindings(f);
+    expect(everything).not.toMatch(/Alex Example|alex\.example@|a\.example@|555 0100/);
+
+    // An abuse contact filed under a person keeps its mailbox and loses the phone number.
+    const personalAbuse = { ...recordedAfrinic, entities: [person(["abuse"], "abuse@afrinic.net")] };
+    const second = world({ routes: { ...RECORDED, "https://rdap.afrinic.net/rdap/ip/196.216.2.1": personalAbuse } });
+    const g = await whoToBlame("196.216.2.1", second.deps);
+    expect(g.contacts[0]).toMatchObject({ emails: ["abuse@afrinic.net"], phones: [], confidence: "high" });
+    expect(JSON.stringify(g)).not.toMatch(/Alex Example|555 0100/);
+  });
+
+  it("keeps a role mailbox the registry mislabelled as an individual, without its phone number", async () => {
+    const { deps } = world();
+    const f = await whoToBlame("196.216.2.1", deps);
+    // AFRINIC files "Infrastructure Team" under kind individual.
+    expect(f.contacts[0]).toMatchObject({ emails: ["sysadmin@afrinic.net"], phones: [], confidence: "low" });
+  });
+
+  it("does not repeat the name of a registrant who looks like a private person", async () => {
+    const registry = fixture("domain-example.com");
+    const withPerson = {
+      ...registry,
+      entities: [
+        ...(registry["entities"] as unknown[]),
+        {
+          objectClassName: "entity",
+          roles: ["registrant"],
+          vcardArray: ["vcard", [["version", {}, "text", "4.0"], ["fn", {}, "text", "Alex Example"], ["email", {}, "text", "alex@example.org"]]],
+        },
+      ],
+    };
+    const { deps } = world({ routes: { ...RECORDED, "https://rdap.verisign.com/com/v1/domain/example.com": withPerson } });
+    const f = await whoToBlame("example.com", deps);
+    expect(f.domain?.registrant).toEqual({ redacted: false, individual: true });
+    expect(f.caveats.join(" ")).toMatch(/usually means a private person\. The name is in the public record and I do not repeat it/);
+    expect(renderFindings(f)).toContain("Registrant: a private individual (name not repeated here)");
+    expect(JSON.stringify(f) + renderFindings(f)).not.toMatch(/Alex Example|alex@example\.org/);
+  });
+
+  it("warns that DNS can point a name at somebody else's address", async () => {
+    const { deps } = world({ dns: { a: { "example.com": ["8.8.8.8"] } } });
+    const f = await whoToBlame("example.com", deps);
+    expect(f.caveats.join(" ")).toMatch(/DNS records are set by whoever controls example\.com\. They can point a name at an address whose operator has never heard of it/);
+  });
+
   it("says so when the registry publishes no contact at all", async () => {
     // Derived from the recorded ARIN response by deleting its entities.
     const bare = { ...fixture("ip-8.8.8.8.arin"), entities: [] };

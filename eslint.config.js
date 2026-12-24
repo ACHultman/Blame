@@ -2,7 +2,8 @@ import js from "@eslint/js";
 import tseslint from "typescript-eslint";
 
 export default tseslint.config(
-  { ignores: ["dist/", "build/", "node_modules/", "legacy/"] },
+  // web/ has its own config and its own CI job: it is browser code with browser types.
+  { ignores: ["dist/", "build/", "node_modules/", "legacy/", "web/"] },
   js.configs.recommended,
   ...tseslint.configs.strictTypeChecked,
   {
