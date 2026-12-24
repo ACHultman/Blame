@@ -12,6 +12,12 @@ async function audit(page: Page): Promise<void> {
   expect(found.violations.map((v) => `${v.id}: ${v.help} (${v.nodes.map((n) => n.target.join(" ")).slice(0, 3).join(", ")})`)).toEqual([]);
 }
 
+/** The whole page, or its top when the page is taller than the browser can capture in one image. */
+async function shot(page: Page, path: string): Promise<void> {
+  const height = await page.evaluate(() => document.documentElement.scrollHeight * window.devicePixelRatio);
+  await page.screenshot({ path, fullPage: height < 30_000 });
+}
+
 async function noSidewaysScroll(page: Page): Promise<void> {
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   expect(overflow).toBeLessThanOrEqual(0);
@@ -25,7 +31,7 @@ for (const scheme of ["light", "dark"] as const) {
       await open(page);
       await audit(page);
       await noSidewaysScroll(page);
-      await page.screenshot({ path: `${shots}${info.project.name}-${scheme}-1-empty.png`, fullPage: true });
+      await shot(page, `${shots}${info.project.name}-${scheme}-1-empty.png`);
     });
 
     test("a lookup result and its drafted report", async ({ page }, info) => {
@@ -33,7 +39,7 @@ for (const scheme of ["light", "dark"] as const) {
       await lookUp(page, "example.com");
       await audit(page);
       await noSidewaysScroll(page);
-      await page.screenshot({ path: `${shots}${info.project.name}-${scheme}-2-lookup.png`, fullPage: true });
+      await shot(page, `${shots}${info.project.name}-${scheme}-2-lookup.png`);
 
       await page.getByLabel("What kind of abuse is it?").selectOption("phishing");
       await page.getByLabel("What happened?").fill("This page imitates a bank login form.");
@@ -43,7 +49,7 @@ for (const scheme of ["light", "dark"] as const) {
       await audit(page);
       await noSidewaysScroll(page);
       await page.locator(".report").last().scrollIntoViewIfNeeded();
-      await page.screenshot({ path: `${shots}${info.project.name}-${scheme}-3-report.png`, fullPage: true });
+      await shot(page, `${shots}${info.project.name}-${scheme}-3-report.png`);
     });
 
     test("a header analysis of a forgery", async ({ page }, info) => {
@@ -53,7 +59,7 @@ for (const scheme of ["light", "dark"] as const) {
       await expect(results(page).locator("h2")).toBeFocused();
       await audit(page);
       await noSidewaysScroll(page);
-      await page.screenshot({ path: `${shots}${info.project.name}-${scheme}-4-headers.png`, fullPage: true });
+      await shot(page, `${shots}${info.project.name}-${scheme}-4-headers.png`);
     });
 
     test("an error and a blocked registry", async ({ page }) => {

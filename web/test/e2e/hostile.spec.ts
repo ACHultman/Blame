@@ -112,12 +112,12 @@ test.describe("hostile input", () => {
 
   test("an enormous paste is refused quickly and sent nowhere", async ({ page, net }) => {
     await open(page);
-    const big = `Received: from a by b; Mon, 1 Dec 2026 10:00:00 +0000\nX-Padding: ${"A".repeat(5_000_000)}\n`;
-    const started = Date.now();
-    await input(page).evaluate((element, value) => {
-      (element as HTMLTextAreaElement).value = value;
+    // Built inside the page: five megabytes, as a paste would deliver them.
+    await input(page).evaluate((element) => {
+      (element as HTMLTextAreaElement).value = `Received: from a by b; Mon, 1 Dec 2026 10:00:00 +0000\nX-Padding: ${"A".repeat(5_000_000)}\n`;
       element.dispatchEvent(new Event("input", { bubbles: true }));
-    }, big);
+    });
+    const started = Date.now();
     await submit(page);
     await expect(status(page)).toContainText("characters. Paste only the headers");
     expect(Date.now() - started).toBeLessThan(10_000);

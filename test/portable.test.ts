@@ -43,7 +43,7 @@ function closure(): Map<string, { packages: string[] }> {
 
 describe("the code shared with the web app", () => {
   const modules = closure();
-  const names = [...modules.keys()].map((file) => relative(src, file)).sort();
+  const names = [...modules.keys()].map((file) => relative(src, file).replaceAll("\\", "/")).sort();
 
   it("is the set of modules I think it is", () => {
     expect(names).toEqual([
