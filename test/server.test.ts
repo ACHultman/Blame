@@ -1,34 +1,48 @@
 import { Client } from "@modelcontextprotocol/client";
 import { InMemoryTransport } from "@modelcontextprotocol/server";
-import { afterEach, describe, expect, it } from "vitest";
+import { serveStdio } from "@modelcontextprotocol/server/stdio";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { FindingsSchema, ReportSchema } from "../src/schema.js";
 import { createServer, VERSION } from "../src/server.js";
 import { PHISH_VIA_GMAIL } from "./samples.js";
-import { world, type TestWorld } from "./helpers.js";
+import { ERAS, world, type EraMode, type TestWorld } from "./helpers.js";
 
 // The real server and a real MCP client, joined by an in-memory transport.
-// Everything below goes through the protocol: schemas, validation, results.
+// It goes through serveStdio, the entry the real binary uses, so the choice of
+// protocol era is under test too. Everything below goes through the protocol:
+// schemas, validation, results. The whole suite runs once per era.
 let closers: (() => Promise<void>)[] = [];
 
-async function connect(w: TestWorld = world()): Promise<Client> {
-  const server = createServer(w.deps);
-  const client = new Client({ name: "test-client", version: "0.0.0" });
+async function connectIn(mode: EraMode, w: TestWorld = world()): Promise<Client> {
   const [clientTransport, serverTransport] = InMemoryTransport.createLinkedPair();
-  await Promise.all([server.connect(serverTransport), client.connect(clientTransport)]);
-  closers.push(() => client.close());
+  const handle = serveStdio(() => createServer(w.deps), { transport: serverTransport });
+  const client = new Client({ name: "test-client", version: "0.0.0" }, { versionNegotiation: { mode } });
+  await client.connect(clientTransport);
+  closers.push(async () => {
+    await client.close();
+    await handle.close();
+  });
   return client;
 }
 
 afterEach(async () => {
   await Promise.all(closers.map((close) => close()));
   closers = [];
+  vi.restoreAllMocks();
 });
 
 function text(result: { content: { type: string; text?: string }[] }): string {
   return result.content.map((block) => (block.type === "text" ? block.text : "")).join("\n");
 }
 
-describe("MCP server", () => {
+describe.each(ERAS)("MCP server over $era", ({ mode, negotiated }) => {
+  const connect = (w?: TestWorld) => connectIn(mode, w);
+
+  it("negotiates the era it was asked for", async () => {
+    const client = await connect();
+    expect(client.getNegotiatedProtocolVersion()).toBe(negotiated);
+  });
+
   it("identifies itself with the package version", async () => {
     const client = await connect();
     expect(client.getServerVersion()).toMatchObject({ name: "blame", version: VERSION });
