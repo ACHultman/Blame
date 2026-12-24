@@ -63,6 +63,16 @@ describe("release metadata", () => {
     expect(registry.description.length).toBeLessThanOrEqual(100);
   });
 
+  it("audits with the same mcp-pedant release in CI and in `npm run pedant`", () => {
+    // Dependabot moves the pin in the workflow. It cannot see the one in a script string.
+    const inCi = /ACHultman\/mcp-pedant@[0-9a-f]{40} # (v[\d.]+)/.exec(read(".github/workflows/ci.yml"))?.[1];
+    const inScript = /ACHultman\/mcp-pedant#(v[\d.]+)/.exec(pkg.scripts["pedant"] ?? "")?.[1];
+    expect(inCi).toBeTruthy();
+    expect(inScript).toBe(inCi);
+    expect(pkg.scripts["pedant"]).toContain("--fail-on low");
+    expect(read(".github/workflows/ci.yml")).toContain("fail-on: low");
+  });
+
   it("the changelog has an entry for this version", () => {
     expect(read("CHANGELOG.md")).toContain(`## [${pkg.version}]`);
   });
