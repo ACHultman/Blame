@@ -73,6 +73,17 @@ describe("release metadata", () => {
     expect(read(".github/workflows/ci.yml")).toContain("fail-on: low");
   });
 
+  it("is not set up to publish to npm from anywhere", () => {
+    // The package installs from GitHub. `"private": true` is gone because nothing
+    // needed it, not because anything publishes: no script, hook or workflow does.
+    const manifest = JSON.parse(read("package.json")) as Record<string, unknown>;
+    expect(manifest["publishConfig"]).toBeUndefined();
+    expect(Object.entries(pkg.scripts).filter(([name, script]) => /publish/.test(name + script))).toEqual([]);
+    for (const workflow of ["ci.yml", "release.yml"]) {
+      expect(read(`.github/workflows/${workflow}`)).not.toMatch(/npm publish|NODE_AUTH_TOKEN|NPM_TOKEN/);
+    }
+  });
+
   it("the changelog has an entry for this version", () => {
     expect(read("CHANGELOG.md")).toContain(`## [${pkg.version}]`);
   });

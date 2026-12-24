@@ -19,7 +19,6 @@
     "abuse",
     "security"
   ],
-  "private": true,
   "type": "module",
   "bin": {
     "blame-mcp": "dist/index.js"
