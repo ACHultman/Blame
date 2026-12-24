@@ -1,0 +1,5044 @@
+{
+ "generated": "2026-12-24",
+ "iana": {
+  "dns": "2026-12-02T20:00:03Z",
+  "ipv4": "2019-06-07T19:00:02Z",
+  "ipv6": "2024-11-01T22:00:01Z"
+ },
+ "dns": {
+  "https://ccrdap.twnic.tw/taiwan/": {
+   "tlds": [
+    "xn--kpry57d"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://ccrdap.twnic.tw/tw/": {
+   "tlds": [
+    "tw"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://keetmans.omadhina.co.na/": {
+   "tlds": [
+    "na"
+   ],
+   "cors": false,
+   "note": "HTTP 403 with no CORS header"
+  },
+  "https://nic.samsung/rdap/": {
+   "tlds": [
+    "samsung",
+    "xn--cg4bki"
+   ],
+   "cors": false,
+   "note": "it sends a CORS header browsers reject"
+  },
+  "https://pubapi.registry.google/rdap/": {
+   "tlds": [
+    "ads",
+    "android",
+    "app",
+    "boo",
+    "cal",
+    "channel",
+    "chrome",
+    "dad",
+    "day",
+    "dclk",
+    "dev",
+    "docs",
+    "drive",
+    "eat",
+    "esq",
+    "fly",
+    "foo",
+    "gbiz",
+    "gle",
+    "gmail",
+    "goog",
+    "google",
+    "guge",
+    "hangout",
+    "here",
+    "how",
+    "ing",
+    "map",
+    "meet",
+    "meme",
+    "mov",
+    "new",
+    "nexus",
+    "page",
+    "phd",
+    "play",
+    "prod",
+    "prof",
+    "rsvp",
+    "search",
+    "soy",
+    "xn--flw351e",
+    "xn--q9jyb4c",
+    "xn--qcka1pmc",
+    "youtube",
+    "zip"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap-merck.dns.business/rdap/": {
+   "tlds": [
+    "merck"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.aliregistry.cn/rdap/": {
+   "tlds": [
+    "alibaba"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.bhregistry.bh/rdap/": {
+   "tlds": [
+    "bh",
+    "xn--mgbcpq6gpa1a"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.blog.fury.ca/rdap/": {
+   "tlds": [
+    "blog"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.ca.fury.ca/rdap/": {
+   "tlds": [
+    "ca"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.cctld.au/rdap/": {
+   "tlds": [
+    "au"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.cctld.uz/": {
+   "tlds": [
+    "uz"
+   ],
+   "cors": false,
+   "note": "it did not answer in 10 seconds"
+  },
+  "https://rdap.centralnic.com/allfinanz/": {
+   "tlds": [
+    "allfinanz"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.centralnic.com/art/": {
+   "tlds": [
+    "art"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.centralnic.com/audio/": {
+   "tlds": [
+    "audio"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.centralnic.com/auto/": {
+   "tlds": [
+    "auto"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.centralnic.com/autos/": {
+   "tlds": [
+    "autos"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.centralnic.com/baby/": {
+   "tlds": [
+    "baby"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.centralnic.com/beauty/": {
+   "tlds": [
+    "beauty"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.centralnic.com/best/": {
+   "tlds": [
+    "best"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.centralnic.com/bmw/": {
+   "tlds": [
+    "bmw"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.centralnic.com/boats/": {
+   "tlds": [
+    "boats"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.centralnic.com/bond/": {
+   "tlds": [
+    "bond"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.centralnic.com/box/": {
+   "tlds": [
+    "box"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.centralnic.com/build/": {
+   "tlds": [
+    "build"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.centralnic.com/cam/": {
+   "tlds": [
+    "cam"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.centralnic.com/car/": {
+   "tlds": [
+    "car"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.centralnic.com/cars/": {
+   "tlds": [
+    "cars"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.centralnic.com/case/": {
+   "tlds": [
+    "case"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.centralnic.com/ceo/": {
+   "tlds": [
+    "ceo"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.centralnic.com/cfd/": {
+   "tlds": [
+    "cfd"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.centralnic.com/christmas/": {
+   "tlds": [
+    "christmas"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.centralnic.com/college/": {
+   "tlds": [
+    "college"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.centralnic.com/cyou/": {
+   "tlds": [
+    "cyou"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.centralnic.com/dealer/": {
+   "tlds": [
+    "dealer"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.centralnic.com/deloitte/": {
+   "tlds": [
+    "deloitte"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.centralnic.com/dhl/": {
+   "tlds": [
+    "dhl"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.centralnic.com/diet/": {
+   "tlds": [
+    "diet"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.centralnic.com/dvag/": {
+   "tlds": [
+    "dvag"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.centralnic.com/fans/": {
+   "tlds": [
+    "fans"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.centralnic.com/flowers/": {
+   "tlds": [
+    "flowers"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.centralnic.com/fm/": {
+   "tlds": [
+    "fm"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.centralnic.com/fo/": {
+   "tlds": [
+    "fo"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.centralnic.com/fresenius/": {
+   "tlds": [
+    "fresenius"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.centralnic.com/frl/": {
+   "tlds": [
+    "frl"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.centralnic.com/game/": {
+   "tlds": [
+    "game"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.centralnic.com/gd/": {
+   "tlds": [
+    "gd"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.centralnic.com/gent/": {
+   "tlds": [
+    "gent"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.centralnic.com/guitars/": {
+   "tlds": [
+    "guitars"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.centralnic.com/hair/": {
+   "tlds": [
+    "hair"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.centralnic.com/help/": {
+   "tlds": [
+    "help"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.centralnic.com/homes/": {
+   "tlds": [
+    "homes"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.centralnic.com/hosting/": {
+   "tlds": [
+    "hosting"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.centralnic.com/icu/": {
+   "tlds": [
+    "icu"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.centralnic.com/inc/": {
+   "tlds": [
+    "inc"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.centralnic.com/kpn/": {
+   "tlds": [
+    "kpn"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.centralnic.com/kred/": {
+   "tlds": [
+    "kred"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.centralnic.com/lat/": {
+   "tlds": [
+    "lat"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.centralnic.com/lidl/": {
+   "tlds": [
+    "lidl"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.centralnic.com/llp/": {
+   "tlds": [
+    "llp"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.centralnic.com/lol/": {
+   "tlds": [
+    "lol"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.centralnic.com/london/": {
+   "tlds": [
+    "london"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.centralnic.com/lpl/": {
+   "tlds": [
+    "lpl"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.centralnic.com/lplfinancial/": {
+   "tlds": [
+    "lplfinancial"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.centralnic.com/luxury/": {
+   "tlds": [
+    "luxury"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.centralnic.com/makeup/": {
+   "tlds": [
+    "makeup"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.centralnic.com/mini/": {
+   "tlds": [
+    "mini"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.centralnic.com/mom/": {
+   "tlds": [
+    "mom"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.centralnic.com/monster/": {
+   "tlds": [
+    "monster"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.centralnic.com/motorcycles/": {
+   "tlds": [
+    "motorcycles"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.centralnic.com/nokia/": {
+   "tlds": [
+    "nokia"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.centralnic.com/ooo/": {
+   "tlds": [
+    "ooo"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.centralnic.com/pics/": {
+   "tlds": [
+    "pics"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.centralnic.com/pohl/": {
+   "tlds": [
+    "pohl"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.centralnic.com/protection/": {
+   "tlds": [
+    "protection"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.centralnic.com/qpon/": {
+   "tlds": [
+    "qpon"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.centralnic.com/quest/": {
+   "tlds": [
+    "quest"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.centralnic.com/radio/": {
+   "tlds": [
+    "radio"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.centralnic.com/reit/": {
+   "tlds": [
+    "reit"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.centralnic.com/rent/": {
+   "tlds": [
+    "rent"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.centralnic.com/ruhr/": {
+   "tlds": [
+    "ruhr"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.centralnic.com/saarland/": {
+   "tlds": [
+    "saarland"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.centralnic.com/sbs/": {
+   "tlds": [
+    "sbs"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.centralnic.com/schwarz/": {
+   "tlds": [
+    "schwarz"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.centralnic.com/security/": {
+   "tlds": [
+    "security"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.centralnic.com/sfr/": {
+   "tlds": [
+    "sfr"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.centralnic.com/skin/": {
+   "tlds": [
+    "skin"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.centralnic.com/smart/": {
+   "tlds": [
+    "smart"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.centralnic.com/stc/": {
+   "tlds": [
+    "stc"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.centralnic.com/stcgroup/": {
+   "tlds": [
+    "stcgroup"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.centralnic.com/storage/": {
+   "tlds": [
+    "storage"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.centralnic.com/theatre/": {
+   "tlds": [
+    "theatre"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.centralnic.com/tickets/": {
+   "tlds": [
+    "tickets"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.centralnic.com/tui/": {
+   "tlds": [
+    "tui"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.centralnic.com/vg/": {
+   "tlds": [
+    "vg"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.centralnic.com/viva/": {
+   "tlds": [
+    "viva"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.centralnic.com/wme/": {
+   "tlds": [
+    "wme"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.centralnic.com/xn--4gbrim/": {
+   "tlds": [
+    "xn--4gbrim"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.centralnic.com/xn--vermgensberater-ctb/": {
+   "tlds": [
+    "xn--vermgensberater-ctb"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.centralnic.com/xn--vermgensberatung-pwb/": {
+   "tlds": [
+    "xn--vermgensberatung-pwb"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.centralnic.com/xyz/": {
+   "tlds": [
+    "xyz"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.centralnic.com/yachts/": {
+   "tlds": [
+    "yachts"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.centralnic.com/zuerich/": {
+   "tlds": [
+    "zuerich"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.centralnicregistry.com/jnj/": {
+   "tlds": [
+    "jnj"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.crown.fury.ca/rdap/": {
+   "tlds": [
+    "crown"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.dns.pl/": {
+   "tlds": [
+    "pl"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.eco.fury.ca/rdap/": {
+   "tlds": [
+    "eco"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.fi/rdap/rdap/": {
+   "tlds": [
+    "fi"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.flexireg.net/": {
+   "tlds": [
+    "moscow",
+    "xn--80adxhks"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.gmoregistry.net/rdap/": {
+   "tlds": [
+    "bridgestone",
+    "brother",
+    "canon",
+    "datsun",
+    "dnp",
+    "epson",
+    "firestone",
+    "fujitsu",
+    "ggee",
+    "gmo",
+    "goldpoint",
+    "hisamitsu",
+    "hitachi",
+    "honda",
+    "hyundai",
+    "infiniti",
+    "jcb",
+    "kddi",
+    "kia",
+    "komatsu",
+    "kyoto",
+    "lexus",
+    "lotte",
+    "mitsubishi",
+    "nagoya",
+    "nec",
+    "nhk",
+    "nico",
+    "nissan",
+    "okinawa",
+    "otsuka",
+    "panasonic",
+    "playstation",
+    "ricoh",
+    "ryukyu",
+    "sharp",
+    "shop",
+    "softbank",
+    "sony",
+    "suzuki",
+    "tokyo",
+    "toray",
+    "toshiba",
+    "toyota",
+    "yodobashi",
+    "yokohama"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.gtlds.nic.br/": {
+   "tlds": [
+    "bom",
+    "final",
+    "globo",
+    "rio",
+    "uol"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.hostmaster.ua/": {
+   "tlds": [
+    "ua"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.iana.org/": {
+   "tlds": [
+    "int"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.identitydigital.services/rdap/": {
+   "tlds": [
+    "abb",
+    "abbott",
+    "abc",
+    "academy",
+    "accenture",
+    "accountants",
+    "actor",
+    "aeg",
+    "aero",
+    "agakhan",
+    "agency",
+    "ai",
+    "airbus",
+    "airforce",
+    "akdn",
+    "alipay",
+    "allstate",
+    "aol",
+    "apartments",
+    "archi",
+    "army",
+    "arte",
+    "asda",
+    "asia",
+    "associates",
+    "attorney",
+    "auction",
+    "audi",
+    "band",
+    "barclaycard",
+    "barclays",
+    "barefoot",
+    "bargains",
+    "bbt",
+    "bcg",
+    "beats",
+    "bestbuy",
+    "bet",
+    "bike",
+    "bingo",
+    "bio",
+    "black",
+    "bloomberg",
+    "blue",
+    "bm",
+    "bms",
+    "bnpparibas",
+    "boehringer",
+    "bofa",
+    "bosch",
+    "boutique",
+    "bradesco",
+    "broker",
+    "builders",
+    "business",
+    "cab",
+    "cafe",
+    "camera",
+    "camp",
+    "capital",
+    "cards",
+    "care",
+    "careers",
+    "cash",
+    "casino",
+    "catering",
+    "center",
+    "cern",
+    "cfa",
+    "chanel",
+    "chat",
+    "cheap",
+    "church",
+    "cipriani",
+    "circle",
+    "citadel",
+    "city",
+    "claims",
+    "cleaning",
+    "clinic",
+    "clinique",
+    "clothing",
+    "clubmed",
+    "coach",
+    "codes",
+    "coffee",
+    "community",
+    "company",
+    "computer",
+    "condos",
+    "construction",
+    "consulting",
+    "contact",
+    "contractors",
+    "cool",
+    "coupon",
+    "coupons",
+    "credit",
+    "creditcard",
+    "crs",
+    "cruise",
+    "cruises",
+    "dance",
+    "dating",
+    "deals",
+    "degree",
+    "delivery",
+    "delta",
+    "democrat",
+    "dental",
+    "dentist",
+    "diamonds",
+    "digital",
+    "direct",
+    "directory",
+    "discount",
+    "discover",
+    "doctor",
+    "dog",
+    "domains",
+    "edeka",
+    "education",
+    "email",
+    "emerck",
+    "energy",
+    "engineer",
+    "engineering",
+    "enterprises",
+    "equipment",
+    "ericsson",
+    "estate",
+    "events",
+    "exchange",
+    "expert",
+    "exposed",
+    "express",
+    "extraspace",
+    "fage",
+    "fail",
+    "family",
+    "fan",
+    "farm",
+    "fedex",
+    "ferrari",
+    "fidelity",
+    "fido",
+    "finance",
+    "financial",
+    "fish",
+    "fitness",
+    "flights",
+    "florist",
+    "football",
+    "forex",
+    "forsale",
+    "frogans",
+    "fund",
+    "furniture",
+    "futbol",
+    "fyi",
+    "gallery",
+    "gallo",
+    "gallup",
+    "games",
+    "genting",
+    "gifts",
+    "glass",
+    "global",
+    "gmbh",
+    "gold",
+    "golf",
+    "goodyear",
+    "got",
+    "graphics",
+    "gratis",
+    "green",
+    "gripe",
+    "group",
+    "guide",
+    "guru",
+    "haus",
+    "hdfc",
+    "hdfcbank",
+    "healthcare",
+    "hermes",
+    "hkt",
+    "hockey",
+    "holdings",
+    "holiday",
+    "homedepot",
+    "hospital",
+    "house",
+    "hughes",
+    "ice",
+    "imamat",
+    "immo",
+    "immobilien",
+    "industries",
+    "info",
+    "institute",
+    "insure",
+    "international",
+    "investments",
+    "irish",
+    "ismaili",
+    "ist",
+    "istanbul",
+    "itv",
+    "jaguar",
+    "java",
+    "jeep",
+    "jetzt",
+    "jewelry",
+    "jio",
+    "jll",
+    "jot",
+    "juegos",
+    "kaufen",
+    "kerryhotels",
+    "kerryproperties",
+    "kids",
+    "kim",
+    "kitchen",
+    "kosher",
+    "kuokgroup",
+    "lamborghini",
+    "lamer",
+    "land",
+    "landrover",
+    "lasalle",
+    "lawyer",
+    "lds",
+    "lease",
+    "lefrak",
+    "legal",
+    "lego",
+    "lgbt",
+    "life",
+    "lighting",
+    "limited",
+    "limo",
+    "live",
+    "llc",
+    "loans",
+    "lotto",
+    "ltd",
+    "ltda",
+    "lundbeck",
+    "maif",
+    "maison",
+    "management",
+    "market",
+    "marketing",
+    "markets",
+    "marriott",
+    "mba",
+    "mckinsey",
+    "media",
+    "memorial",
+    "mit",
+    "mobi",
+    "moda",
+    "money",
+    "mormon",
+    "mortgage",
+    "movie",
+    "mu",
+    "nab",
+    "navy",
+    "network",
+    "news",
+    "next",
+    "nextdirect",
+    "nikon",
+    "ninja",
+    "nissay",
+    "nowtv",
+    "nra",
+    "obi",
+    "onl",
+    "oracle",
+    "orange",
+    "organic",
+    "origins",
+    "partners",
+    "parts",
+    "pccw",
+    "pet",
+    "photography",
+    "photos",
+    "pictet",
+    "pictures",
+    "pink",
+    "pizza",
+    "place",
+    "plumbing",
+    "plus",
+    "pnc",
+    "poker",
+    "post",
+    "pr",
+    "pro",
+    "productions",
+    "progressive",
+    "promo",
+    "properties",
+    "pub",
+    "pwc",
+    "recipes",
+    "red",
+    "redumbrella",
+    "rehab",
+    "reise",
+    "reisen",
+    "reliance",
+    "rentals",
+    "repair",
+    "report",
+    "republican",
+    "restaurant",
+    "reviews",
+    "rexroth",
+    "rich",
+    "richardli",
+    "ril",
+    "rip",
+    "rocks",
+    "rogers",
+    "run",
+    "rwe",
+    "safety",
+    "sale",
+    "salon",
+    "sanofi",
+    "sarl",
+    "saxo",
+    "sbi",
+    "sc",
+    "scholarships",
+    "school",
+    "schule",
+    "sener",
+    "services",
+    "sew",
+    "shangrila",
+    "shiksha",
+    "shoes",
+    "shopping",
+    "show",
+    "singles",
+    "ski",
+    "soccer",
+    "social",
+    "software",
+    "solar",
+    "solutions",
+    "song",
+    "spa",
+    "srl",
+    "stada",
+    "star",
+    "statebank",
+    "stockholm",
+    "studio",
+    "style",
+    "supplies",
+    "supply",
+    "support",
+    "surgery",
+    "systems",
+    "taobao",
+    "tatamotors",
+    "tax",
+    "taxi",
+    "team",
+    "technology",
+    "temasek",
+    "tennis",
+    "thd",
+    "theater",
+    "tiaa",
+    "tienda",
+    "tips",
+    "tires",
+    "tmall",
+    "today",
+    "tools",
+    "tours",
+    "town",
+    "toys",
+    "trading",
+    "training",
+    "travel",
+    "travelers",
+    "travelersinsurance",
+    "trv",
+    "tvs",
+    "ubank",
+    "ubs",
+    "university",
+    "ups",
+    "vacations",
+    "vanguard",
+    "vegas",
+    "ventures",
+    "vet",
+    "viajes",
+    "video",
+    "vig",
+    "viking",
+    "villas",
+    "vin",
+    "visa",
+    "vision",
+    "volvo",
+    "vote",
+    "voto",
+    "voyage",
+    "watch",
+    "watches",
+    "weber",
+    "weir",
+    "wine",
+    "works",
+    "world",
+    "wtf",
+    "xin",
+    "xn--1ck2e1b",
+    "xn--5su34j936bgsg",
+    "xn--5tzm5g",
+    "xn--6frz82g",
+    "xn--b4w605ferd",
+    "xn--bck1b9a5dre4c",
+    "xn--cck2b3b",
+    "xn--czrs0t",
+    "xn--eckvdtc9d",
+    "xn--fct429k",
+    "xn--fjq720a",
+    "xn--fzys8d69uvgm",
+    "xn--gckr3f0f",
+    "xn--gk3at1e",
+    "xn--jvr189m",
+    "xn--rovu88b",
+    "xn--unup4y",
+    "xn--vhquv",
+    "xn--w4r85el8fhu5dnra",
+    "xn--w4rs40l",
+    "yahoo",
+    "zara",
+    "zero",
+    "zone"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.isnic.is/rdap/": {
+   "tlds": [
+    "is"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.kenic.or.ke/": {
+   "tlds": [
+    "ke"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.kiwi.fury.ca/rdap/": {
+   "tlds": [
+    "kiwi"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.lbdr.org.lb/": {
+   "tlds": [
+    "lb"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.mls.fury.ca/rdap/": {
+   "tlds": [
+    "mls"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.mobile-registry.com/rdap/": {
+   "tlds": [
+    "blockbuster",
+    "data",
+    "dish",
+    "dot",
+    "dtv",
+    "dvr",
+    "latino",
+    "mobile",
+    "ollo",
+    "ott",
+    "phone",
+    "sling"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.ngtld.cn/": {
+   "tlds": [
+    "sina",
+    "weibo",
+    "xn--55qw42g",
+    "xn--55qx5d",
+    "xn--9krt00a",
+    "xn--io0a7i",
+    "xn--zfr164b"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.aaa/": {
+   "tlds": [
+    "aaa"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.aarp/": {
+   "tlds": [
+    "aarp"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.able/": {
+   "tlds": [
+    "able"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.abogado/": {
+   "tlds": [
+    "abogado"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.abudhabi/": {
+   "tlds": [
+    "abudhabi"
+   ],
+   "cors": false,
+   "note": "its TLS certificate did not verify"
+  },
+  "https://rdap.nic.accountant/": {
+   "tlds": [
+    "accountant"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.aco/": {
+   "tlds": [
+    "aco"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.ad/": {
+   "tlds": [
+    "ad"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.adult/": {
+   "tlds": [
+    "adult"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.aetna/": {
+   "tlds": [
+    "aetna"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.afl/": {
+   "tlds": [
+    "afl"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.africa/rdap/": {
+   "tlds": [
+    "africa"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.aig/": {
+   "tlds": [
+    "aig"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.airtel/": {
+   "tlds": [
+    "airtel"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.ally/": {
+   "tlds": [
+    "ally"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.alsace/": {
+   "tlds": [
+    "alsace"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.alstom/": {
+   "tlds": [
+    "alstom"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.americanexpress/": {
+   "tlds": [
+    "americanexpress"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.americanfamily/": {
+   "tlds": [
+    "americanfamily"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.amex/": {
+   "tlds": [
+    "amex"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.amfam/": {
+   "tlds": [
+    "amfam"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.amica/": {
+   "tlds": [
+    "amica"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.amsterdam/": {
+   "tlds": [
+    "amsterdam"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.analytics/": {
+   "tlds": [
+    "analytics"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.anz/": {
+   "tlds": [
+    "anz"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.apple/": {
+   "tlds": [
+    "apple"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.aquarelle/": {
+   "tlds": [
+    "aquarelle"
+   ],
+   "cors": false,
+   "note": "HTTP 301 with no CORS header"
+  },
+  "https://rdap.nic.ar/": {
+   "tlds": [
+    "ar"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.arab/": {
+   "tlds": [
+    "arab"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.aramco/": {
+   "tlds": [
+    "aramco"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.as/": {
+   "tlds": [
+    "as"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.athleta/": {
+   "tlds": [
+    "athleta"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.auspost/": {
+   "tlds": [
+    "auspost"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.axa/": {
+   "tlds": [
+    "axa"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.banamex/": {
+   "tlds": [
+    "banamex"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.bank/": {
+   "tlds": [
+    "bank"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.barcelona/": {
+   "tlds": [
+    "barcelona"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.baseball/": {
+   "tlds": [
+    "baseball"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.basketball/": {
+   "tlds": [
+    "basketball"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.bauhaus/": {
+   "tlds": [
+    "bauhaus"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.bayern/": {
+   "tlds": [
+    "bayern"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.bcn/": {
+   "tlds": [
+    "bcn"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.beer/": {
+   "tlds": [
+    "beer"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.berlin/v1/": {
+   "tlds": [
+    "berlin"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.bharti/": {
+   "tlds": [
+    "bharti"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.bible/": {
+   "tlds": [
+    "bible"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.bid/": {
+   "tlds": [
+    "bid"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.biz/": {
+   "tlds": [
+    "biz"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.blackfriday/": {
+   "tlds": [
+    "blackfriday"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.booking/": {
+   "tlds": [
+    "booking"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.bostik/": {
+   "tlds": [
+    "bostik"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.boston/": {
+   "tlds": [
+    "boston"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.brussels/": {
+   "tlds": [
+    "brussels"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.buzz/": {
+   "tlds": [
+    "buzz"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.bzh/": {
+   "tlds": [
+    "bzh"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.calvinklein/": {
+   "tlds": [
+    "calvinklein"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.capetown/rdap/": {
+   "tlds": [
+    "capetown"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.capitalone/": {
+   "tlds": [
+    "capitalone"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.caravan/": {
+   "tlds": [
+    "caravan"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.casa/": {
+   "tlds": [
+    "casa"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.cat/": {
+   "tlds": [
+    "cat"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.catholic/": {
+   "tlds": [
+    "catholic"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.cba/": {
+   "tlds": [
+    "cba"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.cbn/": {
+   "tlds": [
+    "cbn"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.cbre/": {
+   "tlds": [
+    "cbre"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.chase/": {
+   "tlds": [
+    "chase"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.chintai/": {
+   "tlds": [
+    "chintai"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.cisco/": {
+   "tlds": [
+    "cisco"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.citi/": {
+   "tlds": [
+    "citi"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.club/": {
+   "tlds": [
+    "club"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.cm/": {
+   "tlds": [
+    "cm"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.commbank/": {
+   "tlds": [
+    "commbank"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.compare/": {
+   "tlds": [
+    "compare"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.cooking/": {
+   "tlds": [
+    "cooking"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.corsica/": {
+   "tlds": [
+    "corsica"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.courses/": {
+   "tlds": [
+    "courses"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.cpa/": {
+   "tlds": [
+    "cpa"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.cr/": {
+   "tlds": [
+    "cr"
+   ],
+   "cors": false,
+   "note": "it serves a self-signed certificate"
+  },
+  "https://rdap.nic.cricket/": {
+   "tlds": [
+    "cricket"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.cuisinella/": {
+   "tlds": [
+    "cuisinella"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.cv/": {
+   "tlds": [
+    "cv"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.cx/": {
+   "tlds": [
+    "cx"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.cz/": {
+   "tlds": [
+    "cz"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.date/": {
+   "tlds": [
+    "date"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.dds/": {
+   "tlds": [
+    "dds"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.dell/": {
+   "tlds": [
+    "dell"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.design/": {
+   "tlds": [
+    "design"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.download/": {
+   "tlds": [
+    "download"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.dubai/": {
+   "tlds": [
+    "dubai"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.dupont/": {
+   "tlds": [
+    "dupont"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.durban/rdap/": {
+   "tlds": [
+    "durban"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.earth/": {
+   "tlds": [
+    "earth"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.erni/": {
+   "tlds": [
+    "erni"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.eurovision/": {
+   "tlds": [
+    "eurovision"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.eus/": {
+   "tlds": [
+    "eus"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.faith/": {
+   "tlds": [
+    "faith"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.farmers/": {
+   "tlds": [
+    "farmers"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.fashion/": {
+   "tlds": [
+    "fashion"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.ferrero/": {
+   "tlds": [
+    "ferrero"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.film/": {
+   "tlds": [
+    "film"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.firmdale/": {
+   "tlds": [
+    "firmdale"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.fishing/": {
+   "tlds": [
+    "fishing"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.fit/": {
+   "tlds": [
+    "fit"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.flickr/": {
+   "tlds": [
+    "flickr"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.flir/": {
+   "tlds": [
+    "flir"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.ford/": {
+   "tlds": [
+    "ford"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.fox/": {
+   "tlds": [
+    "fox"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.fr/": {
+   "tlds": [
+    "fr"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.frontier/": {
+   "tlds": [
+    "frontier"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.ftr/": {
+   "tlds": [
+    "ftr"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.gal/": {
+   "tlds": [
+    "gal"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.gap/": {
+   "tlds": [
+    "gap"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.garden/": {
+   "tlds": [
+    "garden"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.gay/": {
+   "tlds": [
+    "gay"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.gdn/": {
+   "tlds": [
+    "gdn"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.gea/": {
+   "tlds": [
+    "gea"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.george/": {
+   "tlds": [
+    "george"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.gf/": {
+   "tlds": [
+    "gf"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.gmx/": {
+   "tlds": [
+    "gmx"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.godaddy/": {
+   "tlds": [
+    "godaddy"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.gov/rdap/": {
+   "tlds": [
+    "gov"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.grainger/": {
+   "tlds": [
+    "grainger"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.grocery/": {
+   "tlds": [
+    "grocery"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.gs/": {
+   "tlds": [
+    "gs"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.hamburg/v1/": {
+   "tlds": [
+    "hamburg"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.hbo/": {
+   "tlds": [
+    "hbo"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.health/": {
+   "tlds": [
+    "health"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.hn/": {
+   "tlds": [
+    "hn"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.homegoods/": {
+   "tlds": [
+    "homegoods"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.homesense/": {
+   "tlds": [
+    "homesense"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.horse/": {
+   "tlds": [
+    "horse"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.hotels/": {
+   "tlds": [
+    "hotels"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.hsbc/": {
+   "tlds": [
+    "hsbc"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.ht/": {
+   "tlds": [
+    "ht"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.hyatt/": {
+   "tlds": [
+    "hyatt"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.ibm/": {
+   "tlds": [
+    "ibm"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.ifm/": {
+   "tlds": [
+    "ifm"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.ikano/v1/": {
+   "tlds": [
+    "ikano"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.ink/": {
+   "tlds": [
+    "ink"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.insurance/": {
+   "tlds": [
+    "insurance"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.intuit/": {
+   "tlds": [
+    "intuit"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.ipiranga/": {
+   "tlds": [
+    "ipiranga"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.itau/": {
+   "tlds": [
+    "itau"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.jmp/": {
+   "tlds": [
+    "jmp"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.joburg/rdap/": {
+   "tlds": [
+    "joburg"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.jpmorgan/": {
+   "tlds": [
+    "jpmorgan"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.jprs/rdap/": {
+   "tlds": [
+    "jprs"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.kpmg/": {
+   "tlds": [
+    "kpmg"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.krd/": {
+   "tlds": [
+    "krd"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.lacaixa/": {
+   "tlds": [
+    "lacaixa"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.lanxess/": {
+   "tlds": [
+    "lanxess"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.latrobe/": {
+   "tlds": [
+    "latrobe"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.law/": {
+   "tlds": [
+    "law"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.leclerc/": {
+   "tlds": [
+    "leclerc"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.lifeinsurance/": {
+   "tlds": [
+    "lifeinsurance"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.lilly/": {
+   "tlds": [
+    "lilly"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.lincoln/": {
+   "tlds": [
+    "lincoln"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.loan/": {
+   "tlds": [
+    "loan"
+   ],
+   "cors": true,
+   "basis": "same server as 106 tested hosts (rdap.dnrs.godaddy)"
+  },
+  "https://rdap.nic.locker/rdap/": {
+   "tlds": [
+    "locker"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.luxe/": {
+   "tlds": [
+    "luxe"
+   ],
+   "cors": true,
+   "basis": "same server as 106 tested hosts (rdap.dnrs.godaddy)"
+  },
+  "https://rdap.nic.ly/": {
+   "tlds": [
+    "ly"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.madrid/": {
+   "tlds": [
+    "madrid"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.man/": {
+   "tlds": [
+    "man"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.mango/": {
+   "tlds": [
+    "mango"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.marshalls/": {
+   "tlds": [
+    "marshalls"
+   ],
+   "cors": true,
+   "basis": "same server as 106 tested hosts (rdap.dnrs.godaddy)"
+  },
+  "https://rdap.nic.mattel/": {
+   "tlds": [
+    "mattel"
+   ],
+   "cors": true,
+   "basis": "same server as 106 tested hosts (rdap.dnrs.godaddy)"
+  },
+  "https://rdap.nic.melbourne/": {
+   "tlds": [
+    "melbourne"
+   ],
+   "cors": true,
+   "basis": "same server as 106 tested hosts (rdap.dnrs.godaddy)"
+  },
+  "https://rdap.nic.men/": {
+   "tlds": [
+    "men"
+   ],
+   "cors": true,
+   "basis": "same server as 106 tested hosts (rdap.dnrs.godaddy)"
+  },
+  "https://rdap.nic.menu/": {
+   "tlds": [
+    "menu"
+   ],
+   "cors": true,
+   "basis": "same server as 106 tested hosts (rdap.dnrs.godaddy)"
+  },
+  "https://rdap.nic.merckmsd/": {
+   "tlds": [
+    "merckmsd"
+   ],
+   "cors": true,
+   "basis": "same server as 106 tested hosts (rdap.dnrs.godaddy)"
+  },
+  "https://rdap.nic.miami/": {
+   "tlds": [
+    "miami"
+   ],
+   "cors": true,
+   "basis": "same server as 106 tested hosts (rdap.dnrs.godaddy)"
+  },
+  "https://rdap.nic.mint/": {
+   "tlds": [
+    "mint"
+   ],
+   "cors": true,
+   "basis": "same server as 106 tested hosts (rdap.dnrs.godaddy)"
+  },
+  "https://rdap.nic.ml/": {
+   "tlds": [
+    "ml"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.mlb/": {
+   "tlds": [
+    "mlb"
+   ],
+   "cors": true,
+   "basis": "same server as 106 tested hosts (rdap.dnrs.godaddy)"
+  },
+  "https://rdap.nic.mma/": {
+   "tlds": [
+    "mma"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.moe/": {
+   "tlds": [
+    "moe"
+   ],
+   "cors": true,
+   "basis": "same server as 106 tested hosts (rdap.dnrs.godaddy)"
+  },
+  "https://rdap.nic.monash/": {
+   "tlds": [
+    "monash"
+   ],
+   "cors": true,
+   "basis": "same server as 106 tested hosts (rdap.dnrs.godaddy)"
+  },
+  "https://rdap.nic.moto/": {
+   "tlds": [
+    "moto"
+   ],
+   "cors": true,
+   "basis": "same server as 106 tested hosts (rdap.dnrs.godaddy)"
+  },
+  "https://rdap.nic.mq/": {
+   "tlds": [
+    "mq"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.ms/": {
+   "tlds": [
+    "ms"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.msd/": {
+   "tlds": [
+    "msd"
+   ],
+   "cors": true,
+   "basis": "same server as 106 tested hosts (rdap.dnrs.godaddy)"
+  },
+  "https://rdap.nic.museum/": {
+   "tlds": [
+    "museum"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.nba/": {
+   "tlds": [
+    "nba"
+   ],
+   "cors": true,
+   "basis": "same server as 106 tested hosts (rdap.dnrs.godaddy)"
+  },
+  "https://rdap.nic.net.ng/": {
+   "tlds": [
+    "ng"
+   ],
+   "cors": false,
+   "note": "HTTP 404 with no CORS header"
+  },
+  "https://rdap.nic.netbank/": {
+   "tlds": [
+    "netbank"
+   ],
+   "cors": true,
+   "basis": "same server as 106 tested hosts (rdap.dnrs.godaddy)"
+  },
+  "https://rdap.nic.netflix/": {
+   "tlds": [
+    "netflix"
+   ],
+   "cors": true,
+   "basis": "same server as 106 tested hosts (rdap.dnrs.godaddy)"
+  },
+  "https://rdap.nic.neustar/": {
+   "tlds": [
+    "neustar"
+   ],
+   "cors": true,
+   "basis": "same server as 106 tested hosts (rdap.dnrs.godaddy)"
+  },
+  "https://rdap.nic.nf/": {
+   "tlds": [
+    "nf"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.nfl/": {
+   "tlds": [
+    "nfl"
+   ],
+   "cors": true,
+   "basis": "same server as 106 tested hosts (rdap.dnrs.godaddy)"
+  },
+  "https://rdap.nic.nike/": {
+   "tlds": [
+    "nike"
+   ],
+   "cors": true,
+   "basis": "same server as 106 tested hosts (rdap.dnrs.godaddy)"
+  },
+  "https://rdap.nic.norton/": {
+   "tlds": [
+    "norton"
+   ],
+   "cors": true,
+   "basis": "same server as 106 tested hosts (rdap.dnrs.godaddy)"
+  },
+  "https://rdap.nic.nrw/": {
+   "tlds": [
+    "nrw"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.ntt/rdap/": {
+   "tlds": [
+    "ntt"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.nyc/": {
+   "tlds": [
+    "nyc"
+   ],
+   "cors": true,
+   "basis": "same server as 106 tested hosts (rdap.dnrs.godaddy)"
+  },
+  "https://rdap.nic.olayan/": {
+   "tlds": [
+    "olayan"
+   ],
+   "cors": true,
+   "basis": "same server as 106 tested hosts (rdap.dnrs.godaddy)"
+  },
+  "https://rdap.nic.olayangroup/": {
+   "tlds": [
+    "olayangroup"
+   ],
+   "cors": true,
+   "basis": "same server as 106 tested hosts (rdap.dnrs.godaddy)"
+  },
+  "https://rdap.nic.one/": {
+   "tlds": [
+    "one"
+   ],
+   "cors": true,
+   "basis": "same server as 106 tested hosts (rdap.dnrs.godaddy)"
+  },
+  "https://rdap.nic.open/": {
+   "tlds": [
+    "open"
+   ],
+   "cors": true,
+   "basis": "same server as 106 tested hosts (rdap.dnrs.godaddy)"
+  },
+  "https://rdap.nic.or.kr/": {
+   "tlds": [
+    "kr",
+    "xn--3e0b707e"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.osaka/": {
+   "tlds": [
+    "osaka"
+   ],
+   "cors": true,
+   "basis": "same server as 106 tested hosts (rdap.dnrs.godaddy)"
+  },
+  "https://rdap.nic.ovh/": {
+   "tlds": [
+    "ovh"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.paris/": {
+   "tlds": [
+    "paris"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.party/": {
+   "tlds": [
+    "party"
+   ],
+   "cors": true,
+   "basis": "same server as 106 tested hosts (rdap.dnrs.godaddy)"
+  },
+  "https://rdap.nic.pfizer/": {
+   "tlds": [
+    "pfizer"
+   ],
+   "cors": true,
+   "basis": "same server as 106 tested hosts (rdap.dnrs.godaddy)"
+  },
+  "https://rdap.nic.pg/": {
+   "tlds": [
+    "pg"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.philips/": {
+   "tlds": [
+    "philips"
+   ],
+   "cors": true,
+   "basis": "same server as 106 tested hosts (rdap.dnrs.godaddy)"
+  },
+  "https://rdap.nic.photo/": {
+   "tlds": [
+    "photo"
+   ],
+   "cors": true,
+   "basis": "same server as 106 tested hosts (rdap.dnrs.godaddy)"
+  },
+  "https://rdap.nic.physio/": {
+   "tlds": [
+    "physio"
+   ],
+   "cors": true,
+   "basis": "same server as 106 tested hosts (rdap.dnrs.godaddy)"
+  },
+  "https://rdap.nic.ping/": {
+   "tlds": [
+    "ping"
+   ],
+   "cors": true,
+   "basis": "same server as 106 tested hosts (rdap.dnrs.godaddy)"
+  },
+  "https://rdap.nic.pm/": {
+   "tlds": [
+    "pm"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.politie/": {
+   "tlds": [
+    "politie"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.porn/": {
+   "tlds": [
+    "porn"
+   ],
+   "cors": true,
+   "basis": "same server as 106 tested hosts (rdap.dnrs.godaddy)"
+  },
+  "https://rdap.nic.praxi/": {
+   "tlds": [
+    "praxi"
+   ],
+   "cors": true,
+   "basis": "same server as 106 tested hosts (rdap.dnrs.godaddy)"
+  },
+  "https://rdap.nic.pru/": {
+   "tlds": [
+    "pru"
+   ],
+   "cors": true,
+   "basis": "same server as 106 tested hosts (rdap.dnrs.godaddy)"
+  },
+  "https://rdap.nic.prudential/": {
+   "tlds": [
+    "prudential"
+   ],
+   "cors": true,
+   "basis": "same server as 106 tested hosts (rdap.dnrs.godaddy)"
+  },
+  "https://rdap.nic.quebec/": {
+   "tlds": [
+    "quebec"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.racing/": {
+   "tlds": [
+    "racing"
+   ],
+   "cors": true,
+   "basis": "same server as 106 tested hosts (rdap.dnrs.godaddy)"
+  },
+  "https://rdap.nic.re/": {
+   "tlds": [
+    "re"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.review/": {
+   "tlds": [
+    "review"
+   ],
+   "cors": true,
+   "basis": "same server as 106 tested hosts (rdap.dnrs.godaddy)"
+  },
+  "https://rdap.nic.rodeo/": {
+   "tlds": [
+    "rodeo"
+   ],
+   "cors": true,
+   "basis": "same server as 106 tested hosts (rdap.dnrs.godaddy)"
+  },
+  "https://rdap.nic.rugby/": {
+   "tlds": [
+    "rugby"
+   ],
+   "cors": true,
+   "basis": "same server as 106 tested hosts (rdap.dnrs.godaddy)"
+  },
+  "https://rdap.nic.sakura/rdap/": {
+   "tlds": [
+    "sakura"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.samsclub/": {
+   "tlds": [
+    "samsclub"
+   ],
+   "cors": true,
+   "basis": "same server as 106 tested hosts (rdap.dnrs.godaddy)"
+  },
+  "https://rdap.nic.sandvik/": {
+   "tlds": [
+    "sandvik"
+   ],
+   "cors": true,
+   "basis": "same server as 106 tested hosts (rdap.dnrs.godaddy)"
+  },
+  "https://rdap.nic.sandvikcoromant/": {
+   "tlds": [
+    "sandvikcoromant"
+   ],
+   "cors": true,
+   "basis": "same server as 106 tested hosts (rdap.dnrs.godaddy)"
+  },
+  "https://rdap.nic.sap/": {
+   "tlds": [
+    "sap"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.sas/": {
+   "tlds": [
+    "sas"
+   ],
+   "cors": true,
+   "basis": "same server as 106 tested hosts (rdap.dnrs.godaddy)"
+  },
+  "https://rdap.nic.scb/": {
+   "tlds": [
+    "scb"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.schaeffler/": {
+   "tlds": [
+    "schaeffler"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.schmidt/": {
+   "tlds": [
+    "schmidt"
+   ],
+   "cors": true,
+   "basis": "same server as 106 tested hosts (rdap.dnrs.godaddy)"
+  },
+  "https://rdap.nic.science/": {
+   "tlds": [
+    "science"
+   ],
+   "cors": true,
+   "basis": "same server as 106 tested hosts (rdap.dnrs.godaddy)"
+  },
+  "https://rdap.nic.scot/": {
+   "tlds": [
+    "scot"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.sd/": {
+   "tlds": [
+    "sd"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.seat/": {
+   "tlds": [
+    "seat"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.seek/": {
+   "tlds": [
+    "seek"
+   ],
+   "cors": true,
+   "basis": "same server as 106 tested hosts (rdap.dnrs.godaddy)"
+  },
+  "https://rdap.nic.select/": {
+   "tlds": [
+    "select"
+   ],
+   "cors": true,
+   "basis": "same server as 106 tested hosts (rdap.dnrs.godaddy)"
+  },
+  "https://rdap.nic.seven/": {
+   "tlds": [
+    "seven"
+   ],
+   "cors": true,
+   "basis": "same server as 106 tested hosts (rdap.dnrs.godaddy)"
+  },
+  "https://rdap.nic.sex/": {
+   "tlds": [
+    "sex"
+   ],
+   "cors": true,
+   "basis": "same server as 106 tested hosts (rdap.dnrs.godaddy)"
+  },
+  "https://rdap.nic.sn/whois43/": {
+   "tlds": [
+    "sn"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.sncf/": {
+   "tlds": [
+    "sncf"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.sport/": {
+   "tlds": [
+    "sport"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.ss/": {
+   "tlds": [
+    "ss"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.staples/": {
+   "tlds": [
+    "staples"
+   ],
+   "cors": true,
+   "basis": "same server as 106 tested hosts (rdap.dnrs.godaddy)"
+  },
+  "https://rdap.nic.statefarm/": {
+   "tlds": [
+    "statefarm"
+   ],
+   "cors": true,
+   "basis": "same server as 106 tested hosts (rdap.dnrs.godaddy)"
+  },
+  "https://rdap.nic.stream/": {
+   "tlds": [
+    "stream"
+   ],
+   "cors": true,
+   "basis": "same server as 106 tested hosts (rdap.dnrs.godaddy)"
+  },
+  "https://rdap.nic.study/": {
+   "tlds": [
+    "study"
+   ],
+   "cors": true,
+   "basis": "same server as 106 tested hosts (rdap.dnrs.godaddy)"
+  },
+  "https://rdap.nic.sucks/": {
+   "tlds": [
+    "sucks"
+   ],
+   "cors": true,
+   "basis": "same server as 106 tested hosts (rdap.dnrs.godaddy)"
+  },
+  "https://rdap.nic.surf/": {
+   "tlds": [
+    "surf"
+   ],
+   "cors": true,
+   "basis": "same server as 106 tested hosts (rdap.dnrs.godaddy)"
+  },
+  "https://rdap.nic.swiss/": {
+   "tlds": [
+    "swiss"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.sydney/": {
+   "tlds": [
+    "sydney"
+   ],
+   "cors": true,
+   "basis": "same server as 106 tested hosts (rdap.dnrs.godaddy)"
+  },
+  "https://rdap.nic.tab/": {
+   "tlds": [
+    "tab"
+   ],
+   "cors": true,
+   "basis": "same server as 106 tested hosts (rdap.dnrs.godaddy)"
+  },
+  "https://rdap.nic.taipei/": {
+   "tlds": [
+    "taipei"
+   ],
+   "cors": true,
+   "basis": "same server as 106 tested hosts (rdap.dnrs.godaddy)"
+  },
+  "https://rdap.nic.target/": {
+   "tlds": [
+    "target"
+   ],
+   "cors": true,
+   "basis": "same server as 106 tested hosts (rdap.dnrs.godaddy)"
+  },
+  "https://rdap.nic.tattoo/": {
+   "tlds": [
+    "tattoo"
+   ],
+   "cors": true,
+   "basis": "same server as 106 tested hosts (rdap.dnrs.godaddy)"
+  },
+  "https://rdap.nic.tdk/": {
+   "tlds": [
+    "tdk"
+   ],
+   "cors": true,
+   "basis": "same server as 106 tested hosts (rdap.dnrs.godaddy)"
+  },
+  "https://rdap.nic.tel/": {
+   "tlds": [
+    "tel"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.teva/": {
+   "tlds": [
+    "teva"
+   ],
+   "cors": true,
+   "basis": "same server as 106 tested hosts (rdap.dnrs.godaddy)"
+  },
+  "https://rdap.nic.tf/": {
+   "tlds": [
+    "tf"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.tjmaxx/": {
+   "tlds": [
+    "tjmaxx"
+   ],
+   "cors": true,
+   "basis": "same server as 106 tested hosts (rdap.dnrs.godaddy)"
+  },
+  "https://rdap.nic.tjx/": {
+   "tlds": [
+    "tjx"
+   ],
+   "cors": true,
+   "basis": "same server as 106 tested hosts (rdap.dnrs.godaddy)"
+  },
+  "https://rdap.nic.tkmaxx/": {
+   "tlds": [
+    "tkmaxx"
+   ],
+   "cors": true,
+   "basis": "same server as 106 tested hosts (rdap.dnrs.godaddy)"
+  },
+  "https://rdap.nic.total/": {
+   "tlds": [
+    "total"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.trade/": {
+   "tlds": [
+    "trade"
+   ],
+   "cors": true,
+   "basis": "same server as 106 tested hosts (rdap.dnrs.godaddy)"
+  },
+  "https://rdap.nic.tube/": {
+   "tlds": [
+    "tube"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.tv/": {
+   "tlds": [
+    "tv"
+   ],
+   "cors": true,
+   "basis": "same server as 106 tested hosts (rdap.dnrs.godaddy)"
+  },
+  "https://rdap.nic.versicherung/v1/": {
+   "tlds": [
+    "versicherung"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.vi/": {
+   "tlds": [
+    "vi"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.vip/": {
+   "tlds": [
+    "vip"
+   ],
+   "cors": true,
+   "basis": "same server as 106 tested hosts (rdap.dnrs.godaddy)"
+  },
+  "https://rdap.nic.vivo/": {
+   "tlds": [
+    "vivo"
+   ],
+   "cors": true,
+   "basis": "same server as 106 tested hosts (rdap.dnrs.godaddy)"
+  },
+  "https://rdap.nic.vlaanderen/": {
+   "tlds": [
+    "vlaanderen"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.vodka/": {
+   "tlds": [
+    "vodka"
+   ],
+   "cors": true,
+   "basis": "same server as 106 tested hosts (rdap.dnrs.godaddy)"
+  },
+  "https://rdap.nic.voting/": {
+   "tlds": [
+    "voting"
+   ],
+   "cors": true,
+   "basis": "same server as 106 tested hosts (rdap.dnrs.godaddy)"
+  },
+  "https://rdap.nic.walmart/": {
+   "tlds": [
+    "walmart"
+   ],
+   "cors": true,
+   "basis": "same server as 106 tested hosts (rdap.dnrs.godaddy)"
+  },
+  "https://rdap.nic.walter/": {
+   "tlds": [
+    "walter"
+   ],
+   "cors": true,
+   "basis": "same server as 106 tested hosts (rdap.dnrs.godaddy)"
+  },
+  "https://rdap.nic.weather/": {
+   "tlds": [
+    "weather"
+   ],
+   "cors": true,
+   "basis": "same server as 106 tested hosts (rdap.dnrs.godaddy)"
+  },
+  "https://rdap.nic.weatherchannel/": {
+   "tlds": [
+    "weatherchannel"
+   ],
+   "cors": true,
+   "basis": "same server as 106 tested hosts (rdap.dnrs.godaddy)"
+  },
+  "https://rdap.nic.webcam/": {
+   "tlds": [
+    "webcam"
+   ],
+   "cors": true,
+   "basis": "same server as 106 tested hosts (rdap.dnrs.godaddy)"
+  },
+  "https://rdap.nic.wedding/": {
+   "tlds": [
+    "wedding"
+   ],
+   "cors": true,
+   "basis": "same server as 106 tested hosts (rdap.dnrs.godaddy)"
+  },
+  "https://rdap.nic.wf/": {
+   "tlds": [
+    "wf"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.whoswho/": {
+   "tlds": [
+    "whoswho"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.wiki/": {
+   "tlds": [
+    "wiki"
+   ],
+   "cors": true,
+   "basis": "same server as 106 tested hosts (rdap.dnrs.godaddy)"
+  },
+  "https://rdap.nic.williamhill/": {
+   "tlds": [
+    "williamhill"
+   ],
+   "cors": true,
+   "basis": "same server as 106 tested hosts (rdap.dnrs.godaddy)"
+  },
+  "https://rdap.nic.win/": {
+   "tlds": [
+    "win"
+   ],
+   "cors": true,
+   "basis": "same server as 106 tested hosts (rdap.dnrs.godaddy)"
+  },
+  "https://rdap.nic.winners/": {
+   "tlds": [
+    "winners"
+   ],
+   "cors": true,
+   "basis": "same server as 106 tested hosts (rdap.dnrs.godaddy)"
+  },
+  "https://rdap.nic.woodside/": {
+   "tlds": [
+    "woodside"
+   ],
+   "cors": true,
+   "basis": "same server as 106 tested hosts (rdap.dnrs.godaddy)"
+  },
+  "https://rdap.nic.work/": {
+   "tlds": [
+    "work"
+   ],
+   "cors": true,
+   "basis": "same server as 106 tested hosts (rdap.dnrs.godaddy)"
+  },
+  "https://rdap.nic.wtc/": {
+   "tlds": [
+    "wtc"
+   ],
+   "cors": true,
+   "basis": "same server as 106 tested hosts (rdap.dnrs.godaddy)"
+  },
+  "https://rdap.nic.xerox/": {
+   "tlds": [
+    "xerox"
+   ],
+   "cors": true,
+   "basis": "same server as 106 tested hosts (rdap.dnrs.godaddy)"
+  },
+  "https://rdap.nic.xn--80aqecdr1a/": {
+   "tlds": [
+    "xn--80aqecdr1a"
+   ],
+   "cors": true,
+   "basis": "same server as 106 tested hosts (rdap.dnrs.godaddy)"
+  },
+  "https://rdap.nic.xn--80asehdb/": {
+   "tlds": [
+    "xn--80asehdb"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.xn--80aswg/": {
+   "tlds": [
+    "xn--80aswg"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.xn--g2xx48c/": {
+   "tlds": [
+    "xn--g2xx48c"
+   ],
+   "cors": true,
+   "basis": "same server as 106 tested hosts (rdap.dnrs.godaddy)"
+  },
+  "https://rdap.nic.xn--kcrx77d1x4a/": {
+   "tlds": [
+    "xn--kcrx77d1x4a"
+   ],
+   "cors": true,
+   "basis": "same server as 106 tested hosts (rdap.dnrs.godaddy)"
+  },
+  "https://rdap.nic.xn--mgba3a3ejt/": {
+   "tlds": [
+    "xn--mgba3a3ejt"
+   ],
+   "cors": true,
+   "basis": "same server as 106 tested hosts (rdap.dnrs.godaddy)"
+  },
+  "https://rdap.nic.xn--mgba7c0bbn0a/": {
+   "tlds": [
+    "xn--mgba7c0bbn0a"
+   ],
+   "cors": true,
+   "basis": "same server as 106 tested hosts (rdap.dnrs.godaddy)"
+  },
+  "https://rdap.nic.xn--mgbab2bd/": {
+   "tlds": [
+    "xn--mgbab2bd"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.xn--mgbca7dzdo/": {
+   "tlds": [
+    "xn--mgbca7dzdo"
+   ],
+   "cors": false,
+   "note": "its TLS certificate did not verify"
+  },
+  "https://rdap.nic.xn--mgbi4ecexp/": {
+   "tlds": [
+    "xn--mgbi4ecexp"
+   ],
+   "cors": true,
+   "basis": "same server as 106 tested hosts (rdap.dnrs.godaddy)"
+  },
+  "https://rdap.nic.xn--ngbc5azd/": {
+   "tlds": [
+    "xn--ngbc5azd"
+   ],
+   "cors": true,
+   "basis": "same server as 106 tested hosts (rdap.dnrs.godaddy)"
+  },
+  "https://rdap.nic.xn--ngbrx/": {
+   "tlds": [
+    "xn--ngbrx"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.xn--p1acf/": {
+   "tlds": [
+    "xn--p1acf"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.xn--tiq49xqyj/": {
+   "tlds": [
+    "xn--tiq49xqyj"
+   ],
+   "cors": true,
+   "basis": "same server as 106 tested hosts (rdap.dnrs.godaddy)"
+  },
+  "https://rdap.nic.xxx/": {
+   "tlds": [
+    "xxx"
+   ],
+   "cors": true,
+   "basis": "same server as 106 tested hosts (rdap.dnrs.godaddy)"
+  },
+  "https://rdap.nic.yandex/rdap/": {
+   "tlds": [
+    "yandex"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.yoga/": {
+   "tlds": [
+    "yoga"
+   ],
+   "cors": true,
+   "basis": "same server as 106 tested hosts (rdap.dnrs.godaddy)"
+  },
+  "https://rdap.nic.yt/": {
+   "tlds": [
+    "yt"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nic.zm/": {
+   "tlds": [
+    "zm"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nixiregistry.in/rdap/": {
+   "tlds": [
+    "in"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nominet.uk/abbvie/": {
+   "tlds": [
+    "abbvie"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nominet.uk/amazon/": {
+   "tlds": [
+    "amazon"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nominet.uk/audible/": {
+   "tlds": [
+    "audible"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nominet.uk/author/": {
+   "tlds": [
+    "author"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nominet.uk/aws/": {
+   "tlds": [
+    "aws"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nominet.uk/azure/": {
+   "tlds": [
+    "azure"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nominet.uk/bbc/": {
+   "tlds": [
+    "bbc"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nominet.uk/bbva/": {
+   "tlds": [
+    "bbva"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nominet.uk/bing/": {
+   "tlds": [
+    "bing"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nominet.uk/book/": {
+   "tlds": [
+    "book"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nominet.uk/bot/": {
+   "tlds": [
+    "bot"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nominet.uk/broadway/": {
+   "tlds": [
+    "broadway"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nominet.uk/buy/": {
+   "tlds": [
+    "buy"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nominet.uk/call/": {
+   "tlds": [
+    "call"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nominet.uk/career/": {
+   "tlds": [
+    "career"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nominet.uk/cymru/": {
+   "tlds": [
+    "cymru"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nominet.uk/deal/": {
+   "tlds": [
+    "deal"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nominet.uk/desi/": {
+   "tlds": [
+    "desi"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nominet.uk/fairwinds/": {
+   "tlds": [
+    "fairwinds"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nominet.uk/fast/": {
+   "tlds": [
+    "fast"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nominet.uk/fire/": {
+   "tlds": [
+    "fire"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nominet.uk/free/": {
+   "tlds": [
+    "free"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nominet.uk/gop/": {
+   "tlds": [
+    "gop"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nominet.uk/gucci/": {
+   "tlds": [
+    "gucci"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nominet.uk/hot/": {
+   "tlds": [
+    "hot"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nominet.uk/hotmail/": {
+   "tlds": [
+    "hotmail"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nominet.uk/ieee/": {
+   "tlds": [
+    "ieee"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nominet.uk/imdb/": {
+   "tlds": [
+    "imdb"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nominet.uk/jobs/": {
+   "tlds": [
+    "jobs"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nominet.uk/joy/": {
+   "tlds": [
+    "joy"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nominet.uk/kindle/": {
+   "tlds": [
+    "kindle"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nominet.uk/like/": {
+   "tlds": [
+    "like"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nominet.uk/locus/": {
+   "tlds": [
+    "locus"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nominet.uk/med/": {
+   "tlds": [
+    "med"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nominet.uk/microsoft/": {
+   "tlds": [
+    "microsoft"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nominet.uk/moi/": {
+   "tlds": [
+    "moi"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nominet.uk/mtn/": {
+   "tlds": [
+    "mtn"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nominet.uk/now/": {
+   "tlds": [
+    "now"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nominet.uk/nowruz/": {
+   "tlds": [
+    "nowruz"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nominet.uk/office/": {
+   "tlds": [
+    "office"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nominet.uk/omega/": {
+   "tlds": [
+    "omega"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nominet.uk/pars/": {
+   "tlds": [
+    "pars"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nominet.uk/pay/": {
+   "tlds": [
+    "pay"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nominet.uk/pharmacy/": {
+   "tlds": [
+    "pharmacy"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nominet.uk/pin/": {
+   "tlds": [
+    "pin"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nominet.uk/pioneer/": {
+   "tlds": [
+    "pioneer"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nominet.uk/pn/": {
+   "tlds": [
+    "pn"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nominet.uk/prime/": {
+   "tlds": [
+    "prime"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nominet.uk/read/": {
+   "tlds": [
+    "read"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nominet.uk/realestate/": {
+   "tlds": [
+    "realestate"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nominet.uk/realtor/": {
+   "tlds": [
+    "realtor"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nominet.uk/room/": {
+   "tlds": [
+    "room"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nominet.uk/safe/": {
+   "tlds": [
+    "safe"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nominet.uk/save/": {
+   "tlds": [
+    "save"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nominet.uk/secure/": {
+   "tlds": [
+    "secure"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nominet.uk/shell/": {
+   "tlds": [
+    "shell"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nominet.uk/shia/": {
+   "tlds": [
+    "shia"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nominet.uk/silk/": {
+   "tlds": [
+    "silk"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nominet.uk/sky/": {
+   "tlds": [
+    "sky"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nominet.uk/skype/": {
+   "tlds": [
+    "skype"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nominet.uk/smile/": {
+   "tlds": [
+    "smile"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nominet.uk/spot/": {
+   "tlds": [
+    "spot"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nominet.uk/swatch/": {
+   "tlds": [
+    "swatch"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nominet.uk/talk/": {
+   "tlds": [
+    "talk"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nominet.uk/tci/": {
+   "tlds": [
+    "tci"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nominet.uk/tunes/": {
+   "tlds": [
+    "tunes"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nominet.uk/tushu/": {
+   "tlds": [
+    "tushu"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nominet.uk/uk/": {
+   "tlds": [
+    "uk"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nominet.uk/virgin/": {
+   "tlds": [
+    "virgin"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nominet.uk/wales/": {
+   "tlds": [
+    "wales"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nominet.uk/wanggou/": {
+   "tlds": [
+    "wanggou"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nominet.uk/wed/": {
+   "tlds": [
+    "wed"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nominet.uk/windows/": {
+   "tlds": [
+    "windows"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nominet.uk/wow/": {
+   "tlds": [
+    "wow"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nominet.uk/xbox/": {
+   "tlds": [
+    "xbox"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nominet.uk/xn--cckwcxetd/": {
+   "tlds": [
+    "xn--cckwcxetd"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nominet.uk/xn--jlq480n2rg/": {
+   "tlds": [
+    "xn--jlq480n2rg"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nominet.uk/xn--mgbt3dhd/": {
+   "tlds": [
+    "xn--mgbt3dhd"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nominet.uk/yamaxun/": {
+   "tlds": [
+    "yamaxun"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nominet.uk/you/": {
+   "tlds": [
+    "you"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.nominet.uk/zappos/": {
+   "tlds": [
+    "zappos"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.norid.no/": {
+   "tlds": [
+    "no"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.pandi.id/rdap/": {
+   "tlds": [
+    "id"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.publicinterestregistry.org/rdap/": {
+   "tlds": [
+    "charity",
+    "foundation",
+    "gives",
+    "giving",
+    "ngo",
+    "ong",
+    "org",
+    "xn--c1avg",
+    "xn--i1b6b1a6a2e",
+    "xn--nqv7f",
+    "xn--nqv7fs00ema"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.radix.host/rdap/": {
+   "tlds": [
+    "fun",
+    "host",
+    "online",
+    "press",
+    "pw",
+    "site",
+    "space",
+    "store",
+    "tech",
+    "uno",
+    "website"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.register.si/": {
+   "tlds": [
+    "si"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.registro.br/": {
+   "tlds": [
+    "br"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.registry.bar/rdap/": {
+   "tlds": [
+    "bar",
+    "rest"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.registry.click/rdap/": {
+   "tlds": [
+    "click",
+    "country",
+    "diy",
+    "feedback",
+    "food",
+    "forum",
+    "hiv",
+    "lifestyle",
+    "living",
+    "observer",
+    "pid",
+    "property",
+    "realty",
+    "sexy",
+    "trust",
+    "vana"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.registry.cloud/rdap/": {
+   "tlds": [
+    "cloud"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.registry.coop/rdap/": {
+   "tlds": [
+    "coop",
+    "creditunion"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.registry.ec/": {
+   "tlds": [
+    "ec"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.registry.gift/rdap/": {
+   "tlds": [
+    "gift"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.registry.gy/": {
+   "tlds": [
+    "gy"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.registry.hiphop/rdap/": {
+   "tlds": [
+    "hiphop"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.registry.kfh/rdap/": {
+   "tlds": [
+    "kfh",
+    "xn--ngbe9e0a"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.registry.love/rdap/": {
+   "tlds": [
+    "love"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.registryservices.music/rdap/": {
+   "tlds": [
+    "music"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.ricta.org.rw/": {
+   "tlds": [
+    "rw"
+   ],
+   "cors": false,
+   "note": "its TLS certificate did not verify"
+  },
+  "https://rdap.ryce-rsp.com/rdap/": {
+   "tlds": [
+    "cologne",
+    "koeln",
+    "tirol",
+    "wien"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.sgnic.sg/rdap/": {
+   "tlds": [
+    "sg"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.sidn.nl/": {
+   "tlds": [
+    "nl"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.ta.sgnic.sg/rdap/": {
+   "tlds": [
+    "xn--clchc0ea0b2g2a9gcd"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.teleinfo.cn/": {
+   "tlds": [
+    "anquan",
+    "shouji",
+    "xn--vuq861b",
+    "yun"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.teleinfo.cn/xn--3ds443g/": {
+   "tlds": [
+    "xn--3ds443g"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.teleinfo.cn/xn--fiq228c5hs/": {
+   "tlds": [
+    "xn--fiq228c5hs"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.teleinfo.cn/xn--kput3i/": {
+   "tlds": [
+    "xn--kput3i"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.teleinfo.cn/xn--nyqy26a/": {
+   "tlds": [
+    "xn--nyqy26a"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.teleinfo.cn/xn--rhqv96g/": {
+   "tlds": [
+    "xn--rhqv96g"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.thains.co.th/": {
+   "tlds": [
+    "th",
+    "xn--o3cw4h"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.tonicregistry.to/rdap/": {
+   "tlds": [
+    "to"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.twnic.tw/rdap/": {
+   "tlds": [
+    "xn--mxtq1m"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.tznic.or.tz/": {
+   "tlds": [
+    "tz"
+   ],
+   "cors": false,
+   "note": "HTTP 200 with no CORS header"
+  },
+  "https://rdap.uniregistry.net/rdap/": {
+   "tlds": [
+    "link"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.verisign.com/com/v1/": {
+   "tlds": [
+    "com"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.verisign.com/net/v1/": {
+   "tlds": [
+    "net"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.y.net.ye/": {
+   "tlds": [
+    "ye"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.zdnsgtld.com/XN--45Q11C/": {
+   "tlds": [
+    "xn--45q11c"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.zdnsgtld.com/XN--EFVY88H/": {
+   "tlds": [
+    "xn--efvy88h"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.zdnsgtld.com/baidu/": {
+   "tlds": [
+    "baidu"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.zdnsgtld.com/citic/": {
+   "tlds": [
+    "citic"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.zdnsgtld.com/icbc/": {
+   "tlds": [
+    "icbc"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.zdnsgtld.com/ren/": {
+   "tlds": [
+    "ren"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.zdnsgtld.com/sohu/": {
+   "tlds": [
+    "sohu"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.zdnsgtld.com/top/": {
+   "tlds": [
+    "top"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.zdnsgtld.com/unicom/": {
+   "tlds": [
+    "unicom"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.zdnsgtld.com/wang/": {
+   "tlds": [
+    "wang"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.zdnsgtld.com/xn--30rr7y/": {
+   "tlds": [
+    "xn--30rr7y"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.zdnsgtld.com/xn--3bst00m/": {
+   "tlds": [
+    "xn--3bst00m"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.zdnsgtld.com/xn--6qq986b3xl/": {
+   "tlds": [
+    "xn--6qq986b3xl"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.zdnsgtld.com/xn--8y0a063a/": {
+   "tlds": [
+    "xn--8y0a063a"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.zdnsgtld.com/xn--9et52u/": {
+   "tlds": [
+    "xn--9et52u"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.zdnsgtld.com/xn--czr694b/": {
+   "tlds": [
+    "xn--czr694b"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.zdnsgtld.com/xn--czru2d/": {
+   "tlds": [
+    "xn--czru2d"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.zdnsgtld.com/xn--fiq64b/": {
+   "tlds": [
+    "xn--fiq64b"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.zdnsgtld.com/xn--hxt814e/": {
+   "tlds": [
+    "xn--hxt814e"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.zdnsgtld.com/xn--imr513n/": {
+   "tlds": [
+    "xn--imr513n"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.zdnsgtld.com/xn--otu796d/": {
+   "tlds": [
+    "xn--otu796d"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.zdnsgtld.com/xn--ses554g/": {
+   "tlds": [
+    "xn--ses554g"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://rdap.zh.sgnic.sg/rdap/": {
+   "tlds": [
+    "xn--yfro4i67o"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://restwhois.ngtld.cn/": {
+   "tlds": [
+    "xn--1qqw23a",
+    "xn--xhq521b"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://tld-rdap.verisign.com/cc/v1/": {
+   "tlds": [
+    "cc"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://tld-rdap.verisign.com/comsec/v1/": {
+   "tlds": [
+    "comsec"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://tld-rdap.verisign.com/name/v1/": {
+   "tlds": [
+    "name"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://tld-rdap.verisign.com/verisign/v1/": {
+   "tlds": [
+    "verisign"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://tld-rdap.verisign.com/web/v1/": {
+   "tlds": [
+    "web"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://tld-rdap.verisign.com/xn--11b4c3d/v1/": {
+   "tlds": [
+    "xn--11b4c3d"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://tld-rdap.verisign.com/xn--3pxu8k/v1/": {
+   "tlds": [
+    "xn--3pxu8k"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://tld-rdap.verisign.com/xn--42c2d9a/v1/": {
+   "tlds": [
+    "xn--42c2d9a"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://tld-rdap.verisign.com/xn--9dbq2a/v1/": {
+   "tlds": [
+    "xn--9dbq2a"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://tld-rdap.verisign.com/xn--c2br7g/v1/": {
+   "tlds": [
+    "xn--c2br7g"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://tld-rdap.verisign.com/xn--fhbei/v1/": {
+   "tlds": [
+    "xn--fhbei"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://tld-rdap.verisign.com/xn--j1aef/v1/": {
+   "tlds": [
+    "xn--j1aef"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://tld-rdap.verisign.com/xn--mk1bu44c/v1/": {
+   "tlds": [
+    "xn--mk1bu44c"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://tld-rdap.verisign.com/xn--pssy2u/v1/": {
+   "tlds": [
+    "xn--pssy2u"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://tld-rdap.verisign.com/xn--t60b56a/v1/": {
+   "tlds": [
+    "xn--t60b56a"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://tld-rdap.verisign.com/xn--tckwe/v1/": {
+   "tlds": [
+    "xn--tckwe"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://whois.kyregistry.ky/rdap/": {
+   "tlds": [
+    "ky"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://whois.nic.mtr/rdap/": {
+   "tlds": [
+    "mtr"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://whois.nic.tatar/rdap/": {
+   "tlds": [
+    "tatar"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://whois.nic.xn--d1acj3b/rdap/": {
+   "tlds": [
+    "xn--d1acj3b"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://whois.sr/rdap/": {
+   "tlds": [
+    "sr"
+   ],
+   "cors": true,
+   "basis": "tested"
+  },
+  "https://www.rdap.fj/": {
+   "tlds": [
+    "fj"
+   ],
+   "cors": false,
+   "note": "HTTP 404 with no CORS header"
+  }
+ },
+ "ipv4": {
+  "https://rdap.afrinic.net/rdap/": [
+   "41.0.0.0/8",
+   "102.0.0.0/8",
+   "105.0.0.0/8",
+   "154.0.0.0/8",
+   "196.0.0.0/8",
+   "197.0.0.0/8"
+  ],
+  "https://rdap.apnic.net/": [
+   "1.0.0.0/8",
+   "14.0.0.0/8",
+   "27.0.0.0/8",
+   "36.0.0.0/8",
+   "39.0.0.0/8",
+   "42.0.0.0/8",
+   "43.0.0.0/8",
+   "49.0.0.0/8",
+   "58.0.0.0/8",
+   "59.0.0.0/8",
+   "60.0.0.0/8",
+   "61.0.0.0/8",
+   "101.0.0.0/8",
+   "103.0.0.0/8",
+   "106.0.0.0/8",
+   "110.0.0.0/8",
+   "111.0.0.0/8",
+   "112.0.0.0/8",
+   "113.0.0.0/8",
+   "114.0.0.0/8",
+   "115.0.0.0/8",
+   "116.0.0.0/8",
+   "117.0.0.0/8",
+   "118.0.0.0/8",
+   "119.0.0.0/8",
+   "120.0.0.0/8",
+   "121.0.0.0/8",
+   "122.0.0.0/8",
+   "123.0.0.0/8",
+   "124.0.0.0/8",
+   "125.0.0.0/8",
+   "126.0.0.0/8",
+   "133.0.0.0/8",
+   "150.0.0.0/8",
+   "153.0.0.0/8",
+   "163.0.0.0/8",
+   "171.0.0.0/8",
+   "175.0.0.0/8",
+   "180.0.0.0/8",
+   "182.0.0.0/8",
+   "183.0.0.0/8",
+   "202.0.0.0/8",
+   "203.0.0.0/8",
+   "210.0.0.0/8",
+   "211.0.0.0/8",
+   "218.0.0.0/8",
+   "219.0.0.0/8",
+   "220.0.0.0/8",
+   "221.0.0.0/8",
+   "222.0.0.0/8",
+   "223.0.0.0/8"
+  ],
+  "https://rdap.arin.net/registry/": [
+   "3.0.0.0/8",
+   "4.0.0.0/8",
+   "6.0.0.0/8",
+   "7.0.0.0/8",
+   "8.0.0.0/8",
+   "9.0.0.0/8",
+   "11.0.0.0/8",
+   "12.0.0.0/8",
+   "13.0.0.0/8",
+   "15.0.0.0/8",
+   "16.0.0.0/8",
+   "17.0.0.0/8",
+   "18.0.0.0/8",
+   "19.0.0.0/8",
+   "20.0.0.0/8",
+   "21.0.0.0/8",
+   "22.0.0.0/8",
+   "23.0.0.0/8",
+   "24.0.0.0/8",
+   "26.0.0.0/8",
+   "28.0.0.0/8",
+   "29.0.0.0/8",
+   "30.0.0.0/8",
+   "32.0.0.0/8",
+   "33.0.0.0/8",
+   "34.0.0.0/8",
+   "35.0.0.0/8",
+   "38.0.0.0/8",
+   "40.0.0.0/8",
+   "44.0.0.0/8",
+   "45.0.0.0/8",
+   "47.0.0.0/8",
+   "48.0.0.0/8",
+   "50.0.0.0/8",
+   "52.0.0.0/8",
+   "54.0.0.0/8",
+   "55.0.0.0/8",
+   "56.0.0.0/8",
+   "63.0.0.0/8",
+   "64.0.0.0/8",
+   "65.0.0.0/8",
+   "66.0.0.0/8",
+   "67.0.0.0/8",
+   "68.0.0.0/8",
+   "69.0.0.0/8",
+   "70.0.0.0/8",
+   "71.0.0.0/8",
+   "72.0.0.0/8",
+   "73.0.0.0/8",
+   "74.0.0.0/8",
+   "75.0.0.0/8",
+   "76.0.0.0/8",
+   "96.0.0.0/8",
+   "97.0.0.0/8",
+   "98.0.0.0/8",
+   "99.0.0.0/8",
+   "100.0.0.0/8",
+   "104.0.0.0/8",
+   "107.0.0.0/8",
+   "108.0.0.0/8",
+   "128.0.0.0/8",
+   "129.0.0.0/8",
+   "130.0.0.0/8",
+   "131.0.0.0/8",
+   "132.0.0.0/8",
+   "134.0.0.0/8",
+   "135.0.0.0/8",
+   "136.0.0.0/8",
+   "137.0.0.0/8",
+   "138.0.0.0/8",
+   "139.0.0.0/8",
+   "140.0.0.0/8",
+   "142.0.0.0/8",
+   "143.0.0.0/8",
+   "144.0.0.0/8",
+   "146.0.0.0/8",
+   "147.0.0.0/8",
+   "148.0.0.0/8",
+   "149.0.0.0/8",
+   "152.0.0.0/8",
+   "155.0.0.0/8",
+   "156.0.0.0/8",
+   "157.0.0.0/8",
+   "158.0.0.0/8",
+   "159.0.0.0/8",
+   "160.0.0.0/8",
+   "161.0.0.0/8",
+   "162.0.0.0/8",
+   "164.0.0.0/8",
+   "165.0.0.0/8",
+   "166.0.0.0/8",
+   "167.0.0.0/8",
+   "168.0.0.0/8",
+   "169.0.0.0/8",
+   "170.0.0.0/8",
+   "172.0.0.0/8",
+   "173.0.0.0/8",
+   "174.0.0.0/8",
+   "184.0.0.0/8",
+   "192.0.0.0/8",
+   "198.0.0.0/8",
+   "199.0.0.0/8",
+   "204.0.0.0/8",
+   "205.0.0.0/8",
+   "206.0.0.0/8",
+   "207.0.0.0/8",
+   "208.0.0.0/8",
+   "209.0.0.0/8",
+   "214.0.0.0/8",
+   "215.0.0.0/8",
+   "216.0.0.0/8"
+  ],
+  "https://rdap.db.ripe.net/": [
+   "2.0.0.0/8",
+   "5.0.0.0/8",
+   "25.0.0.0/8",
+   "31.0.0.0/8",
+   "37.0.0.0/8",
+   "46.0.0.0/8",
+   "51.0.0.0/8",
+   "53.0.0.0/8",
+   "57.0.0.0/8",
+   "62.0.0.0/8",
+   "77.0.0.0/8",
+   "78.0.0.0/8",
+   "79.0.0.0/8",
+   "80.0.0.0/8",
+   "81.0.0.0/8",
+   "82.0.0.0/8",
+   "83.0.0.0/8",
+   "84.0.0.0/8",
+   "85.0.0.0/8",
+   "86.0.0.0/8",
+   "87.0.0.0/8",
+   "88.0.0.0/8",
+   "89.0.0.0/8",
+   "90.0.0.0/8",
+   "91.0.0.0/8",
+   "92.0.0.0/8",
+   "93.0.0.0/8",
+   "94.0.0.0/8",
+   "95.0.0.0/8",
+   "109.0.0.0/8",
+   "141.0.0.0/8",
+   "145.0.0.0/8",
+   "151.0.0.0/8",
+   "176.0.0.0/8",
+   "178.0.0.0/8",
+   "185.0.0.0/8",
+   "188.0.0.0/8",
+   "193.0.0.0/8",
+   "194.0.0.0/8",
+   "195.0.0.0/8",
+   "212.0.0.0/8",
+   "213.0.0.0/8",
+   "217.0.0.0/8"
+  ],
+  "https://rdap.lacnic.net/rdap/": [
+   "177.0.0.0/8",
+   "179.0.0.0/8",
+   "181.0.0.0/8",
+   "186.0.0.0/8",
+   "187.0.0.0/8",
+   "189.0.0.0/8",
+   "190.0.0.0/8",
+   "191.0.0.0/8",
+   "200.0.0.0/8",
+   "201.0.0.0/8"
+  ]
+ },
+ "ipv6": {
+  "https://rdap.afrinic.net/rdap/": [
+   "2001:4200::/23",
+   "2c00::/12"
+  ],
+  "https://rdap.apnic.net/": [
+   "2001:200::/23",
+   "2001:4400::/23",
+   "2001:8000::/19",
+   "2001:a000::/20",
+   "2001:b000::/20",
+   "2001:c00::/23",
+   "2001:e00::/23",
+   "2400::/12",
+   "2410::/12"
+  ],
+  "https://rdap.arin.net/registry/": [
+   "2001:1800::/23",
+   "2001:400::/23",
+   "2001:4800::/23",
+   "2600::/12",
+   "2610::/23",
+   "2620::/23",
+   "2630::/12"
+  ],
+  "https://rdap.db.ripe.net/": [
+   "2001:1400::/22",
+   "2001:1a00::/23",
+   "2001:1c00::/22",
+   "2001:2000::/19",
+   "2001:4000::/23",
+   "2001:4600::/23",
+   "2001:4a00::/23",
+   "2001:4c00::/23",
+   "2001:5000::/20",
+   "2001:600::/23",
+   "2001:800::/22",
+   "2003::/18",
+   "2a00::/12",
+   "2a10::/12"
+  ],
+  "https://rdap.lacnic.net/rdap/": [
+   "2001:1200::/23",
+   "2800::/12"
+  ]
+ }
+}

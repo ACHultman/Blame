@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="%CSP%">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Blame: who runs this address, and where to report it</title>
+<meta name="description" content="Paste an IP address, domain, URL or raw email headers. Find the network operator or registrar responsible and their abuse desk, and draft the report. Runs in your browser. No server of mine sees anything.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="%CSS%">
+<script type="module" src="%JS%"></script>
+</head>
+<body>
+<a class="skip" href="#input">Skip to the input</a>
+<header>
+  <p class="wordmark">Blame</p>
+  <p class="tagline">Figure out who to yell at.</p>
+</header>
+<main>
+  <h1>Who runs this address, and where do I report it?</h1>
+  <p>Paste an IP address, a domain, a URL, or the raw headers of an email. Blame finds the network operator or registrar responsible, their published abuse desk, and drafts a report you send yourself.</p>
+  <p>It runs in this page. I have no server, so nothing you paste reaches me. A lookup does go to public registries and a DNS resolver, and the box below names each one before anything is sent. Email headers are never sent anywhere.</p>
+
+  <form id="ask" novalidate>
+    <div class="field">
+      <label for="input">Address, domain, URL, or email headers</label>
+      <textarea id="input" name="input" rows="4" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="plan-h"></textarea>
+    </div>
+    <fieldset>
+      <legend>DNS resolver</legend>
+      <p class="hint">A web page cannot do DNS itself. It has to ask a public resolver over HTTPS, and that resolver sees the name.</p>
+      <label class="choice"><input type="radio" name="resolver" value="cloudflare" checked> Cloudflare</label>
+      <label class="choice"><input type="radio" name="resolver" value="google"> Google</label>
+      <label class="choice"><input type="radio" name="resolver" value="off"> Off</label>
+    </fieldset>
+    <p class="actions">
+      <button type="submit" id="go">Look up</button>
+      <button type="button" id="clear" class="secondary">Clear</button>
+    </p>
+    <p class="examples">Try
+      <button type="button" class="link" data-example="1.1.1.1">1.1.1.1</button>,
+      <button type="button" class="link" data-example="example.com">example.com</button>, or
+      <button type="button" class="link" data-example="headers">headers with a forged SPF line</button>.
+      These fill the box. They send nothing.
+    </p>
+  </form>
+
+  <section class="disclosure" aria-labelledby="plan-h">
+    <h2 id="plan-h">Who this will contact</h2>
+    <div id="plan" aria-live="polite"><p>This needs JavaScript. Without it the page does nothing and contacts no one.</p></div>
+  </section>
+
+  <p id="status" role="status" aria-live="polite"></p>
+  <div id="results"></div>
+</main>
+<footer>
+  <h2>What this page does and does not do</h2>
+  <ul>
+    <li>It has no backend, no analytics, no cookies, no storage, no fonts or scripts from anywhere else. Its Content-Security-Policy allows connections to the RDAP servers IANA lists, two DNS resolvers, and nothing else.</li>
+    <li>It reads public registration data. It never connects to the address or site you ask about, and never fetches a URL it finds in something you paste.</li>
+    <li>It finds operators and their abuse desks, not people. Where a registry record names an individual, their details are left out.</li>
+    <li>It drafts. It cannot send. Anything that leaves your machine as mail, you sent.</li>
+    <li>It is a heuristic about other people's records. Read the reasoning before you act on the answer.</li>
+  </ul>
+  <p>The same analysis runs as an MCP server, without a browser's restrictions. Source, tests and the server: <a href="https://github.com/ACHultman/Blame">github.com/ACHultman/Blame</a>. <span id="version"></span></p>
+</footer>
+</body>
+</html>

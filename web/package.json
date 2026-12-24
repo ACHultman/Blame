@@ -1,0 +1,24 @@
+{
+  "name": "blame-web",
+  "private": true,
+  "description": "The Blame web app: the same lookups and header analysis as the MCP server, in a browser, with no backend.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.node.json",
+    "lint": "eslint --config eslint.config.js .",
+    "test:unit": "vitest run --config vitest.config.ts",
+    "test:e2e": "playwright test",
+    "test": "npm run build && npm run test:unit && npm run test:e2e",
+    "check": "npm run lint && npm run typecheck && npm test",
+    "serve": "node scripts/serve.mjs",
+    "registries": "node scripts/refresh-registries.mjs",
+    "live": "playwright test --config playwright.live.config.ts"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1",
+    "esbuild": "^0.28.2"
+  }
+}
