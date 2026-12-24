@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { whoToBlame } from "../src/blame.js";
-import { UserError } from "../src/errors.js";
+import { DnsError, UserError } from "../src/errors.js";
 import { renderFindings } from "../src/render.js";
 import { FindingsSchema } from "../src/schema.js";
 import { RECORDED, fixture, jsonResponse, neverAnswers, world, type FakeDnsData } from "./helpers.js";
@@ -272,7 +272,7 @@ describe("who_to_blame: addresses", () => {
 
   it("keeps the registry answer when the ASN lookup fails", async () => {
     const { deps } = world();
-    deps.dns.resolveTxt = () => Promise.reject(new Error("DNS lookup failed (ETIMEOUT)"));
+    deps.dns.resolveTxt = () => Promise.reject(new DnsError("ETIMEOUT"));
     const f = await whoToBlame("8.8.8.8", deps);
     expect(f.contacts[0]?.emails).toEqual(["network-abuse@google.com"]);
     expect(f.addresses[0]?.asn).toBeNull();

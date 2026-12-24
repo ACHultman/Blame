@@ -8,7 +8,7 @@ Node 22 or later.
 
 ```sh
 npm install
-npm run check      # lint, typecheck, unit tests, build
+npm run check      # lint, typecheck, server.json schema, tests, packed-tarball smoke test
 npm run e2e        # the built server over stdio, offline
 npm run e2e:live   # the built server over stdio, against real registries
 npm run pedant     # mcp-pedant audit of the built server
@@ -49,6 +49,18 @@ Security problems go through [SECURITY.md](SECURITY.md), not the issue tracker.
 ## Style
 
 `npm run lint` is strict and CI enforces it. A behaviour change needs a test that fails without it. Add a line to `CHANGELOG.md` under Unreleased.
+
+## Errors
+
+A failure the user or the model can do something about is a `UserError`, a `LookupError` or a `DnsError`, with a message written to be read. Those reach the model word for word. Anything else that is thrown is treated as a bug: logged in full to stderr and reported as one fixed sentence. Do not put an exception's own message into a result.
+
+## Releasing
+
+1. Bump the version in `package.json`, `package-lock.json` and `server.json` (three places in that file), move the Unreleased notes in `CHANGELOG.md` under the new version, and change the pinned tag in `README.md` and `SECURITY.md`. `npm test` fails until they agree.
+2. Merge, then tag the merge commit `vX.Y.Z` and push the tag.
+3. Publish a GitHub Release for the tag. The Release workflow refuses a tag that is not the version in `package.json`, runs the checks on the tagged commit, builds the MCP Bundle and attaches it with a `server.json` that carries the bundle's SHA-256.
+
+Nothing is published to npm or to the MCP Registry.
 
 ## The README picture
 

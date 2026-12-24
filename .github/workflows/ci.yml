@@ -37,11 +37,16 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: npm run typecheck
+      - name: server.json is valid against the MCP Registry schema
+        run: npm run validate:server-json
       # Unit tests are offline by construction. See test/setup.ts.
+      # The test run compiles dist/ first (test/build.ts) and then drives it, in
+      # memory and over real stdio, in both protocol eras.
       - run: npm test
-      - run: npm run build
       - name: End to end over stdio, offline
         run: npm run e2e
+      - name: Packed tarball installs and serves
+        run: npm run smoke
 
   pedant:
     name: mcp-pedant audit
@@ -55,9 +60,11 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
-      # My own MCP server reviewer, pinned so the rules hold still. It calls
+      # My own MCP server reviewer, pinned to a release by commit so the rules
+      # hold still. Dependabot proposes the next one, and a test fails until
+      # `npm run pedant` in package.json names the same release. It calls
       # nothing with valid arguments, so it makes no network requests here.
-      - uses: ACHultman/mcp-pedant@4198c76f6935b5c3ed2d9c7daff56d0f63a1bf3d # v0.1.0
+      - uses: ACHultman/mcp-pedant@3d2b3b9fd0ad978807e8808eb0c0e50173e19038 # v0.2.0
         with:
           target: node dist/index.js
           fail-on: low

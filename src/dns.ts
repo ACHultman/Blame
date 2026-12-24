@@ -1,4 +1,5 @@
 import { Resolver } from "node:dns/promises";
+import { DnsError } from "./errors.js";
 
 export interface MxRecord {
   exchange: string;
@@ -16,13 +17,15 @@ export interface Dns {
 const EMPTY_ANSWERS = new Set(["ENODATA", "ENOTFOUND", "ENONAME", "NXDOMAIN"]);
 
 /** "No such record" is an answer, not a failure. Everything else is a failure. */
-async function orEmpty<T>(query: Promise<T[]>): Promise<T[]> {
+export async function orEmpty<T>(query: Promise<T[]>): Promise<T[]> {
   try {
     return await query;
   } catch (err) {
-    const code = (err as NodeJS.ErrnoException).code ?? "";
+    const code = (err as NodeJS.ErrnoException).code;
+    // An exception with no resolver code is not a DNS failure. Let it be reported as the bug it is.
+    if (typeof code !== "string" || code === "") throw err;
     if (EMPTY_ANSWERS.has(code)) return [];
-    throw new Error(`DNS lookup failed (${code || "unknown error"})`, { cause: err });
+    throw new DnsError(code, { cause: err });
   }
 }
 

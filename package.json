@@ -1,6 +1,6 @@
 {
   "name": "blame-mcp",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "mcpName": "io.github.ACHultman/blame",
   "description": "An MCP server that works out who to yell at: registrar, hosting network, and abuse contacts for a domain, IP, email, or URL.",
   "license": "MIT",
@@ -19,7 +19,6 @@
     "abuse",
     "security"
   ],
-  "private": true,
   "type": "module",
   "bin": {
     "blame-mcp": "dist/index.js"
@@ -39,11 +38,14 @@
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
     "test": "vitest run",
-    "check": "npm run lint && npm run typecheck && npm test && npm run build",
+    "smoke": "node scripts/smoke-packed.mjs",
+    "validate:server-json": "node scripts/validate-server-json.mjs",
+    "check": "npm run lint && npm run typecheck && npm run validate:server-json && npm test && npm run smoke",
     "e2e": "node scripts/e2e.mjs",
     "e2e:live": "node scripts/e2e-live.mjs",
     "hero": "node scripts/render-hero.mjs",
-    "pedant": "npx -y --allow-git=root github:ACHultman/mcp-pedant#v0.1.0 --fail-on low -- node dist/index.js"
+    "mcpb": "node scripts/build-mcpb.mjs",
+    "pedant": "npx -y --allow-git=root github:ACHultman/mcp-pedant#v0.2.0 --fail-on low -- node dist/index.js"
   },
   "dependencies": {
     "@modelcontextprotocol/server": "^2.6.0",
@@ -55,6 +57,7 @@
     "@modelcontextprotocol/client": "^2.6.0",
     "@types/node": "^22.19.0",
     "ajv": "^8.20.0",
+    "ajv-formats": "^3.0.1",
     "eslint": "^10.17.0",
     "typescript": "~6.0",
     "typescript-eslint": "^8.77.0",

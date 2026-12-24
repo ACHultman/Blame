@@ -3,11 +3,21 @@
   "name": "io.github.ACHultman/blame",
   "title": "Blame",
   "description": "Find who is responsible for a domain, IP, email or URL, and where to send the abuse report.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "repository": {
     "url": "https://github.com/ACHultman/Blame",
     "source": "github",
     "id": "471466668"
   },
-  "websiteUrl": "https://github.com/ACHultman/Blame#install"
+  "websiteUrl": "https://github.com/ACHultman/Blame#install",
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/ACHultman/Blame/releases/download/v0.1.1/blame-mcp-0.1.1.mcpb",
+      "version": "0.1.1",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
 }

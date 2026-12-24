@@ -140,6 +140,22 @@ describe("HttpClient", () => {
     expect((await http.getJson(URL_A)).body).toEqual({ ok: true });
   });
 
+  it("names the system's error code for a connection failure, and not the exception's own words", async () => {
+    const refused = Object.assign(new Error("connect ECONNREFUSED 203.0.113.7:443"), { code: "ECONNREFUSED" });
+    const direct = client(async () => Promise.reject(refused), { maxRetries: 0 });
+    expect((await failure(direct.http.getJson(URL_A))).message).toBe("Could not reach rdap.example.net (ECONNREFUSED).");
+
+    const wrapped = client(async () => Promise.reject(new TypeError("fetch failed", { cause: refused })), { maxRetries: 0 });
+    expect((await failure(wrapped.http.getJson(URL_A))).message).toBe("Could not reach rdap.example.net (ECONNREFUSED).");
+
+    // No code, so nothing worth repeating. The original is kept as the cause, for a log.
+    const bug = new TypeError("Cannot read properties of undefined (reading 'headers')");
+    const coded = client(async () => Promise.reject(bug), { maxRetries: 0 });
+    const error = await failure(coded.http.getJson(URL_A));
+    expect(error.message).toBe("Could not reach rdap.example.net.");
+    expect(error.cause).toBe(bug);
+  });
+
   it("rejects non-JSON and non-object bodies", async () => {
     const html = client(async () => new Response("<html>maintenance</html>", { status: 200 }));
     expect((await failure(html.http.getJson(URL_A))).kind).toBe("bad_response");

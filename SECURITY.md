@@ -33,7 +33,7 @@ It never connects to the thing you are asking about. But the parties above, and 
 - **A lying resolver.** A, AAAA and MX answers are believed. If your DNS is compromised, the blame lands on the wrong network. The connection pinning protects this process, not the correctness of the answer.
 - **HTTP proxies.** If Node is configured to send requests through a proxy (`NODE_USE_ENV_PROXY`), the proxy resolves hostnames and the pinning does not apply to what the proxy connects to.
 - **Network-specific NAT64 prefixes.** An address in the well-known prefix `64:ff9b::/96` is judged by the IPv4 address embedded in it. A network that uses its own NAT64 prefix looks like ordinary global IPv6, and the embedded address is not inspected.
-- **The install path.** `npx github:ACHultman/Blame#v0.1.0` clones this repository and runs its `prepare` script, which is the TypeScript compiler. A tag can be moved by whoever controls the repository. A commit SHA cannot. Pin a short SHA if that distinction matters to you.
+- **The install path.** `npx github:ACHultman/Blame#v0.1.1` clones this repository and runs its `prepare` script, which is the TypeScript compiler. A tag can be moved by whoever controls the repository. A commit SHA cannot. Pin a short SHA if that distinction matters to you.
 - **The report you send.** `draft_abuse_report` arranges evidence you supplied and has not verified any of it. It does not send email.
 
 ## Scope

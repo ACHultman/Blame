@@ -66,7 +66,7 @@ async function lookupDomain(
         ? service.via === "iana-bootstrap"
           ? `The .${tld} registry has no record of ${domain}. It is not registered, or was deleted recently.`
           : `No RDAP record found for ${domain}. Either it is not registered or .${tld} has no RDAP service.`
-        : describeError(err);
+        : describeError(err, `RDAP lookup for ${domain}`);
     failures.push({ step: `RDAP lookup for ${domain}`, reason });
     return null;
   }
@@ -97,7 +97,7 @@ async function lookupDomain(
     } catch (err) {
       failures.push({
         step: `Registrar RDAP lookup for ${domain}`,
-        reason: `${describeError(err)} Registrant details are missing as a result. The registrar and its abuse contact came from the registry and are unaffected.`,
+        reason: `${describeError(err, `Registrar RDAP lookup for ${domain}`)} Registrant details are missing as a result. The registrar and its abuse contact came from the registry and are unaffected.`,
       });
     }
   }
@@ -152,10 +152,10 @@ async function describeAddress(
   const [network, asn] = await Promise.allSettled([lookupNetwork(ip, deps, signal), lookupAsn(ip, deps.dns)]);
 
   if (network.status === "rejected") {
-    failures.push({ step: `RDAP lookup for ${ip.address}`, reason: describeError(network.reason) });
+    failures.push({ step: `RDAP lookup for ${ip.address}`, reason: describeError(network.reason, `RDAP lookup for ${ip.address}`) });
   }
   if (asn.status === "rejected") {
-    failures.push({ step: `ASN lookup for ${ip.address}`, reason: describeError(asn.reason) });
+    failures.push({ step: `ASN lookup for ${ip.address}`, reason: describeError(asn.reason, `ASN lookup for ${ip.address}`) });
   }
 
   const lookup = network.status === "fulfilled" ? network.value : null;
@@ -310,7 +310,7 @@ async function resolveAll(
 ): Promise<{ v4: string[]; v6: string[] }> {
   const [v4, v6] = await Promise.allSettled([dns.resolve4(host), dns.resolve6(host)]);
   if (v4.status === "rejected" && v6.status === "rejected") {
-    failures.push({ step: `DNS A/AAAA lookup for ${host}`, reason: describeError(v4.reason) });
+    failures.push({ step: `DNS A/AAAA lookup for ${host}`, reason: describeError(v4.reason, `DNS A/AAAA lookup for ${host}`) });
   }
   return {
     v4: v4.status === "fulfilled" ? v4.value : [],
@@ -361,7 +361,7 @@ async function blameDomain(target: Target, deps: Deps, signal: AbortSignal, find
       records = await deps.dns.resolveMx(host);
       if (records.length === 0 && host !== registrable) records = await deps.dns.resolveMx(registrable);
     } catch (err) {
-      failures.push({ step: `DNS MX lookup for ${host}`, reason: describeError(err) });
+      failures.push({ step: `DNS MX lookup for ${host}`, reason: describeError(err, `DNS MX lookup for ${host}`) });
       return { mail: null, address: null };
     }
     const mx = records

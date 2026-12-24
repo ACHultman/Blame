@@ -3,7 +3,7 @@ import { McpServer, type CallToolResult } from "@modelcontextprotocol/server";
 import * as z from "zod/v4";
 import { whoToBlame, type Deps } from "./blame.js";
 import { systemDns } from "./dns.js";
-import { UserError, describeError } from "./errors.js";
+import { isExpected } from "./errors.js";
 import { analyzeHeaders } from "./headers.js";
 import { HttpClient } from "./http.js";
 import { pinnedFetch } from "./pinned.js";
@@ -28,15 +28,21 @@ export function defaultDeps(): Deps {
  * Expected failures (bad input, nothing to look up) become tool results with
  * isError set, so the model can read the explanation and recover. Per the MCP
  * spec, protocol errors are for malformed requests, not for "that IP is private".
+ *
+ * Their messages were written to be read and pass through as they are.
+ * Anything else is a bug. What the exception says goes to stderr in full and
+ * not to the model, which can do nothing with a path or a stack frame.
  */
 function failure(err: unknown): CallToolResult {
-  if (err instanceof UserError) {
+  if (isExpected(err)) {
     return { isError: true, content: [{ type: "text", text: err.message }] };
   }
   console.error("blame-mcp: unexpected error:", err);
   return {
     isError: true,
-    content: [{ type: "text", text: `Something went wrong inside the server: ${describeError(err)}` }],
+    content: [
+      { type: "text", text: "Something went wrong inside the server. The details are in its log (stderr), not here." },
+    ],
   };
 }
 
@@ -67,7 +73,7 @@ export function createServer(deps: Deps = defaultDeps()): McpServer {
         "its source, and missing or redacted data is called out. Accepts defanged input such as " +
         "hxxps://evil[.]example/login. Rejects private and reserved addresses with an explanation. " +
         "Reads public registration data only and never contacts the target itself.",
-      inputSchema: z.object({
+      inputSchema: z.strictObject({
         target: z
           .string()
           .min(1)
@@ -98,7 +104,7 @@ export function createServer(deps: Deps = defaultDeps()): McpServer {
         "everything below the hand-off as forgeable. Returns the likely origin IP with a confidence level, each " +
         "hop, the claimed sender fields, and SPF/DKIM/DMARC verdicts. Runs locally and makes no network requests. " +
         "Pass the origin IP to who_to_blame next.",
-      inputSchema: z.object({
+      inputSchema: z.strictObject({
         headers: z
           .string()
           .min(1)
@@ -129,7 +135,7 @@ export function createServer(deps: Deps = defaultDeps()): McpServer {
         "incident, and refuses to draft if there is no evidence. For spam with email_headers, it addresses the " +
         "report to the network that actually sent the message. URLs are defanged in the output. Returns a draft " +
         "and a list of problems to fix first. It does not send anything.",
-      inputSchema: z.object({
+      inputSchema: z.strictObject({
         target: z.string().min(1).max(2048).describe("The domain, IP address, or URL being reported."),
         incident_type: z
           .enum(["phishing", "malware", "spam", "scanning", "brute_force", "other"])
@@ -140,7 +146,7 @@ export function createServer(deps: Deps = defaultDeps()): McpServer {
           .max(4000)
           .describe("What happened, in the user's words and limited to what they observed. Used verbatim."),
         evidence: z
-          .object({
+          .strictObject({
             urls: z.array(z.string().max(2048)).max(50).optional().describe("URLs involved. Defanged in the draft."),
             observed_at: z
               .array(z.string().max(64))
@@ -153,7 +159,7 @@ export function createServer(deps: Deps = defaultDeps()): McpServer {
           })
           .describe("Evidence supplied by the user. At least one field is required. Do not invent any."),
         reporter: z
-          .object({
+          .strictObject({
             name: z.string().max(200).optional().describe("Name to sign the report with."),
             organization: z.string().max(200).optional().describe("Organisation the reporter is writing for, if any."),
             email: z.string().max(320).optional().describe("Address the recipient should reply to."),
