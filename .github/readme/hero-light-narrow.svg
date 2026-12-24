@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="469" height="686" viewBox="0 0 469 686" role="img" aria-label="The Blame MCP server answering who_to_blame for 1.1.1.1. It names who to report to, starting with APNIC Research and Development, with an abuse contact, what that contact is for, a confidence level and the source of each fact, then the network and ASN behind the address, and the caveats.">
+<title>The Blame MCP server answering who_to_blame for 1.1.1.1. It names who to report to, starting with APNIC Research and Development, with an abuse contact, what that contact is for, a confidence level and the source of each fact, then the network and ASN behind the address, and the caveats.</title>
+<rect x="0.5" y="0.5" width="468" height="685" rx="8" fill="#ffffff" stroke="#d1d9e0"/>
+<path d="M1 34V8.5a7.5 7.5 0 0 1 7.5-7.5h452a7.5 7.5 0 0 1 7.5 7.5V34z" fill="#f6f8fa"/>
+<path d="M1 34.5h467" stroke="#d1d9e0"/>
+<circle cx="20" cy="17.5" r="5" fill="#c8d1da"/><circle cx="38" cy="17.5" r="5" fill="#c8d1da"/><circle cx="56" cy="17.5" r="5" fill="#c8d1da"/>
+<g font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace' font-size="13" fill="#1f2328">
+<text x="234.5" y="22" text-anchor="middle" font-size="12" fill="#59636e">blame</text>
+<text x="16" y="64" fill="#59636e">&gt;</text><text x="31.6" y="64" textLength="93.6" font-weight="bold">who_to_blame</text><text x="133" y="64" textLength="156" fill="#59636e">{"target":"1.1.1.1"}</text>
+<text x="16" y="84" textLength="187.2">Who to blame for 1.1.1.1</text>
+<text x="16" y="124" textLength="78">Report to:</text>
+<text x="16" y="144" textLength="397.8">1. Network operator: APNIC Research and Development</text>
+<text x="39.4" y="164" textLength="156">&lt;helpdesk@apnic.net&gt;</text>
+<text x="39.4" y="184" textLength="382.2">For: Traffic from 1.1.1.1: scans, login attempts,</text>
+<text x="39.4" y="204" textLength="382.2">spam, or content hosted there. The operator knows</text>
+<text x="39.4" y="224" textLength="366.6">which customer had the address at a given time.</text>
+<text x="39.4" y="244" textLength="273">Include timestamps with a timezone.</text>
+<text x="39.4" y="264" textLength="85.8">Confidence:</text><text x="133" y="264" textLength="31.2" fill="#1a7f37">high</text>
+<text x="39.4" y="284" textLength="319.8">Source: https://rdap.apnic.net/ip/1.1.1.1</text>
+<text x="16" y="324" textLength="78">Addresses:</text>
+<text x="31.6" y="344" textLength="54.6">1.1.1.1</text>
+<text x="47.2" y="364" textLength="405.6">Network: 1.1.1.0/24, APNIC Research and Development,</text>
+<text x="47.2" y="384" textLength="241.8">APNIC-LABS, AU [rdap.apnic.net]</text>
+<text x="47.2" y="404" textLength="397.8">Registry remark: All Cloudflare abuse reporting can</text>
+<text x="47.2" y="424" textLength="319.8">be done via resolver-abuse@cloudflare.com</text>
+<text x="47.2" y="444" textLength="390">ASN: AS13335 CLOUDFLARENET - Cloudflare, Inc., US,</text>
+<text x="47.2" y="464" textLength="335.4">announces 1.1.1.0/24 [Team Cymru IP-to-ASN,</text>
+<text x="47.2" y="484" textLength="163.8">origin.asn.cymru.com]</text>
+<text x="16" y="524" textLength="62.4">Caveats:</text>
+<text x="16" y="544" textLength="421.2">- An IP address identifies a network, not a person. It</text>
+<text x="31.6" y="564" textLength="390">may be a shared host, a VPN exit, or a compromised</text>
+<text x="31.6" y="584" textLength="413.4">machine whose owner has no idea. Report the behaviour</text>
+<text x="31.6" y="604" textLength="265.2">and let the operator work out who.</text>
+<text x="16" y="644" textLength="413.4" fill="#59636e">Retrieved 2026-12-24T09:23:51.644Z. Registration data</text>
+<text x="16" y="664" textLength="288.6" fill="#59636e">only. Nothing was sent to the target.</text>
+</g>
+</svg>

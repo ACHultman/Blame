@@ -49,3 +49,7 @@ Security problems go through [SECURITY.md](SECURITY.md), not the issue tracker.
 ## Style
 
 `npm run lint` is strict and CI enforces it. A behaviour change needs a test that fails without it. Add a line to `CHANGELOG.md` under Unreleased.
+
+## The README picture
+
+The terminal picture at the top of the README is drawn from real output by `scripts/render-hero.mjs`. If you change what the tool prints, run `npm run build && npm run hero`, look at the four files in `.github/readme/`, and commit them. The lookup is live and ends with a timestamp, so it is not checked in CI. The header of the script says what is cut and what styling is added.

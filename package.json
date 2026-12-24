@@ -42,6 +42,7 @@
     "check": "npm run lint && npm run typecheck && npm test && npm run build",
     "e2e": "node scripts/e2e.mjs",
     "e2e:live": "node scripts/e2e-live.mjs",
+    "hero": "node scripts/render-hero.mjs",
     "pedant": "npx -y --allow-git=root github:ACHultman/mcp-pedant#v0.1.0 --fail-on low -- node dist/index.js"
   },
   "dependencies": {
