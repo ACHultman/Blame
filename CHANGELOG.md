@@ -4,6 +4,8 @@ All notable changes to this project are recorded here. The format follows [Keep 
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-24
+
 A web app, and a header parser that is harder to lie to. Two results change for existing callers, listed first.
 
 ### Behaviour changes
@@ -92,6 +94,7 @@ The first tagged release. The server existed on `main` for a few hours before th
 
 - Outbound connections are pinned to the address that was checked. Before, only the hostname in a URL was checked, so a hostile RDAP record could name a public-looking host that resolved to a loopback, private or link-local address. See [SECURITY.md](SECURITY.md).
 
-[Unreleased]: https://github.com/ACHultman/Blame/compare/v0.1.1...HEAD
+[Unreleased]: https://github.com/ACHultman/Blame/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/ACHultman/Blame/compare/v0.1.1...v0.2.0
 [0.1.1]: https://github.com/ACHultman/Blame/releases/tag/v0.1.1
 [0.1.0]: https://github.com/ACHultman/Blame/releases/tag/v0.1.0

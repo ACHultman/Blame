@@ -1,6 +1,6 @@
 {
   "name": "blame-mcp",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "mcpName": "io.github.ACHultman/blame",
   "description": "An MCP server that works out who to yell at: registrar, hosting network, and abuse contacts for a domain, IP, email, or URL.",
   "license": "MIT",

@@ -16,10 +16,10 @@ Figure out who to yell at.
 Blame is a small [MCP](https://modelcontextprotocol.io) server. You give it a domain, an IP address, an email address, or a URL. It tells you who is responsible for it (registrar, hosting network, mail operator) and where their abuse desk is. Then it helps you write a report that the abuse desk might actually read.
 
 ```sh
-claude mcp add blame -- npx -y github:ACHultman/Blame#v0.1.1
+claude mcp add blame -- npx -y github:ACHultman/Blame#v0.2.0
 ```
 
-That needs Node 22 or later. It has no configuration and no credentials. Other clients, npm 12, and what the `#v0.1.1` is for are under [Install](#install).
+That needs Node 22 or later. It has no configuration and no credentials. Other clients, npm 12, and what the `#v0.2.0` is for are under [Install](#install).
 
 I wrote the first version in 2022 as a shell script that grepped `whois` output. This is the version I would rather have had: structured lookups over RDAP, honest about what it could not find, and usable by an AI assistant when you paste in a phishing link and ask "who do I report this to?"
 
@@ -118,12 +118,12 @@ Inputs are strict. A parameter a tool does not know is refused with an error tha
 
 Node 22 or later. CI runs 22, 24 and 26 on Linux, 24 on macOS and Windows.
 
-The package is not on npm, so it runs from this repository. The commands below pin the `v0.1.1` tag, so what you run tomorrow is what you read today. Releases are listed in the [changelog](CHANGELOG.md).
+The package is not on npm, so it runs from this repository. The commands below pin the `v0.2.0` tag, so what you run tomorrow is what you read today. Releases are listed in the [changelog](CHANGELOG.md).
 
 ### Claude Code
 
 ```sh
-claude mcp add blame -- npx -y github:ACHultman/Blame#v0.1.1
+claude mcp add blame -- npx -y github:ACHultman/Blame#v0.2.0
 ```
 
 ### Claude Desktop
@@ -135,7 +135,7 @@ Add this to `claude_desktop_config.json` (Settings, Developer, Edit Config) and 
   "mcpServers": {
     "blame": {
       "command": "npx",
-      "args": ["-y", "github:ACHultman/Blame#v0.1.1"]
+      "args": ["-y", "github:ACHultman/Blame#v0.2.0"]
     }
   }
 }
@@ -143,27 +143,27 @@ Add this to `claude_desktop_config.json` (Settings, Developer, Edit Config) and 
 
 ### Anything else
 
-It is a stdio server with no configuration and no credentials. It reads no environment variables and keeps no files, so there is no path to get wrong. The only arguments are `--version` and `--help`. Anything else exits with code 2 instead of starting a server that waits on stdin. Any MCP client that can launch a command will do. The command is `npx -y github:ACHultman/Blame#v0.1.1`. To poke at it by hand:
+It is a stdio server with no configuration and no credentials. It reads no environment variables and keeps no files, so there is no path to get wrong. The only arguments are `--version` and `--help`. Anything else exits with code 2 instead of starting a server that waits on stdin. Any MCP client that can launch a command will do. The command is `npx -y github:ACHultman/Blame#v0.2.0`. To poke at it by hand:
 
 ```sh
-npx @modelcontextprotocol/inspector --cli npx -y github:ACHultman/Blame#v0.1.1 \
+npx @modelcontextprotocol/inspector --cli npx -y github:ACHultman/Blame#v0.2.0 \
   --method tools/call --tool-name who_to_blame --tool-arg target=example.com
 ```
 
 ### Three things to know about running from GitHub
 
-The first launch is slow. npm has to clone the repository, install the build tools, and compile. With an empty npm cache that took between 6 and 13 seconds on my machine when I measured it for 0.1.0, which is long enough for some clients to give up on the server. Run `npx -y github:ACHultman/Blame#v0.1.1 --version` once in a terminal first. After that it starts in a second or two.
+The first launch is slow. npm has to clone the repository, install the build tools, and compile. With an empty npm cache that took between 6 and 13 seconds on my machine when I measured it for 0.1.0, which is long enough for some clients to give up on the server. Run `npx -y github:ACHultman/Blame#v0.2.0 --version` once in a terminal first. After that it starts in a second or two.
 
-npm 12 refuses git dependencies unless told otherwise (`EALLOWGIT`). On npm 12, add `--allow-git=root` after `-y`: `npx -y --allow-git=root github:ACHultman/Blame#v0.1.1`. npm 10 and 11 accept the flag and ignore it, so it is safe to leave in.
+npm 12 refuses git dependencies unless told otherwise (`EALLOWGIT`). On npm 12, add `--allow-git=root` after `-y`: `npx -y --allow-git=root github:ACHultman/Blame#v0.2.0`. npm 10 and 11 accept the flag and ignore it, so it is safe to leave in.
 
-Pin a tag or a short commit SHA, not a full one. `#v0.1.1` and a 7 or 12 character SHA work everywhere. A full 40 character SHA fails on npm 10 with "GitFetcher requires an Arborist constructor to pack a tarball". npm 11 and 12 do not have the problem, but Node 22 ships npm 10. Leaving the `#` part off entirely runs whatever is on `main`.
+Pin a tag or a short commit SHA, not a full one. `#v0.2.0` and a 7 or 12 character SHA work everywhere. A full 40 character SHA fails on npm 10 with "GitFetcher requires an Arborist constructor to pack a tarball". npm 11 and 12 do not have the problem, but Node 22 ships npm 10. Leaving the `#` part off entirely runs whatever is on `main`.
 
 I tested these on npm 10.9.11, 11.17.0 and 12.2.3. CI installs from git with all three on every change.
 
 If either of those annoys you, clone it:
 
 ```sh
-git clone --branch v0.1.1 https://github.com/ACHultman/Blame.git
+git clone --branch v0.2.0 https://github.com/ACHultman/Blame.git
 cd Blame
 npm install          # also builds
 claude mcp add blame -- node "$PWD/dist/index.js"
