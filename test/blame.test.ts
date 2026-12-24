@@ -310,7 +310,7 @@ describe("renderFindings", () => {
     expect(lines[0]).toBe("Who to blame for namecheap.com");
     expect(text).toContain("1. Hosting network: Cloudflare, Inc. <abuse@cloudflare.com, +1-650-319-8930>");
     expect(text).toContain("2. Registrar: NameCheap, Inc. <abuse@namecheap.com, +1.6613102107>");
-    expect(text).toContain("Registrant: redacted (Privacy service provided by WITHHELD FOR PRIVACY LLC)");
+    expect(text).toContain('Registrant: redacted, listed as "Privacy service provided by WITHHELD FOR PRIVACY LLC"');
     expect(text).toContain("ASN: AS13335 CLOUDFLARENET - Cloudflare, Inc., US, announces 104.19.240.0/20");
     expect(lines.at(-1)).toBe("Retrieved 2026-12-24T12:00:00.000Z. Registration data only. Nothing was sent to the target.");
   });

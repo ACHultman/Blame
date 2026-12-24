@@ -59,7 +59,7 @@ export function renderFindings(f: Findings): string {
       const who = [d.registrant.name, d.registrant.organization]
         .filter((part) => part && !/redacted/i.test(part))
         .join(", ");
-      lines.push(`  Registrant: ${d.registrant.redacted ? `redacted${who ? ` (${who})` : ""}` : who}`);
+      lines.push(`  Registrant: ${d.registrant.redacted ? `redacted${who ? `, listed as "${who}"` : ""}` : who}`);
     } else {
       lines.push("  Registrant: not returned");
     }

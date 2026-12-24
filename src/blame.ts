@@ -29,7 +29,7 @@ export interface Deps {
 const OVERALL_BUDGET_MS = 20_000;
 const MAX_WEB_V4 = 2;
 const MAX_WEB_V6 = 1;
-const CYMRU = "Team Cymru IP-to-ASN (origin.asn.cymru.com)";
+const CYMRU = "Team Cymru IP-to-ASN, origin.asn.cymru.com";
 
 type Failure = Findings["failed_lookups"][number];
 
