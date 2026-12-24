@@ -103,6 +103,8 @@ test.describe("looking something up", () => {
     const unchecked = results(page).locator("section[aria-labelledby='lookup-unchecked']");
     await expect(unchecked).toContainText("rdap.tznic.or.tz");
     await expect(unchecked.locator("pre.command")).toHaveText(/^npx -y @modelcontextprotocol\/inspector --cli npx -y github:ACHultman\/Blame#v\d+\.\d+\.\d+ --method tools\/call --tool-name who_to_blame --tool-arg target=example\.tz$/);
+    // npm 12 refuses the git spec without this flag, so the hint has to say so.
+    await expect(unchecked).toContainText("On npm 12, add --allow-git=root after the second -y");
   });
 
   test("a registry whose answer the browser blocks (CORS) is reported, with the command that can ask it", async ({ page, net }) => {
