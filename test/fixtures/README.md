@@ -13,3 +13,16 @@ Edits made after recording:
 Everything else is as the registry sent it. Cases the registries did not
 supply on the day (a network with no abuse contact, an HTTP 503) are derived
 from these in the tests themselves, where you can see the modification.
+
+## Not recorded
+
+`headers/` and `hostile/` are synthetic. Nobody sent these messages and no
+registry returned these records. The headers use documentation names
+(`*.example`) and three well-known public resolver addresses as stand-ins:
+8.8.8.8 for the real sender, 1.1.1.1 for the network a forgery points at, and
+9.9.9.9 for a third party. `headers/cases.json` says what each one is for and
+what the parser must conclude. `hostile/` holds registry records with markup,
+a mailto injection, a private individual and lookalike names in them.
+
+`doh/` holds DNS-over-HTTPS answers recorded from Cloudflare and Google on
+2026-12-24, unedited.

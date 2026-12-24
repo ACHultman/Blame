@@ -201,7 +201,7 @@ export async function draftAbuseReport(input: ReportInput, deps: Deps, signal?: 
         if (analysis.origin.confidence !== "high") {
           warnings.push(
             `The sending address ${analysis.origin.ip} was inferred from the Received chain with ` +
-              `${analysis.origin.confidence} confidence. Check it with parse_email_headers before sending.`,
+              `${analysis.origin.confidence} confidence. Read the header analysis (parse_email_headers) before sending: it shows the reasoning.`,
           );
         }
       }

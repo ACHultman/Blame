@@ -1,0 +1,102 @@
+{
+ "objectClassName": "ip network",
+ "handle": "NET-8-8-8-0-2",
+ "startAddress": "8.8.8.0",
+ "endAddress": "8.8.8.255",
+ "ipVersion": "v4",
+ "name": "G\u043e\u043egle LLC",
+ "type": "DIRECT ALLOCATION",
+ "country": "US",
+ "cidr0_cidrs": [
+  {
+   "v4prefix": "8.8.8.0",
+   "length": 24
+  }
+ ],
+ "links": [
+  {
+   "value": "https://rdap.arin.net/registry/ip/8.8.8.8",
+   "rel": "self",
+   "type": "application/rdap+json",
+   "href": "https://rdap.arin.net/registry/ip/8.8.8.0"
+  }
+ ],
+ "rdapConformance": [
+  "rdap_level_0",
+  "cidr0"
+ ],
+ "port43": "whois.arin.net",
+ "status": [
+  "active"
+ ],
+ "entities": [
+  {
+   "objectClassName": "entity",
+   "handle": "FAKE",
+   "roles": [
+    "registrant"
+   ],
+   "vcardArray": [
+    "vcard",
+    [
+     [
+      "version",
+      {},
+      "text",
+      "4.0"
+     ],
+     [
+      "fn",
+      {},
+      "text",
+      "G\u043e\u043egle LLC \u202emoc.elgoog\u202c"
+     ],
+     [
+      "kind",
+      {},
+      "text",
+      "org"
+     ]
+    ]
+   ],
+   "entities": [
+    {
+     "objectClassName": "entity",
+     "handle": "ABUSE",
+     "roles": [
+      "abuse"
+     ],
+     "vcardArray": [
+      "vcard",
+      [
+       [
+        "version",
+        {},
+        "text",
+        "4.0"
+       ],
+       [
+        "fn",
+        {},
+        "text",
+        "Abuse desk\u200b"
+       ],
+       [
+        "kind",
+        {},
+        "text",
+        "group"
+       ],
+       [
+        "email",
+        {},
+        "text",
+        "abuse@example.net"
+       ]
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

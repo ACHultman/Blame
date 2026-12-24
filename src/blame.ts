@@ -18,6 +18,7 @@ import {
   type NetworkRecord,
 } from "./rdap/parse.js";
 import type { AddressOut, ContactOut, DomainOut, Findings, NetworkOut } from "./schema.js";
+import { latinSkeleton, scriptsIn } from "./text.js";
 
 export interface Deps {
   http: HttpClient;
@@ -202,10 +203,13 @@ function networkContact(
   }
   const base = { role, ...(organization ? { organization } : {}), report_here_for: reportHereFor, source };
 
-  // Published abuse contacts are role contacts by definition, so their
-  // mailboxes stand. A phone number filed under a person's name does not.
-  const abuseContacts = record.abuseContacts.map((c) => (c.kind === "individual" ? { ...c, phones: [] } : c));
+  // A published abuse contact is normally a desk. Where the registry files a
+  // named person under the abuse role, a mailbox named for a role still
+  // stands. Their own mailbox and their phone number do not.
+  const screened = record.abuseContacts.map((c) => (c.kind === "individual" ? roleContactOnly(c) : { contact: c, withheld: false }));
+  const abuseContacts = screened.map((s) => s.contact).filter((c) => c.emails.length + c.urls.length + c.phones.length > 0);
   const abuse: Contact | undefined = abuseContacts[0];
+  const personalAbuseContact = screened.some((s) => s.withheld);
   // Only when the proxy also owns the address block. GitHub Pages, for one,
   // is announced by Fastly from GitHub's own addresses, and GitHub is the one to tell.
   const proxyName = reverseProxy(out.asn?.number);
@@ -241,6 +245,14 @@ function networkContact(
   // but only a role desk: a named person's own details are not passed on.
   const others = record.otherContacts.map(roleContactOnly);
   const fallback = others.find((o) => o.contact.emails.length > 0)?.contact;
+  if (!fallback && personalAbuseContact) {
+    caveats.push(
+      `The registry record for ${out.address} (${record.handle ?? "no handle"}) files a named individual as its ` +
+        `abuse contact, with what looks like their own mailbox. I do not pass on personal contact details. The ` +
+        `record itself is public, at ${source}.`,
+    );
+    return null;
+  }
   if (!fallback && others.some((o) => o.withheld)) {
     caveats.push(
       `The registry record for ${out.address} (${record.handle ?? "no handle"}) has no abuse contact. The only ` +
@@ -515,6 +527,34 @@ async function blameIp(ip: ParsedIp, deps: Deps, signal: AbortSignal, findings: 
 }
 
 /**
+ * Names in a registry record are whatever the registrant typed. One that mixes
+ * Latin letters with lookalikes from another alphabet reads as a name it is
+ * not, and the reader should know before they address a complaint to it.
+ */
+function lookalikeNames(findings: Findings): string[] {
+  const names = new Set<string>();
+  for (const contact of findings.contacts) if (contact.organization) names.add(contact.organization);
+  for (const address of findings.addresses) {
+    if (address.network?.organization) names.add(address.network.organization);
+    if (address.network?.name) names.add(address.network.name);
+  }
+  if (findings.domain?.registrar) names.add(findings.domain.registrar);
+  if (findings.domain?.registrant?.organization) names.add(findings.domain.registrant.organization);
+  const out: string[] = [];
+  for (const name of names) {
+    const scripts = scriptsIn(name);
+    const skeleton = latinSkeleton(name);
+    if (scripts.length < 2 || !scripts.includes("Latin") || skeleton === name.toLowerCase()) continue;
+    out.push(
+      `The name "${name}" in the registry record mixes Latin letters with ` +
+        `${scripts.filter((script) => script !== "Latin").join(" and ")} ones. Read quickly it looks like "${skeleton}". ` +
+        `It is whatever the registrant typed, and it may not be who it resembles.`,
+    );
+  }
+  return out;
+}
+
+/**
  * The whole lookup. Never throws for a lookup that merely failed: partial
  * results come back with the failures listed. Throws UserError only when the
  * input itself cannot be looked up.
@@ -544,6 +584,7 @@ export async function whoToBlame(rawInput: string, deps: Deps, callerSignal?: Ab
   if (target.kind === "ip" && target.ip) await blameIp(target.ip, deps, signal, findings);
   else await blameDomain(target, deps, signal, findings);
 
+  findings.caveats.push(...lookalikeNames(findings));
   findings.caveats = [...new Set(findings.caveats)];
   return findings;
 }

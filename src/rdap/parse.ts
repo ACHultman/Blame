@@ -1,3 +1,4 @@
+import { visible } from "../text.js";
 /**
  * RDAP responses (RFC 9083) are JSON, which is the good news. The contact
  * details inside them are jCard (RFC 7095), which is vCard rewritten as nested
@@ -69,7 +70,10 @@ export interface NetworkRecord {
 
 type Json = Record<string, unknown>;
 
-const EMAIL = /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/;
+// Deliberately narrower than RFC 5322. These addresses end up in mailto: links
+// and in the To line of a report, and a record that says
+// "abuse@example.net?bcc=someone" is not offering an address.
+const EMAIL = /^[a-z0-9._+-]{1,64}@[a-z0-9-]{1,63}(\.[a-z0-9-]{1,63})+$/i;
 const PRIVACY_WORDS =
   /redacted|privacy|private|withheld|whoisguard|proxy|protect|not disclosed|data protected|statutory masking|gdpr masked|contact privacy|domains by proxy|anonymi[sz]/i;
 
@@ -77,10 +81,18 @@ function isObject(value: unknown): value is Json {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
+/** Longest single value taken from a record. Real ones are a line or two. */
+const MAX_VALUE = 1_000;
+
+/**
+ * Every string that leaves this file comes through here. A registry record is
+ * text typed by whoever registered the thing, so hidden characters are made
+ * visible and length is bounded before anyone reads it.
+ */
 function str(value: unknown): string | undefined {
   if (typeof value !== "string") return undefined;
   const trimmed = value.trim();
-  return trimmed === "" ? undefined : trimmed;
+  return trimmed === "" ? undefined : visible(trimmed, { maxLength: MAX_VALUE });
 }
 
 function strings(value: unknown): string[] {
