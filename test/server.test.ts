@@ -5,7 +5,8 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { FindingsSchema, ReportSchema } from "../src/schema.js";
 import { createServer, VERSION } from "../src/server.js";
 import { PHISH_VIA_GMAIL } from "./samples.js";
-import { ERAS, world, type EraMode, type TestWorld } from "./helpers.js";
+import { DnsError } from "../src/errors.js";
+import { ERAS, RECORDED, jsonResponse, world, type EraMode, type TestWorld } from "./helpers.js";
 
 // The real server and a real MCP client, joined by an in-memory transport.
 // It goes through serveStdio, the entry the real binary uses, so the choice of
@@ -135,6 +136,58 @@ describe.each(ERAS)("MCP server over $era", ({ mode, negotiated }) => {
     };
     for (const tool of tools) walk(tool.inputSchema, tool.name);
     expect(open).toEqual([]);
+  });
+
+  // A bug is not the model's to fix, and what an exception says is not the
+  // model's to read. It goes to stderr in full and to the model as one sentence.
+  it("reports an unexpected failure in a handler as a generic sentence, and logs the detail to stderr", async () => {
+    const log = vi.spyOn(console, "error").mockImplementation(() => undefined);
+    const w = world();
+    const raw = "EACCES: permission denied, open '/Users/someone/.config/secret.json'";
+    w.deps.bootstrap.forIp = () => Promise.reject(new Error(raw));
+    w.deps.dns.resolveTxt = () => Promise.reject(new TypeError("Cannot read properties of undefined (reading 'split')"));
+    const client = await connect(w);
+
+    const result = await client.callTool({ name: "who_to_blame", arguments: { target: "8.8.8.8" } });
+    const everything = JSON.stringify(result);
+    expect(everything).not.toContain("EACCES");
+    expect(everything).not.toContain("/Users/someone");
+    expect(everything).not.toContain("Cannot read properties");
+    expect(everything).toContain("unexpected error inside the server");
+    expect(log.mock.calls.map((call) => call.map(String).join(" ")).join("\n")).toContain(raw);
+  });
+
+  it("reports an exception that escapes a tool as a generic tool error, not as its message", async () => {
+    const log = vi.spyOn(console, "error").mockImplementation(() => undefined);
+    const w = world();
+    const raw = "ENOENT: no such file or directory, open '/Users/someone/blame/cache.json'";
+    w.deps.dns.resolve4 = () => {
+      throw new Error(raw);
+    };
+    const client = await connect(w);
+
+    const result = await client.callTool({ name: "who_to_blame", arguments: { target: "example.com" } });
+    expect(result.isError).toBe(true);
+    expect(text(result)).toBe("Something went wrong inside the server. The details are in its log (stderr), not here.");
+    expect(log.mock.calls.map((call) => call.map(String).join(" ")).join("\n")).toContain(raw);
+  });
+
+  it("keeps the messages that were written to be read: refusals and failed lookups stay specific", async () => {
+    const log = vi.spyOn(console, "error").mockImplementation(() => undefined);
+    const w = world({
+      routes: { ...RECORDED, "https://rdap.arin.net/registry/ip/8.8.8.8": () => jsonResponse({}, 500) },
+      http: { maxRetries: 0 },
+    });
+    w.deps.dns.resolveTxt = () => Promise.reject(new DnsError("ETIMEOUT"));
+    const client = await connect(w);
+
+    const result = await client.callTool({ name: "who_to_blame", arguments: { target: "8.8.8.8" } });
+    expect(FindingsSchema.parse(result.structuredContent).failed_lookups).toEqual([
+      { step: "RDAP lookup for 8.8.8.8", reason: "rdap.arin.net answered HTTP 500." },
+      { step: "ASN lookup for 8.8.8.8", reason: "DNS lookup failed (ETIMEOUT)" },
+    ]);
+    // Expected failures are answers, not incidents. Nothing is logged for them.
+    expect(log).not.toHaveBeenCalled();
   });
 
   it("parse_email_headers works without touching the network", async () => {

@@ -272,6 +272,11 @@ async function readCapped(response: Response, maxBytes: number, url: string): Pr
   return text + decoder.decode();
 }
 
+function errorCode(err: unknown): string | undefined {
+  const code = (err as { code?: unknown } | null | undefined)?.code;
+  return typeof code === "string" && /^[A-Z][A-Z0-9_]{2,40}$/.test(code) ? code : undefined;
+}
+
 function toLookupError(err: unknown, url: string, callerSignal?: AbortSignal): LookupError {
   if (err instanceof LookupError) return err;
   const host = hostOf(url);
@@ -282,6 +287,12 @@ function toLookupError(err: unknown, url: string, callerSignal?: AbortSignal): L
   if (name === "TimeoutError" || name === "AbortError") {
     return new LookupError("timeout", `${host} did not answer in time.`, { url, retryable: true });
   }
-  const cause = err instanceof Error && err.cause instanceof Error ? `: ${err.cause.message}` : "";
-  return new LookupError("network_error", `Could not reach ${host}${cause}.`, { url, retryable: true });
+  // The system's error code says why (ECONNREFUSED, ECONNRESET, a TLS code).
+  // The exception's own message is not repeated: it is written for a log.
+  const code = errorCode(err) ?? errorCode(err instanceof Error ? err.cause : undefined);
+  return new LookupError("network_error", `Could not reach ${host}${code ? ` (${code})` : ""}.`, {
+    url,
+    retryable: true,
+    cause: err,
+  });
 }

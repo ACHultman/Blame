@@ -3,7 +3,7 @@ import { McpServer, type CallToolResult } from "@modelcontextprotocol/server";
 import * as z from "zod/v4";
 import { whoToBlame, type Deps } from "./blame.js";
 import { systemDns } from "./dns.js";
-import { UserError, describeError } from "./errors.js";
+import { isExpected } from "./errors.js";
 import { analyzeHeaders } from "./headers.js";
 import { HttpClient } from "./http.js";
 import { pinnedFetch } from "./pinned.js";
@@ -28,15 +28,21 @@ export function defaultDeps(): Deps {
  * Expected failures (bad input, nothing to look up) become tool results with
  * isError set, so the model can read the explanation and recover. Per the MCP
  * spec, protocol errors are for malformed requests, not for "that IP is private".
+ *
+ * Their messages were written to be read and pass through as they are.
+ * Anything else is a bug. What the exception says goes to stderr in full and
+ * not to the model, which can do nothing with a path or a stack frame.
  */
 function failure(err: unknown): CallToolResult {
-  if (err instanceof UserError) {
+  if (isExpected(err)) {
     return { isError: true, content: [{ type: "text", text: err.message }] };
   }
   console.error("blame-mcp: unexpected error:", err);
   return {
     isError: true,
-    content: [{ type: "text", text: `Something went wrong inside the server: ${describeError(err)}` }],
+    content: [
+      { type: "text", text: "Something went wrong inside the server. The details are in its log (stderr), not here." },
+    ],
   };
 }
 
