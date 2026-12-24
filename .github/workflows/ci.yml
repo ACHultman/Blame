@@ -38,10 +38,13 @@ jobs:
       - run: npm run lint
       - run: npm run typecheck
       # Unit tests are offline by construction. See test/setup.ts.
+      # The test run compiles dist/ first (test/build.ts) and then drives it, in
+      # memory and over real stdio, in both protocol eras.
       - run: npm test
-      - run: npm run build
       - name: End to end over stdio, offline
         run: npm run e2e
+      - name: Packed tarball installs and serves
+        run: npm run smoke
 
   pedant:
     name: mcp-pedant audit
