@@ -1,6 +1,7 @@
 {
   "name": "blame-mcp",
   "version": "0.1.0",
+  "mcpName": "io.github.ACHultman/blame",
   "description": "An MCP server that works out who to yell at: registrar, hosting network, and abuse contacts for a domain, IP, email, or URL.",
   "license": "MIT",
   "author": "Adam Hultman",
@@ -30,7 +31,7 @@
     "LICENSE"
   ],
   "engines": {
-    "node": ">=20"
+    "node": ">=22"
   },
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
@@ -38,8 +39,10 @@
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
     "test": "vitest run",
-    "e2e": "npm run build && node scripts/e2e.mjs",
-    "check": "npm run lint && npm run typecheck && npm test"
+    "check": "npm run lint && npm run typecheck && npm test && npm run build",
+    "e2e": "node scripts/e2e.mjs",
+    "e2e:live": "node scripts/e2e-live.mjs",
+    "pedant": "npx -y --allow-git=root github:ACHultman/mcp-pedant#v0.1.0 --fail-on low -- node dist/index.js"
   },
   "dependencies": {
     "@modelcontextprotocol/server": "^2.6.0",
@@ -49,7 +52,8 @@
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@modelcontextprotocol/client": "^2.6.0",
-    "@types/node": "^20.19.43",
+    "@types/node": "^22.19.0",
+    "ajv": "^8.20.0",
     "eslint": "^10.17.0",
     "typescript": "~6.0",
     "typescript-eslint": "^8.77.0",
