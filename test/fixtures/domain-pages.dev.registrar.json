@@ -1,0 +1,268 @@
+{
+ "rdapConformance": [
+  "rdap_level_0",
+  "icann_rdap_response_profile_0",
+  "icann_rdap_technical_implementation_guide_0"
+ ],
+ "lang": "en-US",
+ "objectClassName": "domain",
+ "handle": "4394CC0DF-DEV",
+ "ldhName": "pages.dev",
+ "nameservers": [
+  {
+   "objectClassName": "nameserver",
+   "port43": "whois.cloudflare.com",
+   "ldhName": "adi.ns.cloudflare.com",
+   "status": [
+    "active"
+   ]
+  },
+  {
+   "objectClassName": "nameserver",
+   "port43": "whois.cloudflare.com",
+   "ldhName": "karl.ns.cloudflare.com",
+   "status": [
+    "active"
+   ]
+  }
+ ],
+ "secureDNS": {
+  "delegationSigned": false
+ },
+ "entities": [
+  {
+   "objectClassName": "entity",
+   "handle": "1910",
+   "lang": "en-US",
+   "port43": "whois.cloudflare.com",
+   "vcardArray": [
+    "vcard",
+    [
+     [
+      "version",
+      {},
+      "text",
+      "4.0"
+     ],
+     [
+      "fn",
+      {},
+      "text",
+      "Cloudflare, Inc."
+     ],
+     [
+      "adr",
+      {
+       "cc": "US",
+       "type": "work"
+      },
+      "text",
+      [
+       "",
+       "",
+       "101 Townsend St",
+       "San Francisco",
+       "CA",
+       "94107",
+       ""
+      ]
+     ],
+     [
+      "email",
+      {
+       "type": "work"
+      },
+      "text",
+      "registrar-admin@cloudflare.com"
+     ],
+     [
+      "tel",
+      {
+       "pref": "1",
+       "type": [
+        "work",
+        "voice"
+       ]
+      },
+      "text",
+      "+1.6503198930"
+     ],
+     [
+      "tel",
+      {
+       "pref": "1",
+       "type": [
+        "work",
+        "fax"
+       ]
+      },
+      "text",
+      "+1.6502307173"
+     ]
+    ]
+   ],
+   "roles": [
+    "registrar"
+   ],
+   "publicIds": [
+    {
+     "type": "IANA Registrar ID",
+     "identifier": "1910"
+    }
+   ],
+   "entities": [
+    {
+     "objectClassName": "entity",
+     "port43": "whois.cloudflare.com",
+     "vcardArray": [
+      "vcard",
+      [
+       [
+        "version",
+        {},
+        "text",
+        "4.0"
+       ],
+       [
+        "fn",
+        {},
+        "text",
+        "Cloudflare Registrar Abuse"
+       ],
+       [
+        "email",
+        {
+         "type": "work"
+        },
+        "text",
+        "registrar-abuse@cloudflare.com"
+       ],
+       [
+        "tel",
+        {
+         "pref": "1",
+         "type": [
+          "work",
+          "voice"
+         ]
+        },
+        "text",
+        "+1.4153197517"
+       ]
+      ]
+     ],
+     "roles": [
+      "abuse"
+     ]
+    }
+   ]
+  },
+  {
+   "objectClassName": "entity",
+   "port43": "whois.cloudflare.com",
+   "vcardArray": [
+    "vcard",
+    [
+     [
+      "version",
+      {},
+      "text",
+      "4.0"
+     ],
+     [
+      "fn",
+      {},
+      "text",
+      "DATA REDACTED"
+     ],
+     [
+      "org",
+      {
+       "type": "work"
+      },
+      "text",
+      "DATA REDACTED"
+     ],
+     [
+      "adr",
+      {
+       "cc": "US",
+       "type": "work"
+      },
+      "text",
+      [
+       "",
+       "",
+       "DATA REDACTED",
+       "DATA REDACTED",
+       "CA",
+       "DATA REDACTED",
+       ""
+      ]
+     ],
+     [
+      "contact-uri",
+      {},
+      "uri",
+      "https://domaincontact.registrar.cloudflare.com/pages.dev"
+     ],
+     [
+      "tel",
+      {
+       "pref": "1",
+       "type": [
+        "work",
+        "voice"
+       ]
+      },
+      "text",
+      "+1.4153197517"
+     ]
+    ]
+   ],
+   "roles": [
+    "registrant"
+   ],
+   "remarks": [
+    {
+     "title": "REDACTED FOR PRIVACY",
+     "type": "object redacted due to authorization",
+     "description": [
+      "Some of the data in this object has been removed"
+     ]
+    }
+   ]
+  }
+ ],
+ "status": [
+  "client update prohibited",
+  "client delete prohibited",
+  "client transfer prohibited"
+ ],
+ "links": [
+  {
+   "value": "https://rdap.cloudflare.com/rdap/v1/domain/pages.dev",
+   "rel": "self",
+   "href": "https://rdap.cloudflare.com/rdap/v1/domain/pages.dev",
+   "type": "application/rdap+json"
+  }
+ ],
+ "events": [
+  {
+   "eventAction": "registration",
+   "eventDate": "2020-09-02T02:33:29Z"
+  },
+  {
+   "eventAction": "last changed",
+   "eventDate": "2026-12-21T16:03:22Z"
+  },
+  {
+   "eventAction": "expiration",
+   "eventDate": "2027-09-02T02:33:29Z"
+  },
+  {
+   "eventAction": "last update of RDAP database",
+   "eventDate": "2026-12-21T16:03:22Z"
+  }
+ ]
+}

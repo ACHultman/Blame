@@ -1,3 +1,199 @@
-# SENG 460
+# Blame
 
-Coursework for UVic SENG 460.
+Figure out who to yell at.
+
+Blame is a small [MCP](https://modelcontextprotocol.io) server. You give it a domain, an IP address, an email address, or a URL. It tells you who is responsible for it (registrar, hosting network, mail operator) and where their abuse desk is. Then it helps you write a report that the abuse desk might actually read.
+
+I wrote the first version in 2022 as a shell script that grepped `whois` output. This is the version I would rather have had: structured lookups over RDAP, honest about what it could not find, and usable by an AI assistant when you paste in a phishing link and ask "who do I report this to?"
+
+It is defensive tooling. It reads public registration data and arranges text. It never connects to, scans, or probes the thing you are asking about.
+
+## What it looks like
+
+You paste a suspicious address into your assistant and ask who is behind it. The assistant calls `who_to_blame` with `{"target": "1.1.1.1"}`. This is the real response, captured from a live run on 2026-12-24:
+
+```text
+Who to blame for 1.1.1.1
+
+Report to:
+1. Network operator: APNIC Research and Development <helpdesk@apnic.net>
+   For: Traffic from 1.1.1.1: scans, login attempts, spam, or content hosted there. The operator knows which customer had the address at a given time. Include timestamps with a timezone.
+   Confidence: high
+   Source: https://rdap.apnic.net/ip/1.1.1.1
+
+Addresses:
+  1.1.1.1
+    Network: 1.1.1.0/24, APNIC Research and Development, APNIC-LABS, AU [rdap.apnic.net]
+    Registry remark: All Cloudflare abuse reporting can be done via resolver-abuse@cloudflare.com
+    ASN: AS13335 CLOUDFLARENET - Cloudflare, Inc., US, announces 1.1.1.0/24 [Team Cymru IP-to-ASN, origin.asn.cymru.com]
+
+Caveats:
+- An IP address identifies a network, not a person. It may be a shared host, a VPN exit, or a compromised machine whose owner has no idea. Report the behaviour and let the operator work out who.
+
+Retrieved 2026-12-24T06:51:15.832Z. Registration data only. Nothing was sent to the target.
+```
+
+I like this example because it is slightly awkward. The block is registered to APNIC's research group, Cloudflare announces it, and the address Cloudflare actually wants you to use is in a free-text remark. The server reports all three and says where each came from. It does not pick a winner it cannot justify.
+
+A domain gets more. This is `{"target": "namecheap.com"}`, same run, with the per-address detail trimmed where marked:
+
+```text
+Who to blame for namecheap.com
+
+Report to:
+1. Hosting network: Cloudflare, Inc. <abuse@cloudflare.com, +1-650-319-8930>
+   For: Whatever namecheap.com serves from 104.19.251.10, 104.19.250.10: phishing pages, malware, or attack traffic. The network operator can take the server offline.
+   Confidence: medium. Cloudflare is a reverse proxy here. This is the published abuse contact for the address, but the content lives on an origin server that only Cloudflare can identify. Report to Cloudflare and ask them to pass it on.
+   Source: https://rdap.arin.net/registry/ip/104.19.251.10
+2. Registrar: NameCheap, Inc. <abuse@namecheap.com, +1.6613102107>
+   For: The domain namecheap.com itself: phishing, malware distribution, or a name registered to impersonate someone. The registrar can suspend the domain. It does not host the content.
+   Confidence: high
+   Source: https://rdap.verisign.com/com/v1/domain/namecheap.com
+3. Mail network: Namecheap, Inc. <abuse@namecheaphosting.com, +1-323-375-2822>
+   For: Mail handled for namecheap.com by mx1.jellyfish.systems. This is where the domain receives mail. It is not proof of where a given message was sent from.
+   Confidence: high
+   Source: https://rdap.arin.net/registry/ip/162.255.118.9
+
+Domain: namecheap.com
+  Registrar: NameCheap, Inc. (IANA ID 1068)
+  Dates: registered 2000-08-11, expires 2032-08-11
+  Registrant: redacted, listed as "Privacy service provided by WITHHELD FOR PRIVACY LLC"
+  Nameservers: edns3.registrar-servers.com, edns4.registrar-servers.com, edns4.ultradns.biz, edns4.ultradns.com
+  Status: client transfer prohibited, server delete prohibited, server transfer prohibited, server update prohibited
+  Source: https://rdap.verisign.com/com/v1/domain/namecheap.com, https://rdap.namecheap.com/domain/NAMECHEAP.COM
+
+[... addresses, networks and ASNs for each of the three IPs ...]
+
+Mail: MX mx1.jellyfish.systems (5), mx2.jellyfish.systems (10)
+
+Caveats:
+- The registrant's identity is redacted. That is the norm since 2018 and says nothing about the owner's intent. You do not need it: the registrar knows who its customer is, and its abuse contact is the channel for reaching them.
+- namecheap.com is served through Cloudflare, which fronts other people's servers. The real host is hidden behind it.
+
+Retrieved 2026-12-24T06:51:15.931Z. Registration data only. Nothing was sent to the target.
+```
+
+Nobody is accusing Namecheap of anything. A registrar's own domain just happens to exercise every code path: a registrar, a privacy service, a reverse proxy, and a mail host on a different network.
+
+The same data comes back as structured JSON (`structuredContent`, validated against the tool's published output schema) for clients that would rather not parse prose.
+
+And if you ask about something nobody owns:
+
+```text
+192.168.1.1 is a private address (RFC 1918), in 192.168.0.0/16. Nobody on the public internet is registered as responsible for it, so there is no one to report it to. If it showed up in your logs, it came from inside your own network or was rewritten by NAT or a proxy on the way in. Look for the public address the traffic arrived from (your firewall or the X-Forwarded-For header may have it) and ask again with that.
+```
+
+## Tools
+
+There are three. I tried to think of a fourth and could not justify it.
+
+**`who_to_blame`** takes one target. It accepts domains, IPv4 and IPv6 addresses, email addresses, and URLs, including defanged ones like `hxxps://evil[.]example/login`, because that is how they arrive in real tickets. It converts internationalized names to punycode and warns about lookalikes. It refuses private, reserved and special-use targets with an explanation instead of a stack trace, and it is not fooled by `http://2130706433/`.
+
+**`parse_email_headers`** takes raw email headers and works out which address actually delivered the message. The From line is whatever the sender typed. The `Received` chain is more useful, but only the top of it, the part your own mail system wrote. This tool reads from that end, prefers the receiver's `Received-SPF` record when there is one, and labels everything below the hand-off as forgeable. It makes no network requests at all.
+
+**`draft_abuse_report`** takes a target, an incident type, your description, and your evidence (URLs, timestamps, headers, log lines). It looks up the right recipient and lays the evidence out in a plain, calm report, with a section showing how the recipient was identified. It defangs URLs. It flags timestamps with no timezone. It will not draft anything if you give it no evidence, and it does not send email. What it adds is structure and an address. It adds nothing about the incident that you did not tell it.
+
+All three are annotated `readOnlyHint: true`.
+
+## Install
+
+You need Node 20 or newer. The package is not on npm, so it runs from this repository.
+
+### Claude Code
+
+```sh
+claude mcp add blame -- npx -y github:ACHultman/Blame
+```
+
+### Claude Desktop
+
+Add this to `claude_desktop_config.json` (Settings, Developer, Edit Config) and restart the app:
+
+```json
+{
+  "mcpServers": {
+    "blame": {
+      "command": "npx",
+      "args": ["-y", "github:ACHultman/Blame"]
+    }
+  }
+}
+```
+
+### Anything else
+
+It is a stdio server with no configuration and no credentials. Any MCP client that can launch a command will do. The command is `npx -y github:ACHultman/Blame`. To poke at it by hand:
+
+```sh
+npx @modelcontextprotocol/inspector --cli npx -y github:ACHultman/Blame \
+  --method tools/call --tool-name who_to_blame --tool-arg target=example.com
+```
+
+### Two things to know about running from GitHub
+
+The first launch is slow. npm has to clone the repository, install the build tools, and compile. That took about thirty seconds on my machine with a cold cache, which is long enough for some clients to give up on the server. Run `npx -y github:ACHultman/Blame --version` once in a terminal first. After that it starts in a second or two.
+
+npm 12 refuses git dependencies unless told otherwise (`EALLOWGIT`). If you are on npm 12 or newer, add the flag: `npx -y --allow-git=all github:ACHultman/Blame`. I have tested this path on npm 11.17 and npm 12.2.
+
+If either of those annoys you, clone it:
+
+```sh
+git clone https://github.com/ACHultman/Blame.git
+cd Blame
+npm install          # also builds
+claude mcp add blame -- node "$PWD/dist/index.js"
+```
+
+## How it works
+
+**RDAP, not WHOIS.** WHOIS is free-form text over port 43, with a different layout for every registry. The 2022 script handled this with `grep 'Abuse'`, which works until it does not. RDAP is the replacement: the same data as JSON over HTTPS, with defined fields and roles. ICANN retired the WHOIS requirement for gTLD registries and registrars in January 2025, so this is also where the data now lives.
+
+**Finding the right server.** There is no single RDAP server. IANA publishes bootstrap files at `data.iana.org/rdap` that map each TLD and each IP block to the server that is authoritative for it: Verisign for `.com`, ARIN or RIPE or APNIC or LACNIC or AFRINIC for addresses. Blame fetches those files, caches them for a day, and goes straight to the source. If IANA is unreachable it falls back to `rdap.org`, a public redirector that does the same lookup.
+
+**What a lookup does.** For a domain: ask the registry about the registrable domain (`example.co.uk`, not `mail.example.co.uk`), follow the registry's link to the registrar's own RDAP server for registrant details, resolve A and AAAA records and ask the regional registry who owns each address, and resolve MX to find the mail operator. For each address it also asks Team Cymru's DNS service which AS announces it, because the organization an address is registered to and the network that routes it are not always the same. These run concurrently and fail independently. If the registrar's server is down you still get the hosting network, and the response says which lookup failed and why.
+
+**"Redacted for privacy."** Since 2018 most registrant details are withheld, either by the registrar or by a privacy service. People read this as suspicious. It is the default, and you do not need the registrant anyway. The registrar knows who its customer is, is required by its ICANN accreditation to publish an abuse contact and investigate reports, and can suspend the domain. The hosting network can take the server offline. Those two contacts are almost never redacted, and they are what Blame leads with. It reports redaction as a fact, not as an obstacle.
+
+**Confidence.** Each contact carries a confidence level. It is `high` when the registry publishes an explicit abuse contact. It drops to `medium` when the address belongs to a reverse proxy such as Cloudflare, because the proxy is not the host. It drops to `low` when there is no abuse contact and the best available is a technical contact, or when the "registrar" is really the registrar of a platform like `pages.dev` that will not be suspended over one customer.
+
+**Manners.** RDAP servers are a public service run by registries. Requests to the same host are spaced at least 250 ms apart. Each attempt has a 6 second timeout, with at most two retries on timeouts, 429 and 5xx, honoring `Retry-After`. Responses are cached in memory for an hour. A whole `who_to_blame` call is capped at 20 seconds. The client identifies itself in its User-Agent.
+
+**Not trusting the registry either.** RDAP responses contain URLs that the server then fetches. It only follows HTTPS URLs to public hostnames, follows redirects by hand so each hop gets the same check, and caps response size at 2 MB.
+
+## Limits and non-goals
+
+It does not cover every TLD. A registry has to publish an RDAP server for this to work, and several large country-code registries do not: `.de`, `.io`, `.co`, `.ru`, `.cn`, `.jp`, `.eu` and `.us` were all absent from IANA's bootstrap file when I checked in December 2026. For those you still get the hosting network and mail operator, plus a note pointing at the registry's WHOIS. I chose not to shell out to `whois` as a fallback. Parsing that text is the problem this project exists to stop having.
+
+It cannot see behind a reverse proxy. If a site sits behind Cloudflare, the answer is Cloudflare, with a note saying so.
+
+The lists of known reverse proxies and mail providers are short and hand-maintained. They only add labels and caveats. Contact details always come from the registries.
+
+Header analysis is a heuristic. With a `Received-SPF` header it is reliable. Without one, it has to guess which hop was your mail server, and it says when it is guessing.
+
+It looks up at most three addresses for a domain and one for its primary MX, and tells you when there were more.
+
+The cache is in memory. Restart the server and it forgets.
+
+Things it will not do, on purpose: port scan, fetch the target's web pages, check blocklists, send the report for you, or guess at a person's identity. An abuse contact is a role mailbox. That is the right level of blame.
+
+## Development
+
+```sh
+npm install
+npm run check    # lint, typecheck, unit tests
+npm run e2e      # builds, then calls the live server over stdio with a real MCP client
+```
+
+The unit tests never touch the network. They run against real RDAP responses recorded into `test/fixtures`, and the test setup replaces `fetch` and the DNS resolver with stubs that throw, so a test that tries to cheat fails. `npm run e2e` is the opposite: it starts the built server and looks up live targets, which is how the output above was captured. Pass your own targets with `npm run e2e -- example.org 9.9.9.9`.
+
+The server is built on the official TypeScript SDK (`@modelcontextprotocol/server` v2), with [tldts](https://github.com/remusao/tldts) for the Public Suffix List and [zod](https://zod.dev) for schemas.
+
+## Where this came from
+
+In March 2022 I wrote [`blame.sh`](legacy/blame.sh) for a security course at UVic. It took a domain, an IP or an email address, ran `whois`, `dig` and `nslookup`, grepped for lines containing "Abuse", and wrote what it found to `logfile.txt`.
+
+It is still here, unmodified, in [`legacy/`](legacy/). The idea was sound. The name was the best part, so I kept it.
+
+## License
+
+MIT. See [LICENSE](LICENSE).

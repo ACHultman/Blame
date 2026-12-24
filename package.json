@@ -1,0 +1,58 @@
+{
+  "name": "blame-mcp",
+  "version": "0.1.0",
+  "description": "An MCP server that works out who to yell at: registrar, hosting network, and abuse contacts for a domain, IP, email, or URL.",
+  "license": "MIT",
+  "author": "Adam Hultman",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ACHultman/Blame.git"
+  },
+  "homepage": "https://github.com/ACHultman/Blame#readme",
+  "bugs": "https://github.com/ACHultman/Blame/issues",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "rdap",
+    "whois",
+    "abuse",
+    "security"
+  ],
+  "private": true,
+  "type": "module",
+  "bin": {
+    "blame-mcp": "dist/index.js"
+  },
+  "files": [
+    "dist",
+    "legacy",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "prepare": "npm run build",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "e2e": "npm run build && node scripts/e2e.mjs",
+    "check": "npm run lint && npm run typecheck && npm test"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "^2.6.0",
+    "tldts": "^7.6.10",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@modelcontextprotocol/client": "^2.6.0",
+    "@types/node": "^20.19.43",
+    "eslint": "^10.17.0",
+    "typescript": "~6.0",
+    "typescript-eslint": "^8.77.0",
+    "vitest": "^4.1.12"
+  }
+}

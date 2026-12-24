@@ -1,0 +1,94 @@
+import { describe, expect, it } from "vitest";
+import { UserError } from "../src/errors.js";
+import { analyzeHeaders } from "../src/headers.js";
+import { renderHeaderAnalysis } from "../src/render.js";
+import { HeaderAnalysisSchema } from "../src/schema.js";
+import { PHISH_VIA_GMAIL, VIA_OUTLOOK_NO_SPF } from "./samples.js";
+
+describe("parse_email_headers", () => {
+  it("trusts the receiver's SPF record over everything else", () => {
+    const a = analyzeHeaders(PHISH_VIA_GMAIL);
+    expect(HeaderAnalysisSchema.safeParse(a).success).toBe(true);
+    expect(a.origin).toMatchObject({ ip: "8.8.8.8", basis: "receiver_spf_record", confidence: "high" });
+    expect(a.next_step).toBe('Call who_to_blame with "8.8.8.8" to find the network operator and its abuse contact.');
+  });
+
+  it("lists hops newest first, distinguishing observed IPs from claimed names", () => {
+    const a = analyzeHeaders(PHISH_VIA_GMAIL);
+    expect(a.hops).toHaveLength(4);
+    expect(a.hops[0]).toMatchObject({ index: 0, ip_scope: "none" });
+    expect(a.hops[1]).toMatchObject({
+      from_host: "mail.bulk-sender.example",
+      from_ip: "8.8.8.8",
+      by_host: "mx.google.com",
+      ip_scope: "public",
+      timestamp: "2026-12-01T14:14:08.000Z",
+    });
+    expect(a.hops[2]).toMatchObject({ from_ip: "127.0.0.1", ip_scope: "private" });
+    // The forged hop claims to be paypal.com. It is listed, and not believed.
+    expect(a.hops[3]).toMatchObject({ from_host: "secure.paypal.com", from_ip: "1.1.1.1" });
+    expect(a.origin?.ip).not.toBe("1.1.1.1");
+    expect(a.caveats.join(" ")).toMatch(/below number 1 .* A sender can fabricate them/);
+  });
+
+  it("reports what the message claims, decoded, and what the receiver concluded", () => {
+    const a = analyzeHeaders(PHISH_VIA_GMAIL);
+    expect(a.claimed).toEqual({
+      from: '"PayPal Security" <service@paypal.com>',
+      return_path: "<billing@paypa1-secure.com>",
+      reply_to: "recovery-desk@proton.example",
+      subject: "Your account is limited ⚠",
+      date: "Tue, 1 Dec 2026 14:14:00 +0000",
+      message_id: "<20261201141400.4ABCD1234@mail.bulk-sender.example>",
+      dkim_domains: ["paypa1-secure.com"],
+    });
+    expect(a.authentication).toEqual({ spf: "softfail", dkim: "fail", dmarc: "fail" });
+  });
+
+  it("ignores anything after the blank line that ends the headers", () => {
+    const a = analyzeHeaders(PHISH_VIA_GMAIL);
+    expect(a.hops.some((h) => h.from_ip === "9.9.9.9")).toBe(false);
+  });
+
+  it("without SPF, walks the chain and skips hand-offs inside one organisation", () => {
+    const a = analyzeHeaders(VIA_OUTLOOK_NO_SPF);
+    expect(a.hops.map((h) => h.ip_scope)).toEqual(["public", "public", "public", "private"]);
+    expect(a.origin).toMatchObject({ ip: "8.8.8.8", basis: "received_chain", confidence: "medium" });
+    expect(a.origin?.explanation).toMatch(/Received header 2/);
+  });
+
+  it("handles CRLF line endings and IPv6 literals", () => {
+    const raw =
+      "Received: from mx.sender.example (mx.sender.example [IPv6:2606:4700:4700::1111])\r\n" +
+      "\tby mx.receiver.example with ESMTPS; Thu, 3 Dec 2026 10:00:00 +0000\r\n" +
+      "Subject: =?utf-8?Q?caf=C3=A9_invoice?=\r\n";
+    const a = analyzeHeaders(raw);
+    expect(a.origin).toMatchObject({ ip: "2606:4700:4700::1111", confidence: "medium" });
+    expect(a.claimed.subject).toBe("café invoice");
+  });
+
+  it("admits when it cannot tell", () => {
+    const a = analyzeHeaders("From: a@example.com\nSubject: hi\nReceived: from laptop ([192.168.0.2]) by relay.lan; Thu, 3 Dec 2026 10:00:00 +0000\n");
+    expect(a.origin).toBeNull();
+    expect(a.next_step).toMatch(/complete headers/);
+    expect(renderHeaderAnalysis(a)).toMatch(/could not determine a public sending address/);
+
+    const none = analyzeHeaders("From: a@example.com\nSubject: hi\n");
+    expect(none.hops).toEqual([]);
+    expect(none.caveats.join(" ")).toMatch(/no Received headers/);
+  });
+
+  it("rejects input that is not headers, or is absurdly large", () => {
+    expect(() => analyzeHeaders("hey can you look at this email for me")).toThrow(UserError);
+    expect(() => analyzeHeaders("hey can you look at this email for me")).toThrow(/Show original/);
+    expect(() => analyzeHeaders(`Subject: x\n${"X-Pad: y\n".repeat(40_000)}`)).toThrow(/256 KB/);
+  });
+
+  it("renders a summary a person can read", () => {
+    const text = renderHeaderAnalysis(analyzeHeaders(PHISH_VIA_GMAIL));
+    expect(text).toContain("Likely origin: 8.8.8.8 (confidence: high)");
+    expect(text).toContain("1. from mail.bulk-sender.example [8.8.8.8] by mx.google.com at 2026-12-01T14:14:08.000Z");
+    expect(text).toContain("What the message claims (sender-controlled, unverified):");
+    expect(text).toContain("dmarc: fail");
+  });
+});
