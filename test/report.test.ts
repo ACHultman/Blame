@@ -51,6 +51,22 @@ describe("draft_abuse_report", () => {
     expect(body).not.toContain("https://login.namecheap.com");
   });
 
+  it("does not defang evidence a second time when it arrives defanged", async () => {
+    const { deps } = world({ dns: DNS });
+    const { body } = await draftAbuseReport(
+      {
+        ...PHISHING,
+        target: "hxxps://namecheap[.]com/login",
+        evidence: { urls: ["hxxps://namecheap[.]com/login", "https://namecheap.com/login"] },
+      },
+      deps,
+    );
+    expect(body).toContain("  hxxps[://]namecheap[.]com/login");
+    expect(body).not.toContain("[[.]]");
+    // Live and defanged spellings of one URL are listed once.
+    expect(body.match(/hxxps\[:\/\/\]namecheap\[\.\]com\/login/g)).toHaveLength(1);
+  });
+
   it("shows its working: how the recipient was identified, with sources", async () => {
     const { deps } = world({ dns: DNS });
     const { body } = await draftAbuseReport(PHISHING, deps);
@@ -181,5 +197,16 @@ describe("defang", () => {
   it("makes indicators unclickable", () => {
     expect(defang("https://evil.example.com/a.b")).toBe("hxxps[://]evil[.]example[.]com/a[.]b");
     expect(defang("evil.example.com")).toBe("evil[.]example[.]com");
+  });
+
+  it("is idempotent, so evidence that arrives defanged is not mangled", () => {
+    const once = "hxxps[://]example[.]com/login";
+    expect(defang(once)).toBe(once);
+    expect(defang(defang("https://example.com/login"))).toBe(once);
+    // The spellings people actually paste.
+    expect(defang("hxxps://example[.]com/login")).toBe(once);
+    expect(defang("hxxps[:]//example(.)com/login")).toBe(once);
+    expect(defang("https://example[dot]com/login")).toBe(once);
+    expect(defang("evil[.]example[.]com")).toBe("evil[.]example[.]com");
   });
 });

@@ -60,9 +60,20 @@ const RELATIONSHIP: Record<ContactOut["role"], string> = {
   registrar_abuse: "the registrar of the domain",
 };
 
-/** Makes an indicator unclickable so mail filters and humans both survive it. */
+/**
+ * Makes an indicator unclickable so mail filters and humans both survive it.
+ * Evidence often arrives already defanged, in whole or in part, so the common
+ * spellings are undone first. Defanging twice gives the same text as once.
+ */
 export function defang(text: string): string {
-  return text.replace(/^http/i, "hxxp").replace(/:\/\//g, "[://]").replace(/\./g, "[.]");
+  return text
+    .replace(/^h(xx|\*\*)p/i, "http")
+    .replace(/\[:\/\/\]/g, "://")
+    .replace(/\[:\]/g, ":")
+    .replace(/[[({](\.|dot)[\])}]/gi, ".")
+    .replace(/^http/i, "hxxp")
+    .replace(/:\/\//g, "[://]")
+    .replace(/\./g, "[.]");
 }
 
 function clean(items: string[] | undefined): string[] {
@@ -243,7 +254,8 @@ export async function draftAbuseReport(input: ReportInput, deps: Deps, signal?: 
   );
   if (urls.length > 0) {
     body.push("URLs (defanged: read hxxp as http and remove the square brackets):");
-    for (const url of urls) body.push(`  ${defang(url)}`);
+    // The same URL pasted once live and once defanged is still one URL.
+    for (const url of new Set(urls.map(defang))) body.push(`  ${url}`);
   }
   if (sourceIps.length > 0) {
     body.push("Source addresses:");
