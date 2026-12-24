@@ -6,6 +6,7 @@ import { systemDns } from "./dns.js";
 import { UserError, describeError } from "./errors.js";
 import { analyzeHeaders } from "./headers.js";
 import { HttpClient } from "./http.js";
+import { pinnedFetch } from "./pinned.js";
 import { Bootstrap } from "./rdap/bootstrap.js";
 import { renderFindings, renderHeaderAnalysis, renderReport } from "./render.js";
 import { draftAbuseReport } from "./report.js";
@@ -15,7 +16,11 @@ const pkg = createRequire(import.meta.url)("../package.json") as { version: stri
 export const VERSION = pkg.version;
 
 export function defaultDeps(): Deps {
-  const http = new HttpClient({ userAgent: `blame-mcp/${VERSION} (+https://github.com/ACHultman/Blame)` });
+  const http = new HttpClient({
+    // Connections are pinned to addresses that were checked. See pinned.ts.
+    fetch: pinnedFetch(),
+    userAgent: `blame-mcp/${VERSION} (+https://github.com/ACHultman/Blame)`,
+  });
   return { http, bootstrap: new Bootstrap(http), dns: systemDns() };
 }
 
@@ -149,9 +154,9 @@ export function createServer(deps: Deps = defaultDeps()): McpServer {
           .describe("Evidence supplied by the user. At least one field is required. Do not invent any."),
         reporter: z
           .object({
-            name: z.string().max(200).optional(),
-            organization: z.string().max(200).optional(),
-            email: z.string().max(320).optional(),
+            name: z.string().max(200).optional().describe("Name to sign the report with."),
+            organization: z.string().max(200).optional().describe("Organisation the reporter is writing for, if any."),
+            email: z.string().max(320).optional().describe("Address the recipient should reply to."),
           })
           .optional()
           .describe("Who is filing the report. Left as placeholders if omitted."),
