@@ -1,5 +1,3 @@
-import { isIP } from "node:net";
-
 export type IpVersion = 4 | 6;
 
 export interface ParsedIp {
@@ -24,7 +22,8 @@ function parseV4(text: string): bigint | null {
   if (parts.length !== 4) return null;
   let value = 0n;
   for (const part of parts) {
-    if (!/^\d{1,3}$/.test(part)) return null;
+    // No leading zeros: "010" is octal to some parsers and decimal to others.
+    if (!/^(0|[1-9]\d{0,2})$/.test(part)) return null;
     const octet = Number(part);
     if (octet > 255) return null;
     value = (value << 8n) | BigInt(octet);
@@ -97,22 +96,20 @@ function formatV6(value: bigint): string {
  * those go through the URL parser in input.ts first, which normalizes them.
  */
 export function parseIp(text: string): ParsedIp | null {
-  const version = isIP(text);
-  if (version === 4) {
-    const value = parseV4(text);
-    return value === null ? null : { version: 4, address: formatV4(value), value };
+  // Written out instead of calling node:net's isIP, so the same code runs in a browser.
+  if (text.length > 45) return null;
+  if (!text.includes(":")) {
+    const v4 = parseV4(text);
+    return v4 === null ? null : { version: 4, address: formatV4(v4), value: v4 };
   }
-  if (version === 6) {
-    const value = parseV6(text);
-    if (value === null) return null;
-    // An IPv4-mapped address is an IPv4 address wearing a costume.
-    if (value >> 32n === 0xffffn) {
-      const v4 = value & 0xffffffffn;
-      return { version: 4, address: formatV4(v4), value: v4 };
-    }
-    return { version: 6, address: formatV6(value), value };
+  const value = parseV6(text);
+  if (value === null) return null;
+  // An IPv4-mapped address is an IPv4 address wearing a costume.
+  if (value >> 32n === 0xffffn) {
+    const v4 = value & 0xffffffffn;
+    return { version: 4, address: formatV4(v4), value: v4 };
   }
-  return null;
+  return { version: 6, address: formatV6(value), value };
 }
 
 export function parseCidr(text: string): Cidr | null {

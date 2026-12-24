@@ -55,9 +55,9 @@ export class DnsError extends Error {
 
   constructor(
     readonly code: string,
-    options?: ErrorOptions,
+    options?: ErrorOptions & { message?: string },
   ) {
-    super(`DNS lookup failed (${code || "unknown error"})`, options);
+    super(options?.message ?? `DNS lookup failed (${code || "unknown error"})`, options);
   }
 }
 
