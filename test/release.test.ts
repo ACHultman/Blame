@@ -1,4 +1,8 @@
-import { readFileSync } from "node:fs";
+import { spawnSync } from "node:child_process";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { VERSION } from "../src/server.js";
 
@@ -39,5 +43,28 @@ describe("release metadata", () => {
     expect(readme).toContain(`github:ACHultman/Blame#v${pkg.version}`);
     // No install command is left unpinned.
     expect(readme.match(/github:ACHultman\/Blame(?!#)/g) ?? []).toEqual([]);
+  });
+
+  // CI runs the same script as a step. This is the proof that it can say no.
+  it("server.json passes the registry's schema, and the check rejects one that would not", () => {
+    const script = fileURLToPath(new URL("../scripts/validate-server-json.mjs", import.meta.url));
+    const validate = (file?: string) =>
+      spawnSync(process.execPath, file ? [script, file] : [script], { encoding: "utf8" });
+    expect(validate()).toMatchObject({ status: 0, stderr: "" });
+
+    const dir = mkdtempSync(join(tmpdir(), "blame-server-json-"));
+    try {
+      const broken = join(dir, "server.json");
+      writeFileSync(broken, JSON.stringify({ ...registry, name: "not a registry name", version: 1 }));
+      const refused = validate(broken);
+      expect(refused.status).toBe(1);
+      expect(refused.stderr).toMatch(/\/name must match pattern/);
+      expect(refused.stderr).toMatch(/\/version must be string/);
+
+      writeFileSync(broken, JSON.stringify({ ...registry, $schema: "https://example.com/other.schema.json" }));
+      expect(validate(broken).stderr).toMatch(/\$schema is/);
+    } finally {
+      rmSync(dir, { recursive: true, force: true, maxRetries: 3 });
+    }
   });
 });

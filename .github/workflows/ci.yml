@@ -37,6 +37,8 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: npm run typecheck
+      - name: server.json is valid against the MCP Registry schema
+        run: npm run validate:server-json
       # Unit tests are offline by construction. See test/setup.ts.
       # The test run compiles dist/ first (test/build.ts) and then drives it, in
       # memory and over real stdio, in both protocol eras.
