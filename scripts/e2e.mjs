@@ -22,6 +22,8 @@ const version = spawnSync(process.execPath, [ENTRY, "--version"], { encoding: "u
 check("--version prints the package version", version.status === 0 && version.stdout.trim() === pkg.version, version.stdout);
 const help = spawnSync(process.execPath, [ENTRY, "--help"], { encoding: "utf8" });
 check("--help exits 0 and names the install command", help.status === 0 && help.stdout.includes("claude mcp add blame"));
+const typo = spawnSync(process.execPath, [ENTRY, "--verison"], { encoding: "utf8" });
+check("an unknown argument exits 2 with usage and starts nothing", typo.status === 2 && typo.stdout === "" && /unknown argument/.test(typo.stderr), typo.stderr);
 
 const { client, transport } = await connect("blame-e2e");
 const server = client.getServerVersion();
@@ -92,4 +94,5 @@ for (let i = 0; i < 50 && !gone; i++) {
 check("server exits when the client disconnects", gone);
 
 console.log(failures.length === 0 ? "\nAll offline end-to-end checks passed." : `\n${failures.length} check(s) failed.`);
-process.exit(failures.length === 0 ? 0 : 1);
+// Not process.exit(): it can cut off output still on its way down a pipe.
+process.exitCode = failures.length === 0 ? 0 : 1;

@@ -44,4 +44,4 @@ const ok = await writeHero({
   label: `The Blame MCP server answering who_to_blame for ${args.target}. It names who to report to${first ? `, starting with ${first.organization}` : ""}, with an abuse contact, what that contact is for, a confidence level and the source of each fact, then the network and ASN behind the address, and the caveats.`,
   build: () => [prompt(">", "who_to_blame", JSON.stringify(args)), ...text.trimEnd().split("\n").map((line) => styled(line, RULES))],
 });
-process.exit(ok ? 0 : 1);
+process.exitCode = ok ? 0 : 1;

@@ -98,4 +98,4 @@ if (phishing.isError || phishing.structuredContent?.recipient?.role !== "registr
 
 await client.close();
 console.log(failed ? "\nFAILED" : "\nAll live calls returned results matching their output schemas.");
-process.exit(failed ? 1 : 0);
+process.exitCode = failed ? 1 : 0;
