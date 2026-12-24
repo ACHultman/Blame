@@ -350,7 +350,19 @@ form.addEventListener("submit", (event) => {
   })();
 });
 
-input.addEventListener("input", schedulePlan);
+input.addEventListener("input", () => {
+  // A paste far beyond any real set of headers is dropped on arrival. Browsers
+  // lay out megabytes of text in a box slowly enough to freeze the page.
+  if (input.value.length > MAX_INPUT) {
+    const length = input.value.length;
+    input.value = "";
+    clear(results);
+    say(`That was ${length.toLocaleString("en")} characters, so I dropped it. Paste only the headers, or one address, domain or URL.`, true);
+    void showPlan();
+    return;
+  }
+  schedulePlan();
+});
 for (const radio of form.querySelectorAll<HTMLInputElement>('input[name="resolver"]')) radio.addEventListener("change", () => void showPlan());
 
 byId("clear").addEventListener("click", () => {

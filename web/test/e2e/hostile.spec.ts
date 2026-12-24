@@ -110,17 +110,17 @@ test.describe("hostile input", () => {
     await expectInert(page, net);
   });
 
-  test("an enormous paste is refused quickly and sent nowhere", async ({ page, net }) => {
+  test("an enormous paste is dropped on arrival and sent nowhere", async ({ page, net }) => {
     await open(page);
     // Built inside the page: five megabytes, as a paste would deliver them.
     await input(page).evaluate((element) => {
       (element as HTMLTextAreaElement).value = `Received: from a by b; Mon, 1 Dec 2026 10:00:00 +0000\nX-Padding: ${"A".repeat(5_000_000)}\n`;
       element.dispatchEvent(new Event("input", { bubbles: true }));
     });
-    const started = Date.now();
+    await expect(status(page)).toContainText("5,000,066 characters, so I dropped it. Paste only the headers");
+    await expect(input(page)).toHaveValue("");
     await submit(page);
-    await expect(status(page)).toContainText("characters. Paste only the headers");
-    expect(Date.now() - started).toBeLessThan(10_000);
+    await expect(status(page)).toHaveText("Paste something first.");
     await expect(results(page)).toBeEmpty();
     expect(net.external).toEqual([]);
   });
