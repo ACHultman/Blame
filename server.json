@@ -9,5 +9,15 @@
     "source": "github",
     "id": "471466668"
   },
-  "websiteUrl": "https://github.com/ACHultman/Blame#install"
+  "websiteUrl": "https://github.com/ACHultman/Blame#install",
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/ACHultman/Blame/releases/download/v0.1.0/blame-mcp-0.1.0.mcpb",
+      "version": "0.1.0",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
 }

@@ -12,18 +12,47 @@ function read(name: string): string {
   return readFileSync(new URL(`../${name}`, import.meta.url), "utf8");
 }
 
-const pkg = JSON.parse(read("package.json")) as { version: string; mcpName: string; engines: { node: string } };
+const pkg = JSON.parse(read("package.json")) as {
+  name: string;
+  version: string;
+  mcpName: string;
+  engines: { node: string };
+  scripts: Record<string, string>;
+};
+const lock = JSON.parse(read("package-lock.json")) as { name: string; version: string };
 const registry = JSON.parse(read("server.json")) as {
   name: string;
   version: string;
   description: string;
   repository: { url: string; source: string };
+  packages: unknown[];
 };
 
 describe("release metadata", () => {
   it("package.json, server.json and the running server agree on the version", () => {
     expect(VERSION).toBe(pkg.version);
     expect(registry.version).toBe(pkg.version);
+    expect(lock).toMatchObject({ name: pkg.name, version: pkg.version });
+  });
+
+  it("server.json points at this version's bundle on the GitHub Release", () => {
+    // The release workflow builds exactly this file name and attaches it to exactly this tag.
+    expect(registry.packages).toEqual([
+      {
+        registryType: "mcpb",
+        identifier: `https://github.com/ACHultman/Blame/releases/download/v${pkg.version}/${pkg.name}-${pkg.version}.mcpb`,
+        version: pkg.version,
+        transport: { type: "stdio" },
+      },
+    ]);
+  });
+
+  it("the release workflow refuses a tag that is not this version, and publishes nowhere", () => {
+    const workflow = read(".github/workflows/release.yml");
+    expect(workflow).toContain(`want="v$(node -p "require('./package.json').version")"`);
+    expect(workflow).toContain('test "${want}" = "${TAG}"');
+    expect(workflow).toContain("node scripts/validate-server-json.mjs build/server.json");
+    expect(workflow).not.toMatch(/npm publish|mcp-publisher/);
   });
 
   it("server.json names the same registry entry as package.json", () => {
