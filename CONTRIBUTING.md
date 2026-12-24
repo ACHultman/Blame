@@ -1,0 +1,51 @@
+# Contributing
+
+This is a small project with one maintainer. Issues are welcome. Pull requests are welcome when they are small.
+
+## Running it
+
+Node 22 or later.
+
+```sh
+npm install
+npm run check      # lint, typecheck, unit tests, build
+npm run e2e        # the built server over stdio, offline
+npm run e2e:live   # the built server over stdio, against real registries
+npm run pedant     # mcp-pedant audit of the built server
+```
+
+`npm run check` and `npm run e2e` are what CI runs, on Linux, macOS and Windows. `e2e:live` is not in CI because it depends on other people's servers.
+
+Unit tests must not touch the network. `test/setup.ts` makes `fetch` and the DNS resolver throw. If a test needs a registry's answer, record it into `test/fixtures` and say in `test/fixtures/README.md` what you removed. Do not commit records that name individual people.
+
+## A useful bug report
+
+For a wrong or missing contact, the most useful thing is the exact target and the output of:
+
+```sh
+npm run e2e:live -- --json <target>
+```
+
+Say who you expected to see and why. If the registry's own data is wrong, I cannot fix that, but a caveat in the output might be warranted.
+
+For a parsing problem in `parse_email_headers`, include the headers with the addresses left intact. Change the names if you need to.
+
+Security problems go through [SECURITY.md](SECURITY.md), not the issue tracker.
+
+## Changes I will take
+
+- Registries and registrars whose RDAP output is parsed wrongly, with a recorded fixture.
+- `Received` header formats the parser misreads, with a sample.
+- Additions to the short lists in `src/providers.ts`, when the operator is large and the label is not in doubt.
+- Fixes to wording that is wrong or unclear. The tool output is prose and I care about it.
+
+## Changes I will not take
+
+- A WHOIS fallback. Parsing that text is the problem this project exists to stop having.
+- Anything that connects to the target: port scans, HTTP fetches, banner grabs, blocklist checks that reveal the query.
+- Sending the report. A human reads it first.
+- A fourth tool without a strong argument for why the three cannot do it.
+
+## Style
+
+`npm run lint` is strict and CI enforces it. A behaviour change needs a test that fails without it. Add a line to `CHANGELOG.md` under Unreleased.
