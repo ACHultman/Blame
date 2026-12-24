@@ -255,6 +255,13 @@ In March 2022 I wrote [`blame.sh`](legacy/blame.sh) for a security course at UVi
 
 It is still here, unmodified, in [`legacy/`](legacy/). The idea was sound. The name was the best part, so I kept it.
 
-## License
+## Related
+
+- [mcp-pedant](https://github.com/ACHultman/mcp-pedant): the reviewer. It audits an MCP server and cites the spec for each finding.
+- [mcp-stickler](https://github.com/ACHultman/mcp-stickler): the proxy. It sits between a client and a stdio server and enforces a policy.
+- [careful-mcp-server](https://github.com/ACHultman/careful-mcp-server): the starter. It writes a TypeScript MCP server that passes the review.
+- [claude-plugins](https://github.com/ACHultman/claude-plugins): the marketplace. It installs my MCP servers as Claude Code plugins.
+
+## Licence
 
 MIT. See [LICENSE](LICENSE).

@@ -243,7 +243,8 @@ export function lookupView(result: LookupResult, plan: Plan, version: string, id
               "p",
               {},
               "A web page can only ask servers that allow it, and only the ones in its own allow-list. The MCP server has neither limit, uses your " +
-                "system's resolver, and follows the registry's link to the registrar. This asks it the same question from your machine (Node 22 or later):",
+                "system's resolver, and follows the registry's link to the registrar. This asks it the same question from your machine (Node 22 or later). " +
+                "On npm 12, add --allow-git=root after the second -y:",
             ),
             el("pre", { class: "command", tabindex: "0", "aria-label": "Command line" }, command),
           )
