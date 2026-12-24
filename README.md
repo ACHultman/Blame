@@ -4,6 +4,13 @@
 
 Figure out who to yell at.
 
+<picture>
+  <source media="(prefers-color-scheme: dark) and (max-width: 640px)" srcset=".github/readme/hero-dark-narrow.svg">
+  <source media="(prefers-color-scheme: dark)" srcset=".github/readme/hero-dark.svg">
+  <source media="(max-width: 640px)" srcset=".github/readme/hero-light-narrow.svg">
+  <img src=".github/readme/hero-light.svg" width="836" alt="The Blame MCP server answering who_to_blame for 1.1.1.1. Report to: the network operator, APNIC Research and Development, at helpdesk@apnic.net, with what that contact is for, confidence high, and the RDAP source. Then the address itself: the 1.1.1.0/24 network registered to APNIC, a registry remark that Cloudflare abuse reports go to resolver-abuse@cloudflare.com, and AS13335 Cloudflare announcing it. Then a caveat that an IP address identifies a network and not a person, and a closing line saying nothing was sent to the target.">
+</picture>
+
 Blame is a small [MCP](https://modelcontextprotocol.io) server. You give it a domain, an IP address, an email address, or a URL. It tells you who is responsible for it (registrar, hosting network, mail operator) and where their abuse desk is. Then it helps you write a report that the abuse desk might actually read.
 
 ```sh
